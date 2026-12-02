@@ -39,9 +39,11 @@ class ReleaseTests(unittest.TestCase):
   self.assertEqual(profile('native','tool_augmented',transport='text').name,'tool_augmented_text')
  def test_credential_values_are_not_bundled(self):
   import re
-  for p in ROOT.rglob('*'):
-   if not p.is_file() or p.suffix not in ['.py','.json','.md']:continue
-   if '.git' in p.parts or 'outputs' in p.parts:continue
-   s=p.read_text()
-   self.assertIsNone(re.search(r'\b(?:sk-|xai-)[A-Za-z0-9_-]{24,}',s),str(p))
+  for directory,dirs,files in os.walk(ROOT):
+   dirs[:]=[d for d in dirs if d not in {'.git','outputs','env'}]
+   for name in files:
+    p=Path(directory)/name
+    if p.suffix not in ['.py','.json','.md']:continue
+    s=p.read_text()
+    self.assertIsNone(re.search(r'\b(?:sk-|xai-)[A-Za-z0-9_-]{24,}',s),str(p))
 if __name__=='__main__':unittest.main()

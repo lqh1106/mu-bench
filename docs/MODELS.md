@@ -28,7 +28,7 @@ The eight included native open-model integrations support the tool-free audio tr
 
 Weights are external to Git. The download helper applies the included checkpoint Python compatibility overlay after fetching weights. Its default branch is recorded; for a new benchmark release, pin `--revision` and retain the download receipt. Model license/access acceptance is handled by the user's Hugging Face account.
 
-Lychee requires the Step-Audio-2-mini `token2wav` assets. PersonaPlex requires the NATF0 voice prompt distributed with its upstream voice pack. Paths for these are explicit in the model path template. Voila requires its separate audio tokenizer; Freeze-Omni requires its separate LLM.
+Lychee requires the Step-Audio-2-mini `token2wav` assets. PersonaPlex requires the NATF0 voice prompt distributed with its upstream voice pack. Paths for these are explicit in the model path template. Voila requires its separate audio tokenizer; Freeze-Omni requires its separate LLM. Its `model_path` must name the checkpoint directory containing `server.json` (the upstream download uses a `checkpoints` subdirectory). The companion keeps generated TLS files under the ignored `env/runtime/freeze_omni` directory.
 
 ## Concurrency
 
@@ -41,3 +41,7 @@ Provider transports are located in `adapters/providers/{openai,grok,gemini,moss,
 ## Seeduplex 3.0
 
 Use [the Seeduplex configuration](../configs/run.seeduplex.example.json) and set `MUBENCH_SEEDUPLEX_KEY` to a Doubao Speech API Key. The explicitly pinned native model ID is `1.2.6.1`; the default output directory is therefore `outputs/1.2.6.1/<subset>/baseline/`. Both audio subsets use the same runner, simulator, case inputs and judge contracts as the other closed providers. No additional LLM decides its tools. See [Seeduplex protocol and qualification](SEEDUPLEX.md).
+
+The Lychee native service defaults to vLLM V0 for its registered custom architecture and uses the spawn multiprocessing method after CUDA audio initialization.
+
+Lychee-FD also needs its bundled upstream multi-head vLLM Python additions. `scripts/setup_model.sh lychee` applies `scripts/install_lychee_vllm.py` to the isolated vLLM 0.6.5 environment and records the installed file hashes under that environment.

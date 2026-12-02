@@ -41,7 +41,7 @@ cp configs/run.seeduplex.example.json local.seeduplex.json
 set -a
 source .env
 set +a
-.venv/bin/python -m mubench run --config local.seeduplex.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.seeduplex.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
 For Tool-Augmented audio, use the same config and the ordinary subset selector. No identity/semantic ablation transport is advertised for this provider.

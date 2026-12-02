@@ -542,7 +542,7 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
 git clone https://github.com/lqh1106/mu-bench.git "$MUBENCH_REPO"
 cd "$MUBENCH_REPO"
 bash scripts/bootstrap.sh
-.venv/bin/python -m mubench validate --assets`,
+env/python/runner/bin/python -m mubench validate --assets`,
       caption: IS_ZH
         ? 'Linux · Python 3.10–3.12 · 校验全部 800 个评测用例、确定性音色绑定与运行时契约。'
         : 'Linux · Python 3.10–3.12 · Validates all 800 cases, deterministic voice bindings, and runtime contracts.'
@@ -550,7 +550,7 @@ bash scripts/bootstrap.sh
     native: {
       code: `export MUBENCH_REPO="$HOME/mu-bench"
 cd "$MUBENCH_REPO" && set -a && source .env && set +a
-.venv/bin/python -m mubench run --config local.native.json \\
+env/python/runner/bin/python -m mubench run --config local.native.json \\
   --subset tool_free \\
   --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1`,
       caption: IS_ZH
@@ -560,7 +560,7 @@ cd "$MUBENCH_REPO" && set -a && source .env && set +a
     cloud: {
       code: `export MUBENCH_REPO="$HOME/mu-bench"
 cd "$MUBENCH_REPO" && set -a && source .env && set +a
-.venv/bin/python -m mubench run --config local.closed.json \\
+env/python/runner/bin/python -m mubench run --config local.closed.json \\
   --subset tool_augmented \\
   --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1`,
       caption: IS_ZH
@@ -571,7 +571,7 @@ cd "$MUBENCH_REPO" && set -a && source .env && set +a
       code: `export MUBENCH_REPO="$HOME/mu-bench"
 cd "$MUBENCH_REPO"
 cp configs/run.text.example.json local.text.json
-.venv/bin/python -m mubench run --config local.text.json \\
+env/python/runner/bin/python -m mubench run --config local.text.json \\
   --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1`,
       caption: IS_ZH
         ? '无需 GPU 的流式文本诊断赛道，采用带说话人标签的话语、前缀打断与同一套工具契约。'

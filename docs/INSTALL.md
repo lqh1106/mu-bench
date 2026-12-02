@@ -1,6 +1,6 @@
 # Installation and deployment
 
-All commands below are reproduction commands. Set `MUBENCH_REPO` to the cloned checkout. Run long-lived services in separate terminals or a process manager. The benchmark runner, ASR, TTS and each tested model use separate Python environments.
+All commands below are reproduction commands. Set `MUBENCH_REPO` to the cloned checkout. Run long-lived services in separate terminals or a process manager. The benchmark runner, ASR, TTS and each tested model use separate Python environments. Installed environments are kept under `env/python/<component>`; the entire `env/` directory is ignored by Git. Existing checkpoints may remain outside this checkout and be selected through local path configurations. An optional `env/services.env` file supplies local ASR/TTS/resource paths to the service launch scripts.
 
 ## Runner
 
@@ -10,7 +10,7 @@ Linux and Python 3.10–3.12 are supported. Install system `ffmpeg`, `libsndfile
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
 bash scripts/bootstrap.sh
-.venv/bin/python -m mubench validate --assets
+env/python/runner/bin/python -m mubench validate --assets
 ```
 
 Create local secrets and copy a run template. A gateway key is local authentication for the speech/text router, not the upstream provider key.
@@ -19,7 +19,7 @@ Create local secrets and copy a run template. A gateway key is local authenticat
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
 mkdir -p outputs/services
-.venv/bin/python -c 'import secrets,pathlib; p=pathlib.Path("outputs/services/tts.key"); p.write_text(secrets.token_urlsafe(32)); p.chmod(0o600)'
+env/python/runner/bin/python -c 'import secrets,pathlib; p=pathlib.Path("outputs/services/tts.key"); p.write_text(secrets.token_urlsafe(32)); p.chmod(0o600)'
 cp configs/run.native.example.json local.native.json
 cp configs/run.text.example.json local.text.json
 ```
@@ -33,9 +33,9 @@ Faster-Whisper large-v3 receives actual played assistant audio. The included ser
 ```bash
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
-python3 -m venv .venv-asr
-.venv-asr/bin/python -m pip install faster-whisper numpy
-.venv-asr/bin/python scripts/download_weights.py --model asr --destination "$MUBENCH_REPO/external/weights/asr"
+python3 -m venv env/python/asr
+env/python/asr/bin/python -m pip install faster-whisper numpy
+env/python/asr/bin/python scripts/download_weights.py --model asr --destination "$MUBENCH_REPO/external/weights/asr"
 FW_MODEL_PATH="$MUBENCH_REPO/external/weights/asr" FW_DEVICE=cuda FW_COMPUTE_TYPE=float16 bash scripts/run_asr.sh
 ```
 
@@ -48,11 +48,11 @@ The included CosyVoice source snapshot is under `third_party/models/CosyVoice/so
 ```bash
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
-python3.10 -m venv .venv-tts
-.venv-tts/bin/python -m pip install --upgrade pip
-.venv-tts/bin/python -m pip install -r third_party/models/CosyVoice/requirements.txt
-.venv-tts/bin/python -m pip install pydantic soundfile
-.venv-tts/bin/python scripts/download_weights.py --model tts --destination "$MUBENCH_REPO/external/weights/tts"
+python3.10 -m venv env/python/tts
+env/python/tts/bin/python -m pip install --upgrade pip
+env/python/tts/bin/python -m pip install -r third_party/models/CosyVoice/requirements.txt
+env/python/tts/bin/python -m pip install pydantic soundfile
+env/python/tts/bin/python scripts/download_weights.py --model tts --destination "$MUBENCH_REPO/external/weights/tts"
 COSYVOICE_REPO="$MUBENCH_REPO/third_party/models/CosyVoice/source" COSYVOICE_MODEL_DIR="$MUBENCH_REPO/external/weights/tts" TTS_TOKEN_FILE="$MUBENCH_REPO/outputs/services/tts.key" bash scripts/run_tts.sh
 ```
 
@@ -66,7 +66,7 @@ The runner's text bridge sends both simulator/judge requests and ASR requests to
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
 export NO_PROXY=127.0.0.1,localhost
-.venv/bin/python services/gateway.py --host 127.0.0.1 --port 18992
+env/python/runner/bin/python services/gateway.py --host 127.0.0.1 --port 18992
 ```
 
 `TEXT_API_KEY`, `TEXT_BASE_URL`, `MUBENCH_GATEWAY_KEY` must already be set. Use the same gateway key in the runner's environment. ASR and TTS can share a GPU or use separate GPUs; they are external services, independent of the tested model.
@@ -79,11 +79,11 @@ For each model, use [MODELS.md](MODELS.md) and its path template. The following 
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
 bash scripts/setup_model.sh minicpm
-.venv/bin/python scripts/download_weights.py --model minicpm --destination "$MUBENCH_REPO/external/weights/minicpm"
+env/python/runner/bin/python scripts/download_weights.py --model minicpm --destination "$MUBENCH_REPO/external/weights/minicpm"
 cp configs/models/minicpm.paths.example.json local.minicpm.paths.json
-.venv/bin/python -m mubench model-config --model minicpm --paths local.minicpm.paths.json --output outputs/services/minicpm.config.json
-.venv/bin/python -c 'import secrets,pathlib; p=pathlib.Path("outputs/services/minicpm.key"); p.write_text(secrets.token_urlsafe(32)); p.chmod(0o600)'
-CUDA_VISIBLE_DEVICES=0 .venv-minicpm/bin/python services/native/server.py --model minicpm --config "$MUBENCH_REPO/outputs/services/minicpm.config.json" --output-root "$MUBENCH_REPO/outputs/backends/minicpm" --token-file "$MUBENCH_REPO/outputs/services/minicpm.key" --endpoint-file "$MUBENCH_REPO/outputs/services/minicpm.json" --host 127.0.0.1 --advertise-host 127.0.0.1 --port 19000 --max-sessions 1
+env/python/runner/bin/python -m mubench model-config --model minicpm --paths local.minicpm.paths.json --output outputs/services/minicpm.config.json
+env/python/runner/bin/python -c 'import secrets,pathlib; p=pathlib.Path("outputs/services/minicpm.key"); p.write_text(secrets.token_urlsafe(32)); p.chmod(0o600)'
+CUDA_VISIBLE_DEVICES=0 env/python/minicpm/bin/python services/native/server.py --model minicpm --config "$MUBENCH_REPO/outputs/services/minicpm.config.json" --output-root "$MUBENCH_REPO/outputs/backends/minicpm" --token-file "$MUBENCH_REPO/outputs/services/minicpm.key" --endpoint-file "$MUBENCH_REPO/outputs/services/minicpm.json" --host 127.0.0.1 --advertise-host 127.0.0.1 --port 19000 --max-sessions 1
 ```
 
 The native endpoint initially describes the service and model quantum. Health and the first session establish actual readiness; endpoint-file existence alone is not readiness. Freeze-Omni additionally starts `scripts/run_freeze_companion.sh` with its checkpoint/LLM paths before the native service. See each model's explicit auxiliary paths in `configs/models`.
@@ -105,8 +105,8 @@ The release includes compiled serial/identity/semantic conditions for MiniCPM an
 ```bash
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
-.venv/bin/python scripts/compile_ablations.py
-.venv/bin/python -m mubench run --config local.native.json --subset tool_free --ablation serial_identity --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python scripts/compile_ablations.py
+env/python/runner/bin/python -m mubench run --config local.native.json --subset tool_free --ablation serial_identity --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
 ## Offline judging
@@ -116,5 +116,5 @@ Use an existing complete evidence directory and a current local text configurati
 ```bash
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
-.venv/bin/python -m mubench evaluate --config local.native.json --subset tool_free --provider native --transport audio --case-dir "$MUBENCH_REPO/outputs/minicpm/tool_free/baseline/formal/airline_04_gate_announcement_collision__g-small__a-clean__c-strong"
+env/python/runner/bin/python -m mubench evaluate --config local.native.json --subset tool_free --provider native --transport audio --case-dir "$MUBENCH_REPO/outputs/minicpm/tool_free/baseline/formal/airline_04_gate_announcement_collision__g-small__a-clean__c-strong"
 ```

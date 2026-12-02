@@ -2,7 +2,7 @@
 set -euo pipefail
 MUBENCH_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$MUBENCH_REPO"
-PY="${MUBENCH_PYTHON:-$MUBENCH_REPO/.venv/bin/python}"
+PY="${MUBENCH_PYTHON:-$MUBENCH_REPO/env/python/runner/bin/python}"
 "$PY" -m mubench validate
 "$PY" scripts/check_entrypoints.py
 "$PY" -m unittest discover -s tests -v

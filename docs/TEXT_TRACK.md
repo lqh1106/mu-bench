@@ -15,7 +15,7 @@ The reported score is a text diagnostic result. It cannot establish voice recogn
 ```bash
 export MUBENCH_REPO="$HOME/mubench"
 cd "$MUBENCH_REPO"
-.venv/bin/python -m mubench run --config local.text.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.text.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
 ```
 
 For a full run, omit `--case`. Per-case evidence includes `history.json`, `stream_audit.json`, `pause_ledger.json`, planner sessions, tool log, caller provenance, business-request basis and all judge stages. No WAV or ASR output is fabricated for this track.

@@ -134,7 +134,7 @@ export MUBENCH_REPO="$HOME/mu-bench"
 git clone https://github.com/lqh1106/mu-bench.git "$MUBENCH_REPO"
 cd "$MUBENCH_REPO"
 bash scripts/bootstrap.sh
-.venv/bin/python -m mubench validate --assets
+env/python/runner/bin/python -m mubench validate --assets
 ```
 
 ### 2. Deploy services and configure a model
@@ -171,7 +171,7 @@ cd "$MUBENCH_REPO"
 set -a
 source .env
 set +a
-.venv/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
 **Reproduction commands — Tool-Augmented audio with a configured cloud provider:**
@@ -182,7 +182,7 @@ cd "$MUBENCH_REPO"
 set -a
 source .env
 set +a
-.venv/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
 ```
 
 After the run, open `formal/<case>/score.json` for the task verdict, `atc_score.json` for diagnostics and `audio/both.wav` to hear the two-channel conversation. These live under `output_root/<model>/<subset>/<condition>/`, where the condition is `baseline` or an ablation arm; the difficulty settings are encoded in the case ID. [Output layout, full-subset runs and parallelism →](docs/USAGE.md)

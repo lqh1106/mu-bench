@@ -3,6 +3,12 @@ from pathlib import Path
 import argparse,sys,os,json,subprocess
 ROOT=Path(__file__).resolve().parents[2]
 p=argparse.ArgumentParser();p.add_argument('--model',required=True);p.add_argument('--config',required=True);p.add_argument('--output-root',type=Path,required=True);p.add_argument('--token-file',type=Path,required=True);p.add_argument('--endpoint-file',type=Path,required=True);p.add_argument('--host',default='127.0.0.1');p.add_argument('--advertise-host',default='127.0.0.1');p.add_argument('--port',type=int,default=19000);p.add_argument('--max-sessions',type=int,default=1);a=p.parse_args()
+# Lychee initializes an audio CUDA module before its vLLM worker starts.
+# A forked worker cannot reinitialize CUDA; use the supported spawn method.
+if a.model=='lychee':
+    os.environ.setdefault('VLLM_WORKER_MULTIPROC_METHOD','spawn')
+    # Its registered custom architecture uses the vLLM V0 implementation.
+    os.environ.setdefault('VLLM_USE_V1','0')
 a.output_root=a.output_root.resolve();a.output_root.mkdir(parents=True,exist_ok=True)
 src=ROOT/'adapters/native'/a.model/'src'
 if not src.exists():src=ROOT/'runtime/core/src'

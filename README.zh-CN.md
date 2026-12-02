@@ -133,7 +133,7 @@ export MUBENCH_REPO="$HOME/mu-bench"
 git clone https://github.com/lqh1106/mu-bench.git "$MUBENCH_REPO"
 cd "$MUBENCH_REPO"
 bash scripts/bootstrap.sh
-.venv/bin/python -m mubench validate --assets
+env/python/runner/bin/python -m mubench validate --assets
 ```
 
 ### 2. 启动服务并配置模型
@@ -170,7 +170,7 @@ cd "$MUBENCH_REPO"
 set -a
 source .env
 set +a
-.venv/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
 **复现命令——使用已配置的云端模型运行有工具测试：**
@@ -181,7 +181,7 @@ cd "$MUBENCH_REPO"
 set -a
 source .env
 set +a
-.venv/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
+env/python/runner/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
 ```
 
 运行结束后，在 `formal/<case>/` 中查看 `score.json` 的任务判定、`atc_score.json` 的诊断指标，并播放 `audio/both.wav` 回听对话。该目录位于 `output_root/<model>/<subset>/<condition>/` 下，condition 为基线或消融组，难度设置包含在 case ID 中。[输出结构、全量运行与并发设置 →](docs/USAGE.md)
