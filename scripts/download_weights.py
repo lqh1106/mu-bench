@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,json,sys,shutil
 ROOT=Path(__file__).resolve().parents[1]
 SPECS={
- 'minicpm':'OpenBMB/MiniCPM-o-4_5','personaplex':'nv-community/personaplex-7b-v1',
+ 'minicpm':'OpenBMB/MiniCPM-o-4_5','personaplex':'nv-community/personaplex-7b-v1','sage':'internlm/Sage-Interaction',
  'moshi':'kyutai/moshika-pytorch-bf16','raon':'KRAFTON/Raon-SpeechChat-9B',
  'lychee':'HIT-TMG/Lychee-FD','freeze_omni':'VITA-MLLM/Freeze-Omni',
  'flm_audio':'CofeAI/FLM-Audio','voila':'maitrix-org/Voila-autonomous-preview',

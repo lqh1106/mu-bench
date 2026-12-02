@@ -154,11 +154,28 @@ env/python/runner/bin/python -m mubench validate --assets
 export MUBENCH_REPO="$HOME/mu-bench"
 cd "$MUBENCH_REPO"
 cp .env.example .env
+mkdir -p env
+cp configs/services.env.example env/services.env
 cp configs/run.native.example.json local.native.json
 cp configs/run.closed.example.json local.closed.json
 ```
 
 按 [INSTALL.md](docs/INSTALL.md) 填写 `.env` 与所选配置。示例通过环境变量引用密钥；模型路径和隔离环境见 [MODELS.md](docs/MODELS.md)。MOSS 提供[音频模板](configs/run.moss.example.json)及[有工具模板](configs/run.moss.tools.example.json)。本地配置、token、权重和运行结果不进入版本控制。
+
+**启动任何服务之前**，先填写 `.env`，并将 `configs/services.env.example` 复制为 `env/services.env`。**每个服务终端和 runner 终端都要导出配置**；不同终端不会自动共享环境变量，gateway 在启动时读取配置。
+
+**复现命令——本地文件填写完成后，在每个终端执行：**
+
+```bash
+export MUBENCH_REPO="$HOME/mu-bench"
+cd "$MUBENCH_REPO"
+set -a
+source .env
+source env/services.env
+set +a
+```
+
+用 `scripts/preflight_check.py` 核对配置与服务状态；实际文本和语音探活需显式开启。[预检及可选服务启动器 →](docs/INSTALL.md#preflight-and-service-bundle)
 
 ### 3. 先跑一案，再增加并发
 

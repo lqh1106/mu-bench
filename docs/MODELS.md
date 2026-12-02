@@ -4,6 +4,7 @@ The runner and GPU model processes have separate Python environments. A model se
 
 | Public configuration name | Checkpoint / API | Service-specific integration |
 |---|---|---|
+| `sage` | `internlm/Sage-Interaction` + asynchronous reasoning backend | Official native action/speech engine, one-second PCM lifecycle; Tool-Free only; [deployment and fairness notes](SAGE.md) |
 | `minicpm` | `OpenBMB/MiniCPM-o-4_5` | Streaming prefill/generation; reference voice; mixed audio/text prefill for supported ablations |
 | `personaplex` | `nv-community/personaplex-7b-v1` | Stateful Moshi-family codec/LM; NATF0 voice prompt |
 | `raon` | `KRAFTON/Raon-SpeechChat-9B` | Stateful duplex decoding; explicit cache-length planning; Python compatibility source overlay |
@@ -18,7 +19,7 @@ The runner and GPU model processes have separate Python environments. A model se
 | `moss` | MOSS Live | Session-scoped native audio, played-audio receipts, bounded same-session duration reconnection |
 | `chat` | Qwen3.8-Flash by default | Streaming text tools, speaker-name headers, logical-time interruption |
 
-The eight included native open-model integrations support the tool-free audio track. Their lack of native business function calling is not emulated by a hidden text planner. OpenAI/Grok/Gemini and MOSS have tool-capable adapters. MOSS uses native custom functions, not an external reasoning agent; it retains its session-scoped PCM/playback/reconnection behavior. Function results are acknowledged before continuation. Long wall-clock planner pauses use asynchronous function declarations. See `configs/run.moss.tools.example.json`. Serial audio ablation transports are implemented for MiniCPM and MOSS; another backend needs an actual auxiliary-context transport before running the identity/semantics conditions.
+The eight previously smoke-tested native open-model integrations support the tool-free audio track. Their lack of native business function calling is not emulated by a hidden text planner. OpenAI/Grok/Gemini and MOSS have tool-capable adapters. MOSS uses native custom functions, not an external reasoning agent; it retains its session-scoped PCM/playback/reconnection behavior. Function results are acknowledged before continuation. Long wall-clock planner pauses use asynchronous function declarations. See `configs/run.moss.tools.example.json`. Serial audio ablation transports are implemented for MiniCPM and MOSS; another backend needs an actual auxiliary-context transport before running the identity/semantics conditions.
 
 `environments/<model>/requirements.lock` records the model-side package stack, separate from the runner. Upstream license and requirements files are retained under `third_party/models`. CUDA/PyTorch wheels must match the target hardware. Freeze-Omni requires the companion process in `scripts/run_freeze_companion.sh`; the others run through `services/native/server.py`.
 

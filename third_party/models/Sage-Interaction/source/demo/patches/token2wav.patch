@@ -1,0 +1,21 @@
+--- a/stepaudio2/token2wav.py
++++ b/stepaudio2/token2wav.py
+@@ -217,6 +217,8 @@
+         if hift_cache_speech.shape[-1] > 0:
+             speech = fade_in_out(speech, hift_cache_speech, self.speech_window)
+ 
++        is_first_chunk = hift_cache_speech.shape[-1] == 0
++
+         # update vocoder cache
+         self.hift_cache_dict = dict(
+             mel = mel[..., -self.mel_cache_len:].clone().detach(),
+@@ -225,6 +227,9 @@
+         )
+         if not last_chunk:
+             speech = speech[:, :-self.source_cache_len]
++            if is_first_chunk:
++                silence = speech.new_zeros(1, self.source_cache_len)
++                speech = torch.cat([silence, speech], dim=1)
+ 
+         wav_np = speech.cpu().numpy()
+         if return_waveform:

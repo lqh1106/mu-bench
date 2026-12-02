@@ -19,7 +19,7 @@ cfg=json.loads(Path(a.config).read_text());source_path=cfg.get('backend_args',{}
 if source_path:
  roots=[source_path,str(Path(source_path)/'moshi'),str(Path(source_path)/'third_party/Step-Audio2')]
  os.environ['PYTHONPATH']=os.pathsep.join(roots)+os.pathsep+os.environ.get('PYTHONPATH','')
-sample={'minicpm':1000,'raon':80,'personaplex':80,'moshi':80,'freeze_omni':160,'flm_audio':80,'voila':40,'lychee':400}
+sample={'minicpm':1000,'raon':80,'personaplex':80,'moshi':80,'freeze_omni':160,'flm_audio':80,'voila':40,'lychee':400,'sage':1000}
 # Actual quantum is checked against the backend, so discover it from its native
 # session class in the documented service endpoint rather than guessing remotely.
 q=sample[a.model]

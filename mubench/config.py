@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,os
 ROOT=Path(__file__).resolve().parents[1]
-MODELS=('minicpm','moshi','freeze_omni','flm_audio','voila','raon','personaplex','lychee')
+MODELS=('minicpm','moshi','freeze_omni','flm_audio','voila','raon','personaplex','lychee','sage')
 ARMS=('serial','serial_identity','serial_identity_semantics')
 def load(path):
     cfg=json.loads(Path(path).read_text())

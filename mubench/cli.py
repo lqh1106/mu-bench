@@ -14,6 +14,8 @@ def selected(subset,ids):
 
 def run_one(cfg,subset,case,arm,slot):
     sut=cfg['sut'];provider=sut['provider'];name=sut['model'];transport=sut.get('transport','audio')
+    if provider=='native' and name=='sage' and (subset!='tool_free' or arm):
+        raise ValueError('Sage currently supports the tool-free baseline; business-tool and ablation transports are not registered')
     rt=profile(provider,subset,arm,transport);env=environment(rt,subset,arm,provider)
     runroot=Path(cfg.get('output_root','outputs')).expanduser().resolve()/name/subset/(arm or 'baseline')
     lockfile=runroot/'claims'/(case.stem+'.lock');lockfile.parent.mkdir(parents=True,exist_ok=True)

@@ -241,6 +241,8 @@ def build_native_backend(config: dict[str, Any]):
     if config.get("system_prompt") is not None:
         raise SessionProtocolError("only original official model defaults are allowed")
     module = None if config.get("model") == "lychee" and config.get("owned_hf_runtime") else _module(config["loader_module"], config["loader_sha256"])
+    if config.get("model") == "sage":
+        return module.SageNative(config)
     classes = {"minicpm": MiniCPMNative, "personaplex": PersonaPlexNative,
                "raon": RaonNative, "lychee": LycheeNative}
     if config["model"] not in classes:

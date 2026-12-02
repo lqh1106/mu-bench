@@ -155,11 +155,28 @@ Follow [Installation](docs/INSTALL.md) for complete service commands. Keep the r
 export MUBENCH_REPO="$HOME/mu-bench"
 cd "$MUBENCH_REPO"
 cp .env.example .env
+mkdir -p env
+cp configs/services.env.example env/services.env
 cp configs/run.native.example.json local.native.json
 cp configs/run.closed.example.json local.closed.json
 ```
 
 Fill `.env` and your chosen local config using [INSTALL.md](docs/INSTALL.md). The templates read secrets from environment variables. Native checkpoint paths and separate environments are documented in [Models](docs/MODELS.md). MOSS provides [audio](configs/run.moss.example.json) and [tool-capable](configs/run.moss.tools.example.json) templates. Local configs, tokens, weights and results stay outside version control.
+
+**Before starting services**, edit `.env` and copy `configs/services.env.example` to `env/services.env`. Export these settings in **every service and runner terminal**; shell variables do not carry into other terminals. The gateway reads its environment at startup.
+
+**Reproduction commands — after editing the local files, in each terminal:**
+
+```bash
+export MUBENCH_REPO="$HOME/mu-bench"
+cd "$MUBENCH_REPO"
+set -a
+source .env
+source env/services.env
+set +a
+```
+
+Check local configuration and service health with `scripts/preflight_check.py`; active text and speech probes are opt-in. [Preflight and optional service launcher →](docs/INSTALL.md#preflight-and-service-bundle)
 
 ### 3. Run a smoke case, then scale
 

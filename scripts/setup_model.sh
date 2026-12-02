@@ -2,7 +2,8 @@
 set -euo pipefail
 MUBENCH_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$MUBENCH_REPO"
-MODEL="${1:?Pass minicpm, personaplex, raon, lychee, moshi, freeze_omni, flm_audio or voila}"
+MODEL="${1:?Pass minicpm, personaplex, raon, lychee, moshi, freeze_omni, flm_audio, voila or sage}"
+if [[ "$MODEL" == "sage" ]]; then exec bash "$MUBENCH_REPO/scripts/setup_sage.sh"; fi
 PYTHON_BIN="${MODEL_PYTHON:-python3.10}"
 "$PYTHON_BIN" -m venv "env/python/$MODEL"
 PY="$MUBENCH_REPO/env/python/$MODEL/bin/python"

@@ -13,6 +13,7 @@ The root Apache-2.0 license covers original benchmark code and authored cases. I
 | Lychee-FD | LICENSE/NOTICE retained under `third_party/models/Lychee-FD`; [HITsz-TMG/Lychee-FD](https://github.com/HITsz-TMG/Lychee-FD) |
 | Freeze-Omni | `third_party/models/Freeze-Omni/License.txt`; includes its academic/research/education-only restriction |
 | FLM-Audio | `third_party/models/flm-audio/LICENSE`; [cofe-ai/flm-audio](https://github.com/cofe-ai/flm-audio) |
+| Sage-Interaction | `third_party/models/Sage-Interaction/source/LICENSE` (Apache-2.0); pinned source in `UPSTREAM.json`; [InternLM/Sage-Interaction](https://github.com/InternLM/Sage-Interaction) |
 | Voila | `third_party/models/Voila/LICENSE`; [maitrix-org/Voila](https://github.com/maitrix-org/Voila) |
 
 Model checkpoints are not bundled. Obtain weights under their upstream conditions. Source copies and compatibility overlays preserve their notices. Package dependencies installed during setup keep their own licenses.
