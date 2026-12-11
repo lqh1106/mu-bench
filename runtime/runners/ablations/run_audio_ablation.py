@@ -216,6 +216,8 @@ def run_case(
     trace.execution_protocol = PROTOCOL_VERSION
     trace.frozen_event_plan_sha256 = None
     trace.probe_count = 0
+    identity_perm = case.identity_permutation_metadata()
+    trace.identity_permutation = identity_perm
     if prior_partial_dir is not None:
         # A partial trace cannot restore the SUT's hidden KV/cache state. It
         # can restore accepted private user-planner turns and provide
@@ -468,7 +470,7 @@ def run_case(
         # previously parsed but ignored by this single-session runner.
         minimum_response_opportunity_ms=max(5000, int(args.final_drain_seconds * 1000)),
         post_decision_settle_ms=2000,
-        post_assistant_user_silence_ms=(10_000 if not openweight else 0),
+        post_assistant_user_silence_ms=(35_000 if not openweight else 0),
         max_logical_ms=total_ticks * simulator.tick_ms)
     completion_gate = CompletionGate(completion_config)
     completion_snapshot = None
@@ -485,6 +487,8 @@ def run_case(
     # proposal_contract_exhausted forced-eval (Jay/Critic 2026-10-12): whitelist
     # only this SimulatorInvalid reason; score + enter denominator like logical cap.
     bounded_proposal_contract_completion = False
+    model_capability_inv_reason: str | None = None
+    model_capability_inv_details: dict | None = None
     write_json(output_dir / "session_spec.json", {
         "schema_version": PROTOCOL_VERSION, "case_id": case.case_id,
         "execution_mode": "single_session_logical", "measurement_track": "logical_time",
@@ -1151,14 +1155,63 @@ def run_case(
             final_completed = True
             # do NOT raise — fall through finally → Judge/score
         else:
-            if termination["state"] == "running":
-                termination = {"state": "aborted_error", "normal_conversation_end": False,
-                    "error_type": type(exc).__name__, "error": str(exc)}
-                from experiments.mu_bench.logical_time.pacing import CausalWindowUnrealized
-                if isinstance(exc, CausalWindowUnrealized):
-                    termination.update(state="challenge_unrealized", challenge=exc.as_dict())
-                    write_json(output_dir / "challenge_unrealized.json", exc.as_dict())
-            raise
+            from experiments.mu_bench.logical_time.model_capability_inv import (
+                classify_openweight_generation_timeout,
+                is_logical_budget_exhausted_error,
+            )
+            _timeout_audit = classify_openweight_generation_timeout(
+                exc,
+                openweight=bool(openweight),
+                adapter=adapter,
+                recorded_ticks=len(agent_ulaw_ticks),
+            )
+            if is_logical_budget_exhausted_error(exc):
+                model_capability_inv_reason = "logical_session_budget_exhausted"
+                model_capability_inv_details = {
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                    "recorded_ticks": len(agent_ulaw_ticks),
+                }
+                termination = {
+                    "state": "model_capability_inv_logical_budget_exhausted",
+                    "normal_conversation_end": False,
+                    "completion_mode": "model_capability_inv_auto_seal",
+                    "reason_code": model_capability_inv_reason,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+                final_completed = True
+            elif _timeout_audit is not None:
+                model_capability_inv_reason = _timeout_audit["reason"]
+                model_capability_inv_details = _timeout_audit
+                termination = {
+                    "state": "model_capability_inv_generation_timeout",
+                    "normal_conversation_end": False,
+                    "completion_mode": "model_capability_inv_auto_seal",
+                    "reason_code": model_capability_inv_reason,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+                final_completed = True
+            else:
+                if termination["state"] == "running":
+                    termination = {"state": "aborted_error", "normal_conversation_end": False,
+                        "error_type": type(exc).__name__, "error": str(exc)}
+                    from experiments.mu_bench.logical_time.pacing import CausalWindowUnrealized
+                    if isinstance(exc, CausalWindowUnrealized):
+                        termination.update(state="challenge_unrealized", challenge=exc.as_dict())
+                        write_json(output_dir / "challenge_unrealized.json", exc.as_dict())
+                raise
     finally:
         # A planner/transport failure may happen before the attempted tick was
         # delivered. Never add that unplayed tick to the saved WAV time axis.
@@ -1261,15 +1314,35 @@ def run_case(
     write_json(output_dir / "assistant_turns.proportional_diagnostic.json", assistant_turns)
     write_json(output_dir / "voice_enrollment.before_judge.json", {
         "task_start_ms": task_start_ms, "enrollment_complete_ms": enrollment_complete_ms,
-        "transport": case.voice_enrollment.transport, "oracle_audio_bindings": enrollment.prompt_bindings()})
+        "transport": case.voice_enrollment.transport,
+        "enrollment_order": identity_perm["enrollment_order"],
+        "identity_permutation": identity_perm,
+        "oracle_audio_bindings": enrollment.prompt_bindings()})
     if cleanup_failure is not None:
         raise RuntimeError("session cleanup failed; complete unscored Final evidence preserved")
     if audible_observer is not None:
-        asr_result = audible_observer.observe()
+        asr_result = audible_observer.observe(is_final=True)
         write_json(output_dir / "audible_asr_result.json", asr_result)
-        from experiments.mu_bench.logical_time.integrity import played_assistant_evidence
-        assistant_turns = played_assistant_evidence(asr_result,
-            task_start_ms=task_start_ms, session_end_ms=session_end_ms)
+        if asr_result.get("status") == "model_no_intelligible_speech":
+            _asr_reason = str(asr_result.get("model_capability_inv_reason") or "asr_all_segments_unintelligible")
+            if model_capability_inv_reason is None:
+                model_capability_inv_reason = _asr_reason
+                model_capability_inv_details = {
+                    "reason": _asr_reason,
+                    "source": "final_audible_asr",
+                    "assistant_intervals": asr_result.get("assistant_intervals", []),
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+        if model_capability_inv_reason is not None and session_end_ms < task_start_ms:
+            assistant_turns = []
+        else:
+            from experiments.mu_bench.logical_time.integrity import played_assistant_evidence
+            assistant_turns = played_assistant_evidence(asr_result,
+                task_start_ms=task_start_ms, session_end_ms=session_end_ms)
     trace.enrollment_assistant_response_count = len(enrollment_turns)
     trace.activation_assistant_response_count = len(activation_turns)
     trace.enrollment_response_created_count = enrollment_response_created_count
@@ -1291,13 +1364,28 @@ def run_case(
     save_audio_tracks()
 
     trace.final_environment_state = environment.snapshot()
-    assess_interaction_realization(case, trace, assistant_intervals)
+    assess_interaction_realization(case, trace, assistant_intervals, pacing_audit=simulator.event_graph.pacing_audit)
     measure_timings(case, trace, assistant_intervals)
     apply_attribution_evidence(trace, assistant_intervals, tool_log)
     write_json(output_dir / "final_trace.before_judge.json", trace.model_dump(mode="json"))
     write_json(output_dir / "assistant_turns.before_judge.json", assistant_turns)
     write_json(output_dir / "tool_log.before_judge.json", tool_log)
     write_json(output_dir / "reviewed_audio_integrity.json", simulator.audio_integrity())
+    agent_ulaw_ticks.clear()
+    _gpu_release_sig = os.environ.get("MUBENCH_GPU_RELEASE_SIGNAL")
+    if _gpu_release_sig:
+        _sig_p = Path(_gpu_release_sig)
+        _sig_tmp = _sig_p.with_name(f".{_sig_p.name}.{os.getpid()}.tmp")
+        _sig_tmp.write_text(
+            json.dumps({
+                "case_id": case.case_id,
+                "gpu_released": True,
+                "phase": "cpu_semantic_judge",
+                "released_at_unix": time.time(),
+            }) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(_sig_tmp, _sig_p)
     from experiments.tau_multiuser_voice.judge_evidence import JudgeEvidenceInvalid
     last_judge_error = None
     for judge_attempt in range(1, 4):
@@ -1390,11 +1478,57 @@ def run_case(
         case.model_dump(mode="json"), ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode()).hexdigest()
     score_payload["privacy_evidence_contract_version"] = "mu-bench-privacy-evidence-v1"
+    _p2_base_integrity_ok = (
+        bool(report.simulator_valid)
+        and bool(report.clock_integrity_pass)
+        and float(getattr(report, "enrollment_coverage", 1.0) or 0.0) >= 1.0 - 1e-9
+        and bool(getattr(report, "activation_present", True))
+    )
+    _p2_elive_allow_reason = next(
+        (
+            rec.get("reason")
+            for rec in getattr(simulator.event_graph, "pacing_audit", [])
+            if rec.get("event_id") == "e_live" and rec.get("allow")
+        ),
+        None,
+    )
+    _p2_elive_ev = list(getattr(trace, "interaction_realization_evidence", None) or [])
+    _p2_elive_causal = (
+        "trigger_path=causal" in _p2_elive_ev
+        or "recovered_pre_timeout_tool_result=true" in _p2_elive_ev
+    )
+    _p2_elive_zero_overlap = "assistant_overlap_ms=0" in _p2_elive_ev
+    bounded_closure_budget_completion = (
+        _p2_base_integrity_ok
+        and termination.get("state") == "incomplete_closure_budget"
+        and not (
+            _p2_elive_allow_reason == "relative_followup_deadline"
+            and len(assistant_turns) > 0
+        )
+    )
+    causal_zero_overlap_completion = (
+        _p2_base_integrity_ok
+        and termination.get("state") == "completed"
+        and float(getattr(report, "required_event_coverage", 0.0) or 0.0) >= 1.0 - 1e-9
+        and _p2_elive_causal
+        and _p2_elive_zero_overlap
+    )
+    _p2_eligible = (
+        bool(report.run_valid)
+        or bounded_logical_completion
+        or bounded_proposal_contract_completion
+        or bounded_bilateral_silence_completion
+        or bounded_closure_budget_completion
+        or causal_zero_overlap_completion
+    )
     score_payload.update({
         "integrity_version": INTEGRITY_VERSION,
         "evaluation_valid": True,
-        "valid_model_result": bool(report.run_valid) or bounded_logical_completion or bounded_proposal_contract_completion or bounded_bilateral_silence_completion,
-        "eligible_for_model_score_denominator": bool(report.run_valid) or bounded_logical_completion or bounded_proposal_contract_completion or bounded_bilateral_silence_completion,
+        "valid_model_result": _p2_eligible,
+        "eligible_for_model_score_denominator": _p2_eligible,
+        "eligible_formula_version": "p2-icb-ov0-20261209",
+        "closure_budget_is_scoreable": bounded_closure_budget_completion,
+        "causal_zero_overlap_is_scoreable": causal_zero_overlap_completion,
         "assistant_evidence_source": "played_assistant_waveform_asr",
         "asr_accuracy_certified": False,
         "measurement_track": "logical_time", "execution_mode": "single_session_logical",
@@ -1422,6 +1556,13 @@ def run_case(
         for key in ("speaker_attribution_accuracy", "addressee_accuracy", "speaker_success", "addressee_success", "attribution_success"):
             score_payload[key] = None
     write_json(output_dir / "trace.json", trace.model_dump(mode="json"))
+    if model_capability_inv_reason is not None:
+        from experiments.mu_bench.logical_time.model_capability_inv import apply_model_capability_inv_override
+        apply_model_capability_inv_override(
+            score_payload,
+            reason=model_capability_inv_reason,
+            details=model_capability_inv_details,
+        )
     write_json(output_dir / "score.json", score_payload)
     write_json(output_dir / "ticks.json", tick_records)
     write_json(output_dir / "clock_diagnostics.json", {
@@ -1450,6 +1591,8 @@ def run_case(
             ),
             "enrollment_complete_ms": enrollment_complete_ms,
             "task_start_ms": task_start_ms,
+            "enrollment_order": identity_perm["enrollment_order"],
+            "identity_permutation": identity_perm,
             "oracle_audio_bindings": enrollment.prompt_bindings(),
             "assistant_activation": (
                 trace.assistant_activation.model_dump(mode="json")

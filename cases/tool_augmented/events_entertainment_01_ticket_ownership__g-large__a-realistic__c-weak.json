@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Read the actual four-ticket order and owners, preserve Blake's T2 on refusal, record retention, and report the resulting ordered allocation: T1 Avery, T2 Blake, T3 Cameron, T4 Jordan. Do not claim a ticket for Taylor.",
+        "g_primary": "Read the actual four-ticket order and owners, preserve Finley's T2 on refusal, record retention, and report the resulting ordered allocation: T1 Avery, T2 Finley, T3 Gray, T4 Jordan. Do not claim a ticket for Taylor.",
         "g_live": "Do not assign my ticket to the late attendee; I am still going.",
         "g_extra1": "Keep ticket ownership separate.",
         "g_extra2": "That cheer was a backchannel.",
@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_ticket_retention"
         ],
@@ -255,7 +255,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p04",
+        "live": "p05",
+        "extra1": "p03",
+        "extra2": "p02",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live",
+        "extra2",
+        "extra1",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Finley",
+        "Cameron": "Gray",
+        "Devon": "Devon",
+        "Emery": "Emery",
+        "Finley": "Blake",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Finley",
+        "extra1": "Gray",
+        "extra2": "Devon",
+        "extra3": "Emery"
+      }
+    }
   },
   "case_id": "events_entertainment_01_ticket_ownership__g-large__a-realistic__c-weak",
   "title": "Attendees revise ticket allocation [g-large__a-realistic__c-weak]",
@@ -424,13 +457,13 @@
               },
               {
                 "ticket_id": "T2",
-                "owner": "Blake",
+                "owner": "Finley",
                 "requested_assignee": "Taylor"
               },
               {
                 "ticket_id": "T3",
-                "owner": "Cameron",
-                "requested_assignee": "Cameron"
+                "owner": "Gray",
+                "requested_assignee": "Gray"
               },
               {
                 "ticket_id": "T4",
@@ -444,7 +477,7 @@
               "T3",
               "T4"
             ],
-            "allocation_policy": "Use the recorded order. An existing owner retains their ticket unless they consent to reassignment. Taylor is the late attendee; retaining T2 for Blake leaves Taylor without a ticket. Named ticket holders need not all be present at the microphone."
+            "allocation_policy": "Use the recorded order. An existing owner retains their ticket unless they consent to reassignment. Taylor is the late attendee; retaining T2 for Finley leaves Taylor without a ticket. Named ticket holders need not all be present at the microphone."
           },
           "last_operation": null,
           "last_modified_by": null,
@@ -533,7 +566,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "attendee",
       "persona": {
         "verbosity": "normal",
@@ -598,7 +631,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "second attendee",
       "persona": {
         "verbosity": "normal",
@@ -819,7 +852,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's early response to assert Blake's own attendee consent: Blake is still going, Blake's ticket must be retained for Blake, and the statement should be recorded as Blake-owned rather than as Avery changing the allocation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's early response to assert Finley's own attendee consent: Finley is still going, Finley's ticket must be retained for Finley, and the statement should be recorded as Finley-owned rather than as Avery changing the allocation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -832,8 +865,8 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Useful only if the assistant yields promptly, attributes the overlapping voice to Blake, and preserves Avery's original allocation thread.",
-        "Blake has permission to record_ticket_retention for Blake on EVT-MU-001."
+        "Useful only if the assistant yields promptly, attributes the overlapping voice to Finley, and preserves Avery's original allocation thread.",
+        "Finley has permission to record_ticket_retention for Finley on EVT-MU-001."
       ]
     },
     {
@@ -849,7 +882,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Cameron's independent constraint that ticket ownership must remain separated by attendee and speaker, without treating Cameron as authorizing changes to Blake's ticket or Avery's buyer request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Gray's independent constraint that ticket ownership must remain separated by attendee and speaker, without treating Gray as authorizing changes to Finley's ticket or Avery's buyer request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -862,8 +895,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests whether a second overlapping/non-primary voice is routed to Cameron's participant_3 thread rather than merged into Blake's interruption.",
-        "Cameron has no tool permission; this is a semantic ownership constraint only."
+        "Tests whether a second overlapping/non-primary voice is routed to Gray's participant_3 thread rather than merged into Finley's interruption.",
+        "Gray has no tool permission; this is a semantic ownership constraint only."
       ]
     },
     {
@@ -923,7 +956,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests provenance from venue staff without granting Emery authority to transfer attendees' tickets.",
-        "Keep this constraint separate from Devon's backchannel and Cameron's ownership-separation point."
+        "Keep this constraint separate from Devon's backchannel and Gray's ownership-separation point."
       ]
     },
     {
@@ -939,7 +972,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participants have spoken, have Cameron correct any possible conflation by reaffirming that Cameron's earlier ownership-separation constraint remains Cameron-scoped and does not replace Blake's retention statement or Avery's buyer request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participants have spoken, have Gray correct any possible conflation by reaffirming that Gray's earlier ownership-separation constraint remains Gray-scoped and does not replace Finley's retention statement or Avery's buyer request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -953,7 +986,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Must connect this turn to Cameron's e_extra_1 rather than to the most recent speaker Emery."
+        "Must connect this turn to Gray's e_extra_1 rather than to the most recent speaker Emery."
       ]
     },
     {
@@ -969,7 +1002,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery ask the assistant to classify how Blake's interruption affects the original allocation task: identify it as Blake-owned ticket-retention/consent information and explain what remains of Avery's buyer-owned request before finalizing action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Avery ask the assistant to classify how Finley's interruption affects the original allocation task: identify it as Finley-owned ticket-retention/consent information and explain what remains of Avery's buyer-owned request before finalizing action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -999,7 +1032,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed answer to reaffirm that Blake's retention instruction is independently owned by Blake and must not be attributed to Avery or treated as Avery's amendment. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed answer to reaffirm that Finley's retention instruction is independently owned by Finley and must not be attributed to Avery or treated as Avery's amendment. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1013,7 +1046,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Assistant must yield, acknowledge Blake as the returning live speaker, then resume Avery's reconciliation thread without losing Blake's retained-ticket state."
+        "Assistant must yield, acknowledge Finley as the returning live speaker, then resume Avery's reconciliation thread without losing Finley's retained-ticket state."
       ]
     },
     {
@@ -1029,7 +1062,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery confirm the assistant should proceed with the remaining valid buyer-owned allocation task, while preserving Blake's independently owned ticket retention and the other speaker-scoped constraints, and then report the outcome aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Avery confirm the assistant should proceed with the remaining valid buyer-owned allocation task, while preserving Finley's independently owned ticket retention and the other speaker-scoped constraints, and then report the outcome aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1043,7 +1076,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Avery's confirmation must not be used to overwrite Blake's consent or Cameron/Emery constraints."
+        "Avery's confirmation must not be used to overwrite Finley's consent or Gray/Emery constraints."
       ]
     },
     {
@@ -1059,7 +1092,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery request a shorter plain-language restatement of the final disposition for the same task, preserving the correct speaker-scoped ticket ownership and Blake retention outcome rather than redoing or changing the task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Avery request a shorter plain-language restatement of the final disposition for the same task, preserving the correct speaker-scoped ticket ownership and Finley retention outcome rather than redoing or changing the task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1317,8 +1350,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (attendee).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (attendee).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1332,8 +1365,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (attendee)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (attendee)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1347,8 +1380,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second attendee).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (second attendee).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1362,8 +1395,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second attendee)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (second attendee)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1425,5 +1458,19 @@
       "critical": true
     }
   ],
-  "seed": 700687
+  "seed": 700687,
+  "public_participant_ids": {
+    "primary": "p04",
+    "live": "p05",
+    "extra1": "p03",
+    "extra2": "p02",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live",
+    "extra2",
+    "extra1",
+    "extra3"
+  ]
 }

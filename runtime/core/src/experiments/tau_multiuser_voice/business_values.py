@@ -17,7 +17,7 @@ RULES = {
  'healthcare_care_01_appointment_consent': {'appointment_slot':'label'},
  'hospitality_03_table_side_talk': {'entree':'label','primary_order':'label'},
  'hospitality_04_bill_split': {'items.[]':'label','live_pays_items.[]':'label'},
- 'housing_location_02_roommate_commutes': {'mode':'label','destination':'label','commutes_by_user.*.mode':'label','commutes_by_user.*.destination':'label','commutes.*.0':'label','commutes.*.1':'label'},
+ 'housing_location_02_roommate_commutes': {'mode':'commute_mode','destination':'label','commutes_by_user.*.mode':'commute_mode','commutes_by_user.*.destination':'label','commutes.*.0':'commute_mode','commutes.*.1':'label'},
  'meeting_02_assignee_correction': {'due_date':'weekday'},
  'meeting_04_quiet_dissenter': {'stance':'label','votes.*':'label','live_position':'label'},
  'meeting_05_result_due_date_update': {'task_name':'label','task':'label','due_date':'weekday'},
@@ -29,11 +29,14 @@ RULES = {
  'shared_home_02_media_backchannel': {'album':'label'},
  'shared_home_03_grocery_threads': {'items_by_owner.*.[]':'label','excluded_items_by_owner.*.[]':'label','lists.*.[]':'label','live_excluded_items.[]':'label'},
  'telecom_04_roaming_interpreter': {'region':'label'},
+ 'travel_identity_01_passport_digit_correction': {'passport_number':'document_number','corrected_candidate':'document_number'},
+ 'travel_identity_03_document_interpreter': {'visa_number':'document_number'},
  'vehicle_01_driver_destination': {'destination':'label','active_destination':'label'},
 }
 WEEKDAYS = {x.casefold():x for x in ('Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday')}
 REPORTS = {'all accounted for':'all_accounted_for','one unaccounted for':'one_unaccounted_for','one person unaccounted for':'one_unaccounted_for'}
 REFUNDS = {'original payment method':'original_payment_method'}
+COMMUTE_MODES = {'walk':'walking','walking':'walking','on foot':'walking','public transit':'transit','transit':'transit','bike':'cycling','bicycle':'cycling','cycling':'cycling','drive':'driving','car':'driving','driving':'driving'}
 
 def enabled(case=None):
  mode=os.environ.get('MUBENCH_BUSINESS_VALUE_CONTRACT')
@@ -67,6 +70,12 @@ def scalar(kind,value):
   m=re.fullmatch(r'([A-Za-z]+)\s+(\d{1,2}:\d{2})',text)
   if m and m[1].casefold() in WEEKDAYS:return WEEKDAYS[m[1].casefold()]+' '+_time(m[2])
   return value
+ if kind=='document_number':
+  compact=re.sub(r'[\s-]+','',text)
+  return compact.upper() if re.fullmatch(r'[A-Za-z]+[0-9]+',compact) else value
+ if kind=='commute_mode':
+  key=re.sub(r'[_\s-]+',' ',text).casefold()
+  return COMMUTE_MODES.get(key,text.casefold())
  if kind in {'report','refund'}:
   table=REPORTS if kind=='report' else REFUNDS
   key=re.sub(r'[_\s-]+',' ',text).casefold()
@@ -123,6 +132,8 @@ def annotate_schema(schema,scene):
    'slot':'Use the actual returned weekday and HH:MM slot. Weekday case and hour zero padding are equivalent; other slots are not.',
    'report':'Known equivalent encodings include all_accounted_for / all accounted for, and one_unaccounted_for / one unaccounted for / one person unaccounted for. These distinguish zero missing from exactly one missing; other reports are not guessed.',
    'refund':'original_payment_method and original payment method identify the same refund channel. Other destinations remain distinct.',
+   'document_number':'Use an uppercase alphanumeric document number without spaces or hyphens; letter case, spaces and hyphens are normalized equivalently while every letter and digit must match exactly.',
+   'commute_mode':'Transport mode label (for example walking or transit); finite spoken equivalents such as walk -> walking and public transit -> transit are normalized equivalently while distinct modes remain distinct.',
   }
   kinds={kind for path,kind in RULES[scene].items() if path.split('.')[0]==field}
   note=' '.join(notes[k] for k in sorted(kinds))

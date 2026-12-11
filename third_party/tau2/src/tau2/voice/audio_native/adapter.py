@@ -233,18 +233,23 @@ class DiscreteTimeAdapter(ABC):
         await self._flush_pending_tool_results()
 
         # 2. Create tick result
+        input_bps = getattr(
+            self, "input_bytes_per_second", self.audio_format.bytes_per_second
+        )
+        silence_byte = (
+            b"\x00"
+            if self.audio_format.encoding.is_linear_pcm
+            else TELEPHONY_ULAW_SILENCE
+        )
         result = TickResult(
             tick_number=tick_number,
             audio_sent_bytes=len(user_audio),
-            audio_sent_duration_ms=(
-                len(user_audio) / self.audio_format.bytes_per_second
-            )
-            * 1000,
+            audio_sent_duration_ms=(len(user_audio) / input_bps) * 1000,
             user_audio_data=user_audio,
             cumulative_user_audio_at_tick_start_ms=self._cumulative_user_audio_ms,
             bytes_per_tick=self.bytes_per_tick,
             bytes_per_second=self.audio_format.bytes_per_second,
-            silence_byte=TELEPHONY_ULAW_SILENCE,
+            silence_byte=silence_byte,
         )
 
         # 3. Prepend buffered audio from previous tick

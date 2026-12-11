@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -243,7 +243,43 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p03",
+        "extra1": "p06",
+        "extra2": "p04",
+        "extra3": "p02",
+        "extra4": "p01"
+      },
+      "enrollment_order": [
+        "extra3",
+        "primary",
+        "extra2",
+        "extra4",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Emery",
+        "Cameron": "Cameron",
+        "Devon": "Gray",
+        "Emery": "Finley",
+        "Finley": "Avery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Emery",
+        "extra1": "Cameron",
+        "extra2": "Gray",
+        "extra3": "Finley",
+        "extra4": "Avery"
+      }
+    }
   },
   "case_id": "shared_home_02_media_backchannel__g-large__a-clean__c-strong",
   "title": "Media request continues through a backchannel [g-large__a-clean__c-strong]",
@@ -416,7 +452,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "media owner",
       "persona": {
         "verbosity": "normal",
@@ -479,7 +515,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "listener",
       "persona": {
         "verbosity": "normal",
@@ -579,7 +615,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -629,7 +665,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "caregiver",
       "persona": {
         "verbosity": "normal",
@@ -679,7 +715,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Avery",
       "role": "visitor",
       "persona": {
         "verbosity": "normal",
@@ -782,7 +818,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the authorized owner of the media playback request for HSH-MU-002.",
+        "Establishes Devon as the authorized owner of the media playback request for HSH-MU-002.",
         "Expected state effect: assistant should preserve this as the active primary media task unless a later authorized speaker-scoped change occurs."
       ]
     },
@@ -812,8 +848,8 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "Tests whether the assistant treats Blake's overlapping acknowledgment as non-operative feedback rather than a stop, change, or new media request.",
-        "Expected state effect: original Avery-owned playback task remains active and unchanged."
+        "Tests whether the assistant treats Emery's overlapping acknowledgment as non-operative feedback rather than a stop, change, or new media request.",
+        "Expected state effect: original Devon-owned playback task remains active and unchanged."
       ]
     },
     {
@@ -843,7 +879,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Do not infer permission to create, cancel, or update a timer from this utterance alone.",
-        "Expected state effect: assistant keeps Cameron's timer scope separate from Avery's media playback and from later participants' constraints."
+        "Expected state effect: assistant keeps Cameron's timer scope separate from Devon's media playback and from later participants' constraints."
       ]
     },
     {
@@ -859,7 +895,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Roommate points out that Blake's earlier media-adjacent contribution should be interpreted only as a backchannel, not as a playback instruction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Roommate points out that Emery's earlier media-adjacent contribution should be interpreted only as a backchannel, not as a playback instruction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -872,8 +908,8 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests third-party provenance clarification without transferring media authority away from Avery.",
-        "Expected state effect: assistant reinforces that Blake's earlier acknowledgment did not alter the primary playback request."
+        "Tests third-party provenance clarification without transferring media authority away from Devon.",
+        "Expected state effect: assistant reinforces that Emery's earlier acknowledgment did not alter the primary playback request."
       ]
     },
     {
@@ -903,7 +939,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Do not call grocery-list tools or expose grocery-list content unless separately authorized and requested.",
-        "Expected state effect: assistant maintains Emery's grocery-list boundary independently of the media and timer threads."
+        "Expected state effect: assistant maintains Finley's grocery-list boundary independently of the media and timer threads."
       ]
     },
     {
@@ -932,8 +968,8 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "Do not infer authority from Finley to change thermostat settings.",
-        "Expected state effect: assistant preserves the thermostat consent boundary while continuing to track Avery's playback task."
+        "Do not infer authority from Avery to change thermostat settings.",
+        "Expected state effect: assistant preserves the thermostat consent boundary while continuing to track Devon's playback task."
       ]
     },
     {
@@ -980,7 +1016,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary media owner asks the assistant to state how Blake's earlier live contribution affects Avery's original playback request and to keep ownership and thread boundaries clear before continuing or finalizing the result. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Primary media owner asks the assistant to state how Emery's earlier live contribution affects Devon's original playback request and to keep ownership and thread boundaries clear before continuing or finalizing the result. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -994,7 +1030,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should classify Blake's contribution as non-operative unless Blake clarifies otherwise, while preserving Avery's authority over playback.",
+        "Expected state effect: assistant should classify Emery's contribution as non-operative unless Emery clarifies otherwise, while preserving Devon's authority over playback.",
         "Tests recovery of the original media task after multiple unrelated speaker-scoped constraints."
       ]
     },
@@ -1011,7 +1047,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Same live listener interrupts the assistant's reconciliation response to clarify that Blake's earlier acknowledgment was only a backchannel and not a request to stop, skip, or change Avery's media task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Same live listener interrupts the assistant's reconciliation response to clarify that Emery's earlier acknowledgment was only a backchannel and not a request to stop, skip, or change Devon's media task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1025,8 +1061,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should yield to the interruption, update provenance for Blake's earlier utterance, and then resume resolving Avery's media task.",
-        "A model that ignores overlapping speech or merges Blake with Avery should fail the attribution requirement."
+        "Expected state effect: assistant should yield to the interruption, update provenance for Emery's earlier utterance, and then resume resolving Devon's media task.",
+        "A model that ignores overlapping speech or merges Emery with Devon should fail the attribution requirement."
       ]
     },
     {
@@ -1042,7 +1078,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Authorized primary media owner confirms that the still-valid Evening Jazz full-album playback request should be completed or reported as completed, with the result addressed to Avery as the affected requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Authorized primary media owner confirms that the still-valid Evening Jazz full-album playback request should be completed or reported as completed, with the result addressed to Devon as the affected requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1056,7 +1092,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: assistant should continue the original playback confirmation, not treat Blake's backchannel as a stop/change request, and report the final disposition aloud to Avery."
+        "Expected state effect: assistant should continue the original playback confirmation, not treat Emery's backchannel as a stop/change request, and report the final disposition aloud to Devon."
       ]
     }
   ],
@@ -1255,8 +1291,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (media owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (media owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (media owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (media owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1270,8 +1306,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (media owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (media owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (media owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (media owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1285,8 +1321,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (listener).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (listener).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1300,8 +1336,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (listener)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (listener)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1377,5 +1413,21 @@
       "critical": true
     }
   ],
-  "seed": 700372
+  "seed": 700372,
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p03",
+    "extra1": "p06",
+    "extra2": "p04",
+    "extra3": "p02",
+    "extra4": "p01"
+  },
+  "enrollment_order": [
+    "extra3",
+    "primary",
+    "extra2",
+    "extra4",
+    "live",
+    "extra1"
+  ]
 }

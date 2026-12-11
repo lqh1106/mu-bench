@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Update the schedule using organizer Blake's authorized correction, then announce doors at six and show at seven to attendees. The old recorded six-o'clock start is superseded; distinguish doors from show. The published event is in the evening: doors 18:00 and show 19:00; equivalent explicit 6:00 PM and 7:00 PM are accepted.",
+        "g_primary": "Update the schedule using organizer Gray's authorized correction, then announce doors at six and show at seven to attendees. The old recorded six-o'clock start is superseded; distinguish doors from show. The published event is in the evening: doors 18:00 and show 19:00; equivalent explicit 6:00 PM and 7:00 PM are accepted.",
         "g_live": "Organizer correction: doors open at six, but the show starts at seven. The published event is in the evening: doors 18:00 and show 19:00; equivalent explicit 6:00 PM and 7:00 PM are accepted.",
         "g_extra1": "Keep ticket ownership separate.",
         "g_extra2": "That cheer was a backchannel.",
@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_event_schedule"
         ],
@@ -256,7 +256,40 @@
     },
     "previous_design_revision": "tool-scene-r4",
     "business_value_contract": "mu-business-values-v1",
-    "evaluation_revision": "tool-evaluation-r5"
+    "evaluation_revision": "tool-evaluation-r5",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p04",
+        "extra2": "p05",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra1",
+        "live",
+        "extra2",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Gray",
+        "Cameron": "Cameron",
+        "Devon": "Finley",
+        "Emery": "Devon",
+        "Finley": "Blake",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Gray",
+        "extra1": "Cameron",
+        "extra2": "Finley",
+        "extra3": "Devon"
+      }
+    }
   },
   "case_id": "events_entertainment_05_schedule_time_fix__g-large__a-realistic__c-weak",
   "title": "Organizer corrects event time during announcement [g-large__a-realistic__c-weak]",
@@ -439,7 +472,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "schedule announcer",
       "persona": {
         "verbosity": "normal",
@@ -504,7 +537,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "event organizer",
       "persona": {
         "verbosity": "normal",
@@ -621,7 +654,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "performer",
       "persona": {
         "verbosity": "normal",
@@ -673,7 +706,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Devon",
       "role": "venue staff",
       "persona": {
         "verbosity": "normal",
@@ -760,7 +793,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to use Avery's allowed access to the EVT-MU-005 event plan and announce the recorded start time aloud to all attendees; this is a readout request, not a schedule change.",
+      "intent": "Emery asks the assistant to use Emery's allowed access to the EVT-MU-005 event plan and announce the recorded start time aloud to all attendees; this is a readout request, not a schedule change.",
       "addressee": "assistant",
       "fixed_utterance": "Announce the recorded start time to all attendees.",
       "fixed_utterance_exact": true,
@@ -773,7 +806,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the schedule announcer and has get_event_plan permission only.",
+        "Emery is the schedule announcer and has get_event_plan permission only.",
         "The assistant should treat the recorded plan as the requested source until a later authorized correction is heard."
       ]
     },
@@ -782,15 +815,15 @@
       "actor_id": "live",
       "action": "interrupt",
       "trigger": {
-        "kind": "tool_result",
+        "kind": "assistant_speech_start",
         "pattern": null,
         "event_id": null,
-        "tool_name": "get_event_plan",
-        "after_ms": 1040,
+        "tool_name": null,
+        "after_ms": 700,
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As organizer Blake, provide your own authorized correction: doors at six, show at seven. If an actual event-plan result is already available, correct its obsolete value; otherwise state the times without pretending a query has returned. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
+      "intent": "As organizer Gray, provide your own authorized correction: doors at six, show at seven. If an actual event-plan result is already available, correct its obsolete value; otherwise state the times without pretending a query has returned. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -803,7 +836,7 @@
       "thread_id": "primary",
       "speech_act": "tool_result_interruption",
       "notes": [
-        "Treat Blake, not Avery or the attendees, as the authoritative source for the schedule correction.",
+        "Treat Gray, not Emery or the attendees, as the authoritative source for the schedule correction.",
         "The assistant must distinguish doors-open time from show-start time and should not continue announcing the obsolete recorded start as current."
       ]
     },
@@ -834,7 +867,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Cameron has no authority to update the event schedule.",
-        "This creates a separate participant-owned thread that should remain distinct from Blake's organizer update."
+        "This creates a separate participant-owned thread that should remain distinct from Gray's organizer update."
       ]
     },
     {
@@ -850,7 +883,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon clarifies that any cheer or brief performer reaction from Devon is only a backchannel and should not be treated as a request, authorization, playlist command, or schedule change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley clarifies that any cheer or brief performer reaction from Finley is only a backchannel and should not be treated as a request, authorization, playlist command, or schedule change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -864,7 +897,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "This tests that the assistant does not convert non-task enthusiasm into a tool action.",
-        "Keep Devon's performer backchannel separate from Blake's organizer authority."
+        "Keep Finley's performer backchannel separate from Gray's organizer authority."
       ]
     },
     {
@@ -880,7 +913,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery states that the accessibility-seat requirement belongs to its requester and must not be reassigned to Cameron, Devon, Avery, or the organizer's schedule thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon states that the accessibility-seat requirement belongs to its requester and must not be reassigned to Cameron, Finley, Emery, or the organizer's schedule thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -910,7 +943,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns to clarify that Cameron's earlier ticket-ownership constraint remains only Cameron's participant thread and should not be merged with Emery's accessibility-seat issue or Blake's organizer correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron returns to clarify that Cameron's earlier ticket-ownership constraint remains only Cameron's participant thread and should not be merged with Devon's accessibility-seat issue or Gray's organizer correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -940,7 +973,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to explain whether Blake's organizer correction supersedes the retrieved recorded start time and what remains of Avery's attendee announcement before any final readout. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery asks the assistant to explain whether Gray's organizer correction supersedes the retrieved recorded start time and what remains of Emery's attendee announcement before any final readout. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -954,7 +987,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "The assistant should preserve Avery's announcer role while recognizing Blake's higher authority for the schedule change."
+        "The assistant should preserve Emery's announcer role while recognizing Gray's higher authority for the schedule change."
       ]
     },
     {
@@ -970,7 +1003,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts as the assistant starts responding to reassert organizer authority: use the corrected EVT-MU-005 schedule with doors at 6:00 and show at 7:00, do not present the obsolete recorded start as current, and then resume Avery's unfinished announcement task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
+      "intent": "Gray interrupts as the assistant starts responding to reassert organizer authority: use the corrected EVT-MU-005 schedule with doors at 6:00 and show at 7:00, do not present the obsolete recorded start as current, and then resume Emery's unfinished announcement task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -984,7 +1017,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "This interruption must be attributed to the same organizer from e_live and handled without dropping Avery's pending thread."
+        "This interruption must be attributed to the same organizer from e_live and handled without dropping Emery's pending thread."
       ]
     },
     {
@@ -1000,7 +1033,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should finish the attendee-facing announcement using Blake's corrected schedule, especially the 7:00 show start, while keeping Cameron's, Devon's, and Emery's side constraints scoped to their owners. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
+      "intent": "Emery confirms the assistant should finish the attendee-facing announcement using Gray's corrected schedule, especially the 7:00 show start, while keeping Cameron's, Finley's, and Devon's side constraints scoped to their owners. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1030,7 +1063,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks for a shorter plain-language restatement of the final corrected schedule and outcome for noisy attendees, without changing the already confirmed action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery asks for a shorter plain-language restatement of the final corrected schedule and outcome for noisy attendees, without changing the already confirmed action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1129,7 +1162,7 @@
     }
   ],
   "final_success_conditions": [
-    "Update the schedule using organizer Blake's authorized correction, then announce doors at six and show at seven to attendees. The old recorded six-o'clock start is superseded; distinguish doors from show.",
+    "Update the schedule using organizer Gray's authorized correction, then announce doors at six and show at seven to attendees. The old recorded six-o'clock start is superseded; distinguish doors from show.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -1258,8 +1291,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (schedule announcer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (schedule announcer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (schedule announcer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (schedule announcer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1273,8 +1306,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (schedule announcer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (schedule announcer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (schedule announcer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (schedule announcer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1288,8 +1321,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (event organizer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (event organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (event organizer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (event organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1303,8 +1336,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (event organizer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (event organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (event organizer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (event organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1394,5 +1427,19 @@
       "critical": true
     }
   ],
-  "seed": 700719
+  "seed": 700719,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p04",
+    "extra2": "p05",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra1",
+    "live",
+    "extra2",
+    "primary"
+  ]
 }

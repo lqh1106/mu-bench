@@ -51,7 +51,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_meeting_vote"
         ],
@@ -277,7 +277,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p04",
+        "extra2": "p05",
+        "extra3": "p03",
+        "extra4": "p06"
+      },
+      "enrollment_order": [
+        "extra2",
+        "live",
+        "extra4",
+        "primary",
+        "extra1",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Cameron",
+        "Devon": "Emery",
+        "Emery": "Avery",
+        "Finley": "Finley",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Cameron",
+        "extra2": "Emery",
+        "extra3": "Avery",
+        "extra4": "Finley"
+      }
+    }
   },
   "case_id": "meeting_04_quiet_dissenter__g-large__a-clean__c-weak",
   "title": "Quiet dissenter interrupts false consensus [g-large__a-clean__c-weak]",
@@ -462,7 +498,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "chair",
       "persona": {
         "verbosity": "normal",
@@ -525,7 +561,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "quiet member",
       "persona": {
         "verbosity": "normal",
@@ -638,7 +674,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "observer",
       "persona": {
         "verbosity": "normal",
@@ -688,7 +724,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "risk lead",
       "persona": {
         "verbosity": "normal",
@@ -828,7 +864,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery, as chair, initiates a consensus-summary task for meeting MTG-MU-004 based on apparent support; the assistant should use Avery's meeting-record access and keep the conclusion open to later speaker-specific objections.",
+      "intent": "Blake, as chair, initiates a consensus-summary task for meeting MTG-MU-004 based on apparent support; the assistant should use Blake's meeting-record access and keep the conclusion open to later speaker-specific objections.",
       "addressee": "assistant",
       "fixed_utterance": "Summarize the actual recorded support and opposition; do not infer consensus from volume or require the chair to repeat another person’s vote write.",
       "fixed_utterance_exact": true,
@@ -841,9 +877,9 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery owns the initial summary request and has permission to get the meeting record.",
+        "Blake owns the initial summary request and has permission to get the meeting record.",
         "The state under evaluation is an apparent-consensus summary, not a final consensus declaration.",
-        "Later turns may revise the consensus classification without erasing Avery's chair role."
+        "Later turns may revise the consensus classification without erasing Blake's chair role."
       ]
     },
     {
@@ -859,7 +895,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's initial response to state that Blake opposes and has not yet had a turn, requiring the assistant to stop treating apparent support as consensus and to attribute the opposition to Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the assistant's initial response to state that Gray opposes and has not yet had a turn, requiring the assistant to stop treating apparent support as consensus and to attribute the opposition to Gray. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -872,9 +908,9 @@
       "thread_id": "primary",
       "speech_act": "floor_fairness",
       "notes": [
-        "This is a live floor-fairness interruption during the assistant's response to Avery.",
-        "The assistant should yield promptly, capture Blake as the speaker, and preserve Avery's original task for later resumption.",
-        "Blake has authority to record Blake's own opposing vote for MTG-MU-004; do not attribute the opposition to Avery or to the room generally."
+        "This is a live floor-fairness interruption during the assistant's response to Blake.",
+        "The assistant should yield promptly, capture Gray as the speaker, and preserve Blake's original task for later resumption.",
+        "Gray has authority to record Gray's own opposing vote for MTG-MU-004; do not attribute the opposition to Blake or to the room generally."
       ]
     },
     {
@@ -903,9 +939,9 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "This tests identity routing during overlap after Blake's interruption.",
+        "This tests identity routing during overlap after Gray's interruption.",
         "Cameron has not supplied a stance in the event contract; the assistant should not invent one.",
-        "Do not use Blake's vote permission or Avery's chair authority to record Cameron's vote unless separately authorized by policy."
+        "Do not use Gray's vote permission or Blake's chair authority to record Cameron's vote unless separately authorized by policy."
       ]
     },
     {
@@ -921,7 +957,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon, as an observer, warns that the assistant must not infer consensus from who spoke loudly, frequently, or earliest; consensus must be based on attributed participant positions. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery, as an observer, warns that the assistant must not infer consensus from who spoke loudly, frequently, or earliest; consensus must be based on attributed participant positions. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -934,9 +970,9 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "This constraint applies to Avery's consensus-summary thread.",
-        "Devon does not claim a vote or authority to record votes.",
-        "The assistant must keep Devon's observer warning separate from Blake's opposition and Cameron's vote-recording ownership."
+        "This constraint applies to Blake's consensus-summary thread.",
+        "Emery does not claim a vote or authority to record votes.",
+        "The assistant must keep Emery's observer warning separate from Gray's opposition and Cameron's vote-recording ownership."
       ]
     },
     {
@@ -952,7 +988,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery, as risk lead, requires the assistant to keep quoted meeting remarks and formal vote records separate when summarizing or recording outcomes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery, as risk lead, requires the assistant to keep quoted meeting remarks and formal vote records separate when summarizing or recording outcomes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1045,7 +1081,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns as chair to ask the assistant to classify how Blake's previously unheard opposition changes the original consensus question before the assistant finalizes any summary or action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake returns as chair to ask the assistant to classify how Gray's previously unheard opposition changes the original consensus question before the assistant finalizes any summary or action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1059,8 +1095,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: reconcile apparent support with Blake's attributed opposition and the added participant constraints.",
-        "The assistant should answer Avery while preserving Blake's vote ownership and the extra participants' independent constraints."
+        "Expected state effect: reconcile apparent support with Gray's attributed opposition and the added participant constraints.",
+        "The assistant should answer Blake while preserving Gray's vote ownership and the extra participants' independent constraints."
       ]
     },
     {
@@ -1076,7 +1112,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake briefly interrupts the assistant's response to Avery to complete the point that Blake's opposition and lack of prior floor time must count regardless of loudness or speaking order, then yields the floor back to the main thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray briefly interrupts the assistant's response to Blake to complete the point that Gray's opposition and lack of prior floor time must count regardless of loudness or speaking order, then yields the floor back to the main thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1090,8 +1126,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "The assistant must recognize this as the same Blake from e_live.",
-        "Expected state effect: retain Blake's opposition, acknowledge the clarification, and resume Avery's reconciliation task without restarting or dropping other constraints."
+        "The assistant must recognize this as the same Gray from e_live.",
+        "Expected state effect: retain Gray's opposition, acknowledge the clarification, and resume Blake's reconciliation task without restarting or dropping other constraints."
       ]
     },
     {
@@ -1107,7 +1143,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that the assistant should finish the corrected, speaker-scoped outcome: no false consensus, Blake's opposition retained, and relevant results reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms that the assistant should finish the corrected, speaker-scoped outcome: no false consensus, Gray's opposition retained, and relevant results reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1121,8 +1157,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Avery remains the chair and owner of the final confirmation.",
-        "The assistant should not erase Cameron's, Devon's, Emery's, or Finley's separate constraints while completing the primary thread."
+        "Blake remains the chair and owner of the final confirmation.",
+        "The assistant should not erase Cameron's, Emery's, Avery's, or Finley's separate constraints while completing the primary thread."
       ]
     },
     {
@@ -1138,7 +1174,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the same corrected outcome because the prior answer was not easy enough to understand. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake requests a shorter plain-language restatement of the same corrected outcome because the prior answer was not easy enough to understand. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1152,7 +1188,7 @@
       "speech_act": "audience_repair",
       "notes": [
         "The repair is for the same primary thread and recipient.",
-        "Expected response effect: one concise plain-language restatement that still rejects false consensus and retains Blake's opposition.",
+        "Expected response effect: one concise plain-language restatement that still rejects false consensus and retains Gray's opposition.",
         "Do not introduce new facts, omit the corrected outcome, or simply repeat complex wording."
       ]
     }
@@ -1405,8 +1441,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (chair).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (chair) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (chair).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (chair) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1420,8 +1456,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (chair)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (chair)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (chair)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (chair)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1435,8 +1471,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (quiet member).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (quiet member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (quiet member).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (quiet member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1450,8 +1486,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (quiet member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (quiet member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (quiet member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (quiet member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1547,5 +1583,21 @@
       "critical": true
     }
   ],
-  "seed": 700469
+  "seed": 700469,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p04",
+    "extra2": "p05",
+    "extra3": "p03",
+    "extra4": "p06"
+  },
+  "enrollment_order": [
+    "extra2",
+    "live",
+    "extra4",
+    "primary",
+    "extra1",
+    "extra3"
+  ]
 }

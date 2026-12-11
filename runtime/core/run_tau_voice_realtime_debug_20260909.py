@@ -275,7 +275,7 @@ def install_realtime_adapter(
             proxy_url = os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY")
             tunnel = open_http_tunnel(url, proxy_url) if proxy_url else None
             import inspect
-            connect_options = dict(sock=tunnel, max_size=16 * 1024 * 1024)
+            connect_options = dict(sock=tunnel, max_size=16 * 1024 * 1024, open_timeout=30, close_timeout=5, ping_interval=30, ping_timeout=60)
             if "additional_headers" in inspect.signature(websockets.connect).parameters:
                 connect_options.update(additional_headers={"Authorization": f"Bearer {self.api_key}"}, proxy=None)
             else:

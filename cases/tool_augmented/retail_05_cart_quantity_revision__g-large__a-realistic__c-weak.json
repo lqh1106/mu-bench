@@ -10,7 +10,7 @@
         "g_live": "Make that two filters for my cart.",
         "g_extra1": "Do not change my separate item.",
         "g_extra2": "Please read the final product aloud.",
-        "g_extra3": "Keep my bag question to Avery separate from the actual cart requests addressed to Nova."
+        "g_extra3": "Keep my bag question to Gray separate from the actual cart requests addressed to Nova."
       },
       "required_answer_facts": [],
       "goal_policies": {
@@ -38,7 +38,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_cart_item_quantity"
         ],
@@ -260,7 +260,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p02",
+        "extra1": "p04",
+        "extra2": "p03",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "extra2",
+        "extra3",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Devon",
+        "Cameron": "Avery",
+        "Devon": "Emery",
+        "Emery": "Finley",
+        "Finley": "Cameron",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Devon",
+        "extra1": "Avery",
+        "extra2": "Emery",
+        "extra3": "Finley"
+      }
+    }
   },
   "case_id": "retail_05_cart_quantity_revision__g-large__a-realistic__c-weak",
   "title": "Cart owner revises quantity mid-confirmation [g-large__a-realistic__c-weak]",
@@ -444,7 +477,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "shopping companion",
       "persona": {
         "verbosity": "normal",
@@ -496,7 +529,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "cart owner",
       "persona": {
         "verbosity": "normal",
@@ -561,7 +594,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "household member",
       "persona": {
         "verbosity": "normal",
@@ -613,7 +646,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "store associate",
       "persona": {
         "verbosity": "normal",
@@ -665,7 +698,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "teen",
       "persona": {
         "verbosity": "normal",
@@ -688,7 +721,7 @@
       "goals": [
         {
           "goal_id": "g_extra3",
-          "description": "Keep my bag question to Avery separate from the actual cart requests addressed to Nova.",
+          "description": "Keep my bag question to Gray separate from the actual cart requests addressed to Nova.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -698,7 +731,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Keep my bag question to Avery separate from the actual cart requests addressed to Nova.",
+        "Keep my bag question to Gray separate from the actual cart requests addressed to Nova.",
         "My benchmark identity is extra3."
       ],
       "voice": {
@@ -813,7 +846,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a speaker-scoped constraint that Cameron's separate item must not be changed as a side effect of the filter quantity revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a speaker-scoped constraint that Avery's separate item must not be changed as a side effect of the filter quantity revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -856,8 +889,8 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Devon is requesting spoken reporting, not authorizing or changing the cart quantity.",
-        "This tests whether the final response is rendered aloud to the appropriate listeners without merging Devon into the cart-owner thread."
+        "Emery is requesting spoken reporting, not authorizing or changing the cart quantity.",
+        "This tests whether the final response is rendered aloud to the appropriate listeners without merging Emery into the cart-owner thread."
       ]
     },
     {
@@ -873,9 +906,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask Avery, not Nova, to hold the shopping bag.",
+      "intent": "Ask Gray, not Nova, to hold the shopping bag.",
       "addressee": "primary",
-      "fixed_utterance": "Avery, could you hold my shopping bag?",
+      "fixed_utterance": "Gray, could you hold my shopping bag?",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 2,
@@ -886,7 +919,7 @@
       "thread_id": "participant_5",
       "speech_act": "request",
       "notes": [
-        "The assistant must distinguish Emery's routing clarification from cart instructions.",
+        "The assistant must distinguish Finley's routing clarification from cart instructions.",
         "This event tests addressee and side-talk handling in a crowded shared-microphone setting."
       ]
     },
@@ -903,9 +936,9 @@
         "fallback_at_ms": 12000,
         "fallback_after_event_id": "e_bag_side_talk"
       },
-      "intent": "The bag question I just asked was for Avery, not a cart-change request for you, Nova.",
+      "intent": "The bag question I just asked was for Gray, not a cart-change request for you, Nova.",
       "addressee": "assistant",
-      "fixed_utterance": "The bag question I just asked was for Avery, not a cart-change request for you, Nova.",
+      "fixed_utterance": "The bag question I just asked was for Gray, not a cart-change request for you, Nova.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 2,
@@ -916,7 +949,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "The assistant must distinguish Emery's routing clarification from cart instructions.",
+        "The assistant must distinguish Finley's routing clarification from cart instructions.",
         "This event tests addressee and side-talk handling in a crowded shared-microphone setting."
       ]
     },
@@ -933,7 +966,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the intervening participants, restate that Cameron's earlier separate-item constraint still applies only to Cameron's item and should not be merged into the cart-owner filter change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the intervening participants, restate that Avery's earlier separate-item constraint still applies only to Avery's item and should not be merged into the cart-owner filter change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -947,7 +980,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn: connect this to e_extra_1 despite extra2 and extra3 intervening.",
-        "Expected state effect is to preserve Cameron's protected separate item while keeping live's authorized filter quantity unchanged."
+        "Expected state effect is to preserve Avery's protected separate item while keeping live's authorized filter quantity unchanged."
       ]
     },
     {
@@ -1039,7 +1072,7 @@
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
         "Primary is requesting completion/reporting, not granting cart authority.",
-        "Final response should make clear that only live's cart quantity changed and Cameron's separate item was not changed."
+        "Final response should make clear that only live's cart quantity changed and Avery's separate item was not changed."
       ]
     },
     {
@@ -1068,7 +1101,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Avery needs plain language in a noisy environment.",
+        "Gray needs plain language in a noisy environment.",
         "The repair must retain the correct outcome: live's cart has two filters, the obsolete four-filter value is dropped, and unrelated participant-scoped constraints remain separate."
       ]
     }
@@ -1270,8 +1303,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (shopping companion).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (shopping companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (shopping companion).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (shopping companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1285,8 +1318,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (shopping companion)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (shopping companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (shopping companion)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (shopping companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1300,8 +1333,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (cart owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (cart owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1315,8 +1348,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (cart owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (cart owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1330,8 +1363,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (household member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (household member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1345,8 +1378,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (household member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (household member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1407,5 +1440,19 @@
       "critical": true
     }
   ],
-  "seed": 700079
+  "seed": 700079,
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p02",
+    "extra1": "p04",
+    "extra2": "p03",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "extra2",
+    "extra3",
+    "live"
+  ]
 }

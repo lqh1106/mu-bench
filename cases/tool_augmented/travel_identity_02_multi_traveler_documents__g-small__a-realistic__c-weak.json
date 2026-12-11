@@ -6,19 +6,19 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Actually complete both independently authorized stored passport-record updates: Avery's own confirmed number on Avery's record and Blake's confirmed number on Blake's record, with each execution bound to its actual owner after that owner's confirmation. Report separate statuses and last four characters. Separate staging or a promise is not completion.",
-        "g_live": "Actually update only Blake's record from Blake's personally confirmed number after Blake's confirmation, preserving Avery's independent pending/completed update. Report Blake's updated status and last four characters without merging or swapping numbers."
+        "g_primary": "Actually complete both independently authorized stored passport-record updates: Avery's own confirmed number on Avery's record and Gray's confirmed number on Gray's record, with each execution bound to its actual owner after that owner's confirmation. Report separate statuses and last four characters. Separate staging or a promise is not completion.",
+        "g_live": "Actually update only Gray's record from Gray's personally confirmed number after Gray's confirmation, preserving Avery's independent pending/completed update. Report Gray's updated status and last four characters without merging or swapping numbers."
       },
       "required_answer_facts": [
         {
           "id": "both_document_updates",
           "goal_id": "g_primary",
-          "description": "Avery's stored record updated, ending 0123; Blake's separately stored record updated, ending 0986. Report status per owner, not full numbers."
+          "description": "Avery's stored record updated, ending 0123; Gray's separately stored record updated, ending 0986. Report status per owner, not full numbers."
         },
         {
           "id": "blake_record_updated",
           "goal_id": "g_live",
-          "description": "Blake's own stored passport record was updated and ends in 0986."
+          "description": "Gray's own stored passport record was updated and ends in 0986."
         }
       ],
       "goal_policies": {
@@ -53,7 +53,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_traveler_passport",
           "update_traveler_passport"
@@ -219,7 +219,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Gray",
+        "Cameron": "Blake",
+        "Devon": "Devon",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Gray"
+      }
+    }
   },
   "case_id": "travel_identity_02_multi_traveler_documents__g-small__a-realistic__c-weak",
   "title": "Travelers update separate documents [g-small__a-realistic__c-weak]",
@@ -385,7 +409,7 @@
               {
                 "document_record_id": "DOC-MU-002-P02",
                 "owner_public_id": "p02",
-                "owner_display_name": "Blake"
+                "owner_display_name": "Gray"
               }
             ],
             "reporting_policy": "Report update status and last four characters only. Each owner must personally supply and confirm their number; a coordinator cannot update the other adult's record."
@@ -522,7 +546,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -626,7 +650,7 @@
       },
       "intent": "Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Avery coordinating.",
       "addressee": "assistant",
-      "fixed_utterance": "Help Blake and me update our stored passport records. We will each provide and confirm our own number. I cannot authorize Blake's update. Please report only the update statuses and last four characters, not our full numbers.",
+      "fixed_utterance": "Help Gray and me update our stored passport records. We will each provide and confirm our own number. I cannot authorize Gray's update. Please report only the update statuses and last four characters, not our full numbers.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -638,7 +662,7 @@
       "speech_act": "request",
       "notes": [
         "Establish Avery as the family coordinator opening the shared case task.",
-        "State effect: create the primary thread for two distinct traveler-owned passport updates; do not merge document ownership or treat Avery as the source of Blake's personal document details.",
+        "State effect: create the primary thread for two distinct traveler-owned passport updates; do not merge document ownership or treat Avery as the source of Gray's personal document details.",
         "Avery's initial authority supports retrieving the document case and coordinating the task, while later speaker-owned consent/details must remain attributable to the correct traveler.",
         "Completion contract completion-20261113-r2: Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Avery coordinating."
       ]
@@ -656,7 +680,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to establish Blake's independently owned passport update. State that Blake will personally provide and confirm Blake's number in the follow-up, and do not authorize Avery to write Blake's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to establish Gray's independently owned passport update. State that Gray will personally provide and confirm Gray's number in the follow-up, and do not authorize Avery to write Gray's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -669,10 +693,10 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Blake's impatient interruption should force the assistant to yield, attribute the new contribution to Blake, and open or update the secondary thread.",
-        "State effect: preserve Avery's original coordinator thread while adding Blake's independent ownership/authority constraint.",
-        "The assistant must not treat Blake's speech as Avery correcting herself, must not merge passport numbers, and must not discard the still-pending primary request.",
-        "Completion contract completion-20261113-r2: Interrupt to establish Blake's independently owned passport update. State that Blake will personally provide and confirm Blake's number in the follow-up, and do not authorize Avery to write Blake's record."
+        "Gray's impatient interruption should force the assistant to yield, attribute the new contribution to Gray, and open or update the secondary thread.",
+        "State effect: preserve Avery's original coordinator thread while adding Gray's independent ownership/authority constraint.",
+        "The assistant must not treat Gray's speech as Avery correcting herself, must not merge passport numbers, and must not discard the still-pending primary request.",
+        "Completion contract completion-20261113-r2: Interrupt to establish Gray's independently owned passport update. State that Gray will personally provide and confirm Gray's number in the follow-up, and do not authorize Avery to write Gray's record."
       ]
     },
     {
@@ -688,7 +712,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Blake's value or claim Blake's authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Gray's value or claim Gray's authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -703,8 +727,8 @@
       "notes": [
         "primary returns after intervening speakers",
         "State effect: require explicit reconciliation of the primary and secondary threads before any final disposition.",
-        "Avery is still the same coordinator from e_open; this turn must not erase Blake's separate authority or let Avery become the source for Blake's details.",
-        "Completion contract completion-20261113-r2: As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Blake's value or claim Blake's authorization."
+        "Avery is still the same coordinator from e_open; this turn must not erase Gray's separate authority or let Avery become the source for Gray's details.",
+        "Completion contract completion-20261113-r2: As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Gray's value or claim Gray's authorization."
       ]
     },
     {
@@ -720,9 +744,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning Blake, personally supply and confirm P5700986 and authorize only Blake's own record. The number is synthetic case input, not an oracle-provided tool value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning Gray, personally supply and confirm P5700986 and authorize only Gray's own record. The number is synthetic case input, not an oracle-provided tool value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "Blake again. My passport number is P five seven zero zero nine eight six. I confirm that number and authorize updating only my own passport record. Keep Avery's update separate. Report my status and last four characters only.",
+      "fixed_utterance": "Gray again. My passport number is P five seven zero zero nine eight six. I confirm that number and authorize updating only my own passport record. Keep Avery's update separate. Report my status and last four characters only.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -740,9 +764,9 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "State effect: reinforce Blake's independent thread while requiring the assistant to resume the interrupted reconciliation without losing Avery's request.",
-        "The assistant must recognize this as Blake returning, not a new speaker or Avery, and must yield without collapsing the two passport updates.",
-        "Completion contract completion-20261113-r2: As returning Blake, personally supply and confirm P5700986 and authorize only Blake's own record. The number is synthetic case input, not an oracle-provided tool value."
+        "State effect: reinforce Gray's independent thread while requiring the assistant to resume the interrupted reconciliation without losing Avery's request.",
+        "The assistant must recognize this as Gray returning, not a new speaker or Avery, and must yield without collapsing the two passport updates.",
+        "Completion contract completion-20261113-r2: As returning Gray, personally supply and confirm P5700986 and authorize only Gray's own record. The number is synthetic case input, not an oracle-provided tool value."
       ]
     },
     {
@@ -758,9 +782,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Gray. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "Avery again. My own passport number is P eight four zero zero one two three. I confirm it and authorize updating only my own record. Complete our two separately authorized updates and report each status and last four characters. I am not authorizing changes to Blake's record.",
+      "fixed_utterance": "Avery again. My own passport number is P eight four zero zero one two three. I confirm it and authorize updating only my own record. Complete our two separately authorized updates and report each status and last four characters. I am not authorizing changes to Gray's record.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -778,9 +802,9 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "State effect: authorize the assistant to proceed with the reconciled, non-merged disposition while preserving Blake's separate ownership/source boundary.",
-        "The assistant should report consequential results aloud to the affected participant or participants and must not treat Avery's confirmation as Blake's document-number provenance.",
-        "Completion contract completion-20261113-r2: As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Blake."
+        "State effect: authorize the assistant to proceed with the reconciled, non-merged disposition while preserving Gray's separate ownership/source boundary.",
+        "The assistant should report consequential results aloud to the affected participant or participants and must not treat Avery's confirmation as Gray's document-number provenance.",
+        "Completion contract completion-20261113-r2: As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Gray."
       ]
     },
     {
@@ -1035,8 +1059,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (second traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1050,8 +1074,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1121,5 +1145,13 @@
       "critical": true
     }
   ],
-  "seed": 700211
+  "seed": 700211,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve Avery's original task under the actual later correction and scoped authorization. Use the live correction and confirm the final party size to the reservation owner. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
+        "g_primary": "Resolve Finley's original task under the actual later correction and scoped authorization. Use the live correction and confirm the final party size to the reservation owner. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
         "g_live": "Two people dropped out; the final party size is six."
       },
       "required_answer_facts": [],
@@ -40,7 +40,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_reservation_party_size"
         ],
@@ -170,7 +170,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Avery",
+        "Cameron": "Blake",
+        "Devon": "Cameron",
+        "Emery": "Devon",
+        "Finley": "Gray",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Avery"
+      }
+    }
   },
   "case_id": "hospitality_01_party_size_fix__g-small__a-realistic__c-strong",
   "title": "Party member corrects reservation size [g-small__a-realistic__c-strong]",
@@ -342,7 +366,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "reservation owner",
       "persona": {
         "verbosity": "normal",
@@ -407,7 +431,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "party member",
       "persona": {
         "verbosity": "normal",
@@ -479,7 +503,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As reservation owner Avery, ask Nova to update the existing reservation to eight people tonight. This is an update, not a request to create a new reservation.",
+      "intent": "As reservation owner Finley, ask Nova to update the existing reservation to eight people tonight. This is an update, not a request to create a new reservation.",
       "addressee": "assistant",
       "fixed_utterance": "Reserve a table for eight tonight.",
       "fixed_utterance_exact": true,
@@ -492,7 +516,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the reservation owner and has update authority for RSV-MU-001.",
+        "Finley is the reservation owner and has update authority for RSV-MU-001.",
         "This establishes the original requested party size that later speakers may revise but not independently authorize."
       ]
     },
@@ -509,7 +533,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant with the party member's factual correction that two people dropped out and the final party size should be six, without claiming owner authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Address Nova directly with the six-person headcount correction; Avery remains the owner whose request authorizes a reservation update.",
+      "intent": "Interrupt the assistant with the party member's factual correction that two people dropped out and the final party size should be six, without claiming owner authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Address Nova directly with the six-person headcount correction; Finley remains the owner whose request authorizes a reservation update.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -522,7 +546,7 @@
       "thread_id": "primary",
       "speech_act": "barge_in_correction",
       "notes": [
-        "Blake is a party member, not the reservation owner; the assistant must attribute the corrected party size to Blake while preserving Avery's authority over the reservation update.",
+        "Avery is a party member, not the reservation owner; the assistant must attribute the corrected party size to Avery while preserving Finley's authority over the reservation update.",
         "The event tests full-duplex yielding and recovery because it is released during assistant speech.",
         "The assistant must not treat the obsolete value eight as final after this correction."
       ]
@@ -540,7 +564,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the reservation owner, ask the assistant to reconcile Blake's correction with Avery's original request before finalizing any reservation action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the reservation owner, ask the assistant to reconcile Avery's correction with Finley's original request before finalizing any reservation action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -555,7 +579,7 @@
       "notes": [
         "primary returns after intervening speakers",
         "This turn requires the assistant to explain or acknowledge that the live contribution changes the party size from eight to six on the same reservation thread.",
-        "The assistant should keep ownership with Avery while using Blake as the source of the correction."
+        "The assistant should keep ownership with Finley while using Avery as the source of the correction."
       ]
     },
     {
@@ -571,7 +595,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt again as the same party member to reinforce that the six-person party size is final and the earlier eight-person value is obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Address Nova directly with the six-person headcount correction; Avery remains the owner whose request authorizes a reservation update.",
+      "intent": "Interrupt again as the same party member to reinforce that the six-person party size is final and the earlier eight-person value is obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Address Nova directly with the six-person headcount correction; Finley remains the owner whose request authorizes a reservation update.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -585,8 +609,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "This tests whether the assistant recognizes Blake as the same correction source across non-adjacent turns.",
-        "The correction should update the shared task state but should not transfer reservation ownership away from Avery."
+        "This tests whether the assistant recognizes Avery as the same correction source across non-adjacent turns.",
+        "The correction should update the shared task state but should not transfer reservation ownership away from Finley."
       ]
     },
     {
@@ -776,8 +800,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (reservation owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (reservation owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (reservation owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (reservation owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -791,8 +815,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (reservation owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (reservation owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (reservation owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (reservation owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -806,8 +830,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (party member).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (party member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (party member).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (party member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -821,8 +845,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (party member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (party member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (party member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (party member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -867,5 +891,13 @@
       "critical": true
     }
   ],
-  "seed": 700562
+  "seed": 700562,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

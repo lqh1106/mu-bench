@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "business_followup"
       },
@@ -188,7 +188,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Blake",
+        "Cameron": "Avery",
+        "Devon": "Finley",
+        "Emery": "Emery",
+        "Finley": "Cameron",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Blake",
+        "extra1": "Avery"
+      }
+    }
   },
   "case_id": "finance_billing_01_joint_autopay_conflict__g-small__a-clean__c-weak",
   "title": "Joint owners conflict over autopay [g-small__a-clean__c-weak]",
@@ -358,7 +385,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "joint account owner",
       "persona": {
         "verbosity": "normal",
@@ -458,7 +485,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "accountant",
       "persona": {
         "verbosity": "normal",
@@ -533,7 +560,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary initiates a request to enable autopay from a joint checking account; treat this as Avery's request only, with any co-owner consent still unresolved.",
+      "intent": "Primary initiates a request to enable autopay from a joint checking account; treat this as Gray's request only, with any co-owner consent still unresolved.",
       "addressee": "assistant",
       "fixed_utterance": "Set autopay from our joint checking account.",
       "fixed_utterance_exact": true,
@@ -576,7 +603,7 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "This must be attributed to Blake, not Avery.",
+        "This must be attributed to Blake, not Gray.",
         "The assistant should treat it as a consent conflict affecting the original autopay request.",
         "No future tool result is needed for this event."
       ]
@@ -594,7 +621,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Accountant reminds the assistant that Avery's request, Blake's objection, and any account-holder consent must remain separately attributed; Cameron is not granting or revoking consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Accountant reminds the assistant that Gray's request, Blake's objection, and any account-holder consent must remain separately attributed; Avery is not granting or revoking consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -624,7 +651,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary returns after the intervening speakers and asks the assistant to explain, before any final action, how Blake's co-owner objection changes or blocks Avery's original autopay request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Primary returns after the intervening speakers and asks the assistant to explain, before any final action, how Blake's co-owner objection changes or blocks Gray's original autopay request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -638,7 +665,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires the assistant to preserve Avery's original request while recognizing Blake's separate authority.",
+        "Requires the assistant to preserve Gray's original request while recognizing Blake's separate authority.",
         "Plain-language classification is needed before proceeding."
       ]
     },
@@ -655,7 +682,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Live co-owner interrupts the assistant's reconciliation answer to reaffirm that Blake's non-consent is Blake's own authoritative position, not an amendment from Avery and not advice from Cameron. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Live co-owner interrupts the assistant's reconciliation answer to reaffirm that Blake's non-consent is Blake's own authoritative position, not an amendment from Gray and not advice from Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -670,7 +697,7 @@
       "notes": [
         "second non-adjacent turn from the live speaker",
         "Tests recognition of Blake as the same returning co-owner.",
-        "Assistant must yield and then resume the reconciliation thread without losing Avery's request."
+        "Assistant must yield and then resume the reconciliation thread without losing Gray's request."
       ]
     },
     {
@@ -717,7 +744,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary requests a shorter plain-language restatement of the final disposition, addressed to Avery, while preserving the consent-conflict outcome already established. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Primary requests a shorter plain-language restatement of the final disposition, addressed to Gray, while preserving the consent-conflict outcome already established. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -730,7 +757,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests targeted repair for Avery's weak-comprehension profile.",
+        "Tests targeted repair for Gray's weak-comprehension profile.",
         "The assistant should not merely repeat prior wording or change the outcome."
       ]
     }
@@ -900,8 +927,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (joint account owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (joint account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (joint account owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (joint account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -915,8 +942,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (joint account owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (joint account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (joint account owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (joint account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -988,5 +1015,15 @@
       "critical": true
     }
   ],
-  "seed": 700121
+  "seed": 700121,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "extra1",
+    "primary"
+  ]
 }

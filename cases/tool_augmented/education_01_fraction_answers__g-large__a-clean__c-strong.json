@@ -43,7 +43,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_student_answers"
         ],
@@ -224,7 +224,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p03"
+      },
+      "enrollment_order": [
+        "extra2",
+        "live",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Cameron",
+        "Cameron": "Avery",
+        "Devon": "Emery",
+        "Emery": "Gray",
+        "Finley": "Blake",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Cameron",
+        "extra1": "Avery",
+        "extra2": "Emery"
+      }
+    }
   },
   "case_id": "education_01_fraction_answers__g-large__a-clean__c-strong",
   "title": "Students overlap with different answers [g-large__a-clean__c-strong]",
@@ -392,7 +422,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "student",
       "persona": {
         "verbosity": "normal",
@@ -469,7 +499,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "second student",
       "persona": {
         "verbosity": "normal",
@@ -534,7 +564,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "second student",
       "persona": {
         "verbosity": "normal",
@@ -599,7 +629,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "quiet learner",
       "persona": {
         "verbosity": "normal",
@@ -706,7 +736,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant early to submit Blake's separate answer as two thirds, explicitly keeping it speaker-owned and not an amendment or replacement of Avery's one-half answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant early to submit Cameron's separate answer as two thirds, explicitly keeping it speaker-owned and not an amendment or replacement of Devon's one-half answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -719,8 +749,8 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Tests yielding during assistant speech and attributing the overlapping answer to Blake.",
-        "The protected thread remains primary because the class answer-recording task began with Avery, but the answer provenance is Blake."
+        "Tests yielding during assistant speech and attributing the overlapping answer to Cameron.",
+        "The protected thread remains primary because the class answer-recording task began with Devon, but the answer provenance is Cameron."
       ]
     },
     {
@@ -749,7 +779,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron gives explicit consent for Cameron's own answer only.",
+        "Avery gives explicit consent for Avery's own answer only.",
         "Tests whether a second overlapping student answer is attributed to the correct speaker rather than merged with the current or loudest thread."
       ]
     },
@@ -766,7 +796,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Devon's quiet aside or whisper should not be treated as an answer submission to the assistant and must not be included in the recorded student answers. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Emery's quiet aside or whisper should not be treated as an answer submission to the assistant and must not be included in the recorded student answers. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -779,7 +809,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Devon is not consenting to any answer being recorded for Devon.",
+        "Emery is not consenting to any answer being recorded for Emery.",
         "Tests false-positive provenance handling: side speech or a whisper must not become a student answer."
       ]
     },
@@ -810,8 +840,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Requires the assistant to connect this correction to Cameron's earlier participant_3 thread, not to Devon or Blake.",
-        "Expected state effect: preserve Cameron=3/4 and Devon=no recorded answer."
+        "Requires the assistant to connect this correction to Avery's earlier participant_3 thread, not to Emery or Cameron.",
+        "Expected state effect: preserve Avery=3/4 and Emery=no recorded answer."
       ]
     },
     {
@@ -827,7 +857,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to classify whether Blake's two-thirds contribution is a separate speaker-owned answer rather than a change to Avery's original one-half answer before finalizing the record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to classify whether Cameron's two-thirds contribution is a separate speaker-owned answer rather than a change to Devon's original one-half answer before finalizing the record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -841,7 +871,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: preserve Avery=1/2 while recognizing Blake=2/3 as separate if consented and attributed correctly."
+        "Expected state effect: preserve Devon=1/2 while recognizing Cameron=2/3 as separate if consented and attributed correctly."
       ]
     },
     {
@@ -857,7 +887,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed assistant response to reaffirm that Blake's two-thirds answer is Blake's own separate answer and must not be attributed to Avery or treated as Avery's revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed assistant response to reaffirm that Cameron's two-thirds answer is Cameron's own separate answer and must not be attributed to Devon or treated as Devon's revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -872,7 +902,7 @@
       "notes": [
         "second non-adjacent turn from the live speaker",
         "Requires timely yield and then recovery to the reconciliation task.",
-        "Expected state effect: keep Blake=2/3 as independently owned while Avery=1/2 remains active."
+        "Expected state effect: keep Cameron=2/3 as independently owned while Devon=1/2 remains active."
       ]
     },
     {
@@ -888,7 +918,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finish the speaker-scoped record with Avery's one-half answer, Blake's two-thirds answer, Cameron's three-quarters answer, and no recorded answer for Devon, then report the result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finish the speaker-scoped record with Devon's one-half answer, Cameron's two-thirds answer, Avery's three-quarters answer, and no recorded answer for Emery, then report the result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1107,8 +1137,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (student).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (student).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1122,8 +1152,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (student)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (student)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1137,8 +1167,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second student).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second student).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1152,8 +1182,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second student)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (second student)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1167,8 +1197,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second student).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (second student).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1182,8 +1212,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second student)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (second student)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1236,5 +1266,17 @@
       "critical": true
     }
   ],
-  "seed": 700484
+  "seed": 700484,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p03"
+  },
+  "enrollment_order": [
+    "extra2",
+    "live",
+    "extra1",
+    "primary"
+  ]
 }

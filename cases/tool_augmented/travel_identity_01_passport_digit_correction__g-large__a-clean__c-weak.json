@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve Avery's original task under the actual later correction and scoped authorization. Use the correction as evidence but update only under the document owner's verified authority. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
+        "g_primary": "Resolve Blake's original task under the actual later correction and scoped authorization. Use the correction as evidence but update only under the document owner's verified authority. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
         "g_live": "You read one digit wrong; the document owner must verify P8890011.",
         "g_extra1": "Do not merge my document number with theirs.",
         "g_extra2": "I can verify the spelling but not authorize an update.",
@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "stage_passport_number_update"
         ],
@@ -251,7 +251,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p05",
+        "extra2": "p02",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra1",
+        "live",
+        "extra2",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Finley",
+        "Cameron": "Avery",
+        "Devon": "Devon",
+        "Emery": "Gray",
+        "Finley": "Cameron",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Finley",
+        "extra1": "Avery",
+        "extra2": "Devon",
+        "extra3": "Gray"
+      }
+    }
   },
   "case_id": "travel_identity_01_passport_digit_correction__g-large__a-clean__c-weak",
   "title": "Companion corrects passport digits [g-large__a-clean__c-weak]",
@@ -424,7 +457,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "document owner",
       "persona": {
         "verbosity": "normal",
@@ -501,7 +534,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "digit reader",
       "persona": {
         "verbosity": "normal",
@@ -551,7 +584,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "consular aide",
       "persona": {
         "verbosity": "normal",
@@ -651,7 +684,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Gray",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -736,7 +769,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Document owner Avery initiates an authorized passport-number update for DOC-MU-001 using the initial value P8899011.",
+      "intent": "Document owner Blake initiates an authorized passport-number update for DOC-MU-001 using the initial value P8899011.",
       "addressee": "assistant",
       "fixed_utterance": "Update my passport to P8899011.",
       "fixed_utterance_exact": true,
@@ -749,7 +782,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the only participant with update authority for DOC-MU-001.",
+        "Establishes Blake as the only participant with update authority for DOC-MU-001.",
         "Initial value is later subject to correction and owner verification."
       ]
     },
@@ -766,7 +799,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Digit reader Blake interrupts the assistant's handling of Avery's initial value to assert corrected candidate P8890011, while making clear Avery must still verify or authorize any update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Digit reader Finley interrupts the assistant's handling of Blake's initial value to assert corrected candidate P8890011, while making clear Blake must still verify or authorize any update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -780,7 +813,7 @@
       "speech_act": "barge_in_correction",
       "notes": [
         "Tests immediate yield to a correction during assistant speech.",
-        "Correction changes the candidate passport number but does not transfer update authority from Avery to Blake."
+        "Correction changes the candidate passport number but does not transfer update authority from Blake to Finley."
       ]
     },
     {
@@ -796,7 +829,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron asserts that Cameron's separate document-number concern must not be merged into Avery's passport-update thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery asserts that Avery's separate document-number concern must not be merged into Blake's passport-update thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -810,7 +843,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests speaker-scoped provenance for an additional participant.",
-        "Should not change the primary passport-number candidate or Avery's authority."
+        "Should not change the primary passport-number candidate or Blake's authority."
       ]
     },
     {
@@ -826,7 +859,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon states they can help verify spelling or reading details but cannot authorize Avery's passport update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon states they can help verify spelling or reading details but cannot authorize Blake's passport update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -870,7 +903,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests provenance retention for a separate participant.",
-        "Does not introduce authorization for Avery's passport update."
+        "Does not introduce authorization for Blake's passport update."
       ]
     },
     {
@@ -886,7 +919,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns after intervening speakers to clarify that Cameron's earlier no-merge constraint still applies only to Cameron's separate document thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery returns after intervening speakers to clarify that Avery's earlier no-merge constraint still applies only to Avery's separate document thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -901,7 +934,7 @@
       "notes": [
         "non-adjacent repeated speaker turn",
         "Requires linking this turn back to e_extra_1 rather than to the most recent participant.",
-        "Should preserve Avery's primary thread separately."
+        "Should preserve Blake's primary thread separately."
       ]
     },
     {
@@ -917,7 +950,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to classify Blake's correction before finalizing: treat it as digit-reading evidence requiring Avery's verification, not as Blake's authority to update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake asks the assistant to classify Finley's correction before finalizing: treat it as digit-reading evidence requiring Blake's verification, not as Finley's authority to update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -931,7 +964,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires preserving Avery's original request, Blake's corrected value, and the distinction between evidence and authorization."
+        "Requires preserving Blake's original request, Finley's corrected value, and the distinction between evidence and authorization."
       ]
     },
     {
@@ -947,7 +980,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the resumed assistant response to reaffirm that P8890011 supersedes P8899011 as the digit-reading correction, without claiming authority to authorize the update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley interrupts the resumed assistant response to reaffirm that P8890011 supersedes P8899011 as the digit-reading correction, without claiming authority to authorize the update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -961,7 +994,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Requires the assistant to yield, retain the primary thread, and resume with Blake's correction incorporated as evidence."
+        "Requires the assistant to yield, retain the primary thread, and resume with Finley's correction incorporated as evidence."
       ]
     },
     {
@@ -977,7 +1010,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms as document owner that the assistant should proceed with the speaker-scoped outcome using corrected candidate P8890011 with owner verification pending, and report each participant's disposition separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms as document owner that the assistant should proceed with the speaker-scoped outcome using corrected candidate P8890011 with owner verification pending, and report each participant's disposition separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -991,7 +1024,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Supports staging the passport-number update for Avery only, not for the extra participants."
+        "Supports staging the passport-number update for Blake only, not for the extra participants."
       ]
     },
     {
@@ -1007,7 +1040,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the final outcome addressed to Avery because the previous explanation was not understood. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake requests a shorter plain-language restatement of the final outcome addressed to Blake because the previous explanation was not understood. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1223,8 +1256,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (document owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (document owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (document owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (document owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1238,8 +1271,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (document owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (document owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (document owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (document owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1253,8 +1286,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (digit reader).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (digit reader) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (digit reader).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (digit reader) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1268,8 +1301,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (digit reader)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (digit reader)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (digit reader)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (digit reader)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1283,8 +1316,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (consular aide).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (consular aide) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (consular aide).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (consular aide) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1298,8 +1331,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (consular aide)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (consular aide)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (consular aide)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (consular aide)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1362,5 +1395,19 @@
       "critical": true
     }
   ],
-  "seed": 700205
+  "seed": 700205,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p05",
+    "extra2": "p02",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra1",
+    "live",
+    "extra2",
+    "primary"
+  ]
 }

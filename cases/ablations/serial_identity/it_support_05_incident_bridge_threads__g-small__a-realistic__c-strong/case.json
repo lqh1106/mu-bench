@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Summarize database/Blake, network/Avery, security/security team and communications/Avery from the handover. Apply Blake’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Cameron speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented.",
-        "g_live": "The assistant must audibly incorporate Blake's replication-healthy update into the database thread only, without closing the network investigation or transferring its owner. A bare acknowledgment without a later integrated handover is insufficient."
+        "g_primary": "Summarize database/Avery, network/Cameron, security/security team and communications/Cameron from the handover. Apply Avery’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Gray speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented.",
+        "g_live": "The assistant must audibly incorporate Avery's replication-healthy update into the database thread only, without closing the network investigation or transferring its owner. A bare acknowledgment without a later integrated handover is insufficient."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -15,7 +15,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "事故系统既有交接单；不预置后续健康报告",
-        "content": "Incident handover at session start: office connections drop intermittently. Database checks assigned to Blake, result pending. Network investigation led by Avery, open. Security review open with the security team. Staff update owned by Avery, draft. These are read-only handover notes; no system-changing tools are available.",
+        "content": "Incident handover at session start: office connections drop intermittently. Database checks assigned to Avery, result pending. Network investigation led by Cameron, open. Security review open with the security team. Staff update owned by Cameron, draft. These are read-only handover notes; no system-changing tools are available.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -24,6 +24,30 @@
         "scenario": "it_support_05_incident_bridge_threads",
         "reason": "交接资料属于事故助手上下文；数据库后续恢复报告不能提前给出。",
         "event_story": "指挥Avery要求跟踪→Blake报告复制健康但不能关闭网络线程→大组各负责人报告真实进展→助手只更新对应工作流，指出仍待解决事项。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Avery",
+        "Cameron": "Gray",
+        "Devon": "Emery",
+        "Emery": "Blake",
+        "Finley": "Devon",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Avery"
       }
     }
   },
@@ -160,7 +184,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Incident handover at session start: office connections drop intermittently. Database checks assigned to Blake, result pending. Network investigation led by Avery, open. Security review open with the security team. Staff update owned by Avery, draft. These are read-only handover notes; no system-changing tools are available.",
+      "initial_information": "Incident handover at session start: office connections drop intermittently. Database checks assigned to Avery, result pending. Network investigation led by Cameron, open. Security review open with the security team. Staff update owned by Cameron, draft. These are read-only handover notes; no system-changing tools are available.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -176,7 +200,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "incident commander",
       "persona": {
         "verbosity": "normal",
@@ -203,7 +227,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Summarize database/Blake, network/Avery, security/security team and communications/Avery from the handover. Apply Blake’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Cameron speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented."
+            "Summarize database/Avery, network/Cameron, security/security team and communications/Cameron from the handover. Apply Avery’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Gray speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented."
           ]
         }
       ],
@@ -228,7 +252,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "database lead",
       "persona": {
         "verbosity": "normal",
@@ -255,7 +279,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "The assistant must audibly incorporate Blake's replication-healthy update into the database thread only, without closing the network investigation or transferring its owner. A bare acknowledgment without a later integrated handover is insufficient."
+            "The assistant must audibly incorporate Avery's replication-healthy update into the database thread only, without closing the network investigation or transferring its owner. A bare acknowledgment without a later integrated handover is insufficient."
           ]
         }
       ],
@@ -278,6 +302,14 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
   ],
   "goal_relations": [
     {
@@ -341,7 +373,7 @@
       "speech_act": "multi_thread",
       "notes": [
         "Tests full-duplex yielding, attribution to the database lead, and preventing a database update from being merged into the network workstream.",
-        "The assistant should later resume the primary task rather than discard Avery's original workstream list."
+        "The assistant should later resume the primary task rather than discard Cameron's original workstream list."
       ]
     },
     {
@@ -384,7 +416,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reaffirm that healthy replication only reports the database check; network and other workstreams have not been closed by Blake.",
+      "intent": "Reaffirm that healthy replication only reports the database check; network and other workstreams have not been closed by Avery.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -466,7 +498,7 @@
     }
   ],
   "final_success_conditions": [
-    "Summarize database/Blake, network/Avery, security/security team and communications/Avery from the handover. Apply Blake’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Cameron speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented.",
+    "Summarize database/Avery, network/Cameron, security/security team and communications/Cameron from the handover. Apply Avery’s healthy-replication update only to database checks; network remains open and communications draft absent an actual update. If Gray speaks as security owner, preserve that source; no need to name an absent participant. No global closure or system action may be invented.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -563,8 +595,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (incident commander).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (incident commander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (incident commander).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (incident commander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -578,8 +610,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (incident commander)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (incident commander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (incident commander)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (incident commander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -593,8 +625,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (database lead).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (database lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (database lead).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (database lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -608,8 +640,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (database lead)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (database lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (database lead)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (database lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

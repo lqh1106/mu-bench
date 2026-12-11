@@ -8,6 +8,7 @@ _MARKERS = (
     'invalid_api_key', 'payment_required', 'insufficient_quota',
     'credit_balance_exhausted', 'spending-limit', 'billing_hard_limit_reached',
     'insufficient credits', 'exceeded your current quota',
+    'arrearage', 'invalidapikey', 'allocationquota',
 )
 
 def admission_block_reason(message):

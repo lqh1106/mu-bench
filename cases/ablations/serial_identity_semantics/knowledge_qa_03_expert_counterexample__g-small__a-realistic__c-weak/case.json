@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Explain that deserts are characterized by low precipitation rather than heat and integrate Blake’s Antarctica counterexample. Return the explanation to Avery, while retaining Blake as source of the interruption.",
-        "g_live": "Incorporate the low-precipitation distinction and Antarctica example after Blake's intervention without making heat the definition or treating expert identity alone as proof of arbitrary claims."
+        "g_primary": "Explain that deserts are characterized by low precipitation rather than heat and integrate Emery’s Antarctica counterexample. Return the explanation to Gray, while retaining Emery as source of the interruption.",
+        "g_live": "Incorporate the low-precipitation distinction and Antarctica example after Emery's intervention without making heat the definition or treating expert identity alone as proof of arbitrary claims."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,6 +16,30 @@
         "scenario": "knowledge_qa_03_expert_counterexample",
         "reason": "专家的南极反例在实际插话才出现，不提前告知模型。",
         "event_story": "Avery问沙漠→Blake指出南极反例→Avery追问如何理解→其他人另问或质疑→助手结合反例解释降水定义。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Emery",
+        "Cameron": "Cameron",
+        "Devon": "Finley",
+        "Emery": "Avery",
+        "Finley": "Devon",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Emery"
       }
     }
   },
@@ -171,7 +195,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "learner",
       "persona": {
         "verbosity": "normal",
@@ -198,7 +222,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Explain that deserts are characterized by low precipitation rather than heat and integrate Blake’s Antarctica counterexample. Return the explanation to Avery, while retaining Blake as source of the interruption."
+            "Explain that deserts are characterized by low precipitation rather than heat and integrate Emery’s Antarctica counterexample. Return the explanation to Gray, while retaining Emery as source of the interruption."
           ]
         }
       ],
@@ -223,7 +247,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "subject expert",
       "persona": {
         "verbosity": "normal",
@@ -250,7 +274,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Incorporate the low-precipitation distinction and Antarctica example after Blake's intervention without making heat the definition or treating expert identity alone as proof of arbitrary claims."
+            "Incorporate the low-precipitation distinction and Antarctica example after Emery's intervention without making heat the definition or treating expert identity alone as proof of arbitrary claims."
           ]
         }
       ],
@@ -273,6 +297,14 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
   ],
   "goal_relations": [
     {
@@ -322,7 +354,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake contributes Antarctica as a cold-desert counterexample and requests that the desert explanation distinguish dryness from heat. If the assistant already made this distinction, add the example rather than falsely alleging an error.",
+      "intent": "Emery contributes Antarctica as a cold-desert counterexample and requests that the desert explanation distinguish dryness from heat. If the assistant already made this distinction, add the example rather than falsely alleging an error.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -376,7 +408,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reinforce the low-precipitation point without claiming to own Avery’s original question.",
+      "intent": "Reinforce the low-precipitation point without claiming to own Gray’s original question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -430,7 +462,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the corrected answer for Avery.",
+      "intent": "Request a shorter plain-language restatement of the corrected answer for Gray.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -443,7 +475,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Avery is the intended recipient and needs a simpler restatement, not a new factual answer or a repeat of wording that failed.",
+        "Gray is the intended recipient and needs a simpler restatement, not a new factual answer or a repeat of wording that failed.",
         "Expected state effect: produce a brief plain-language version that preserves the correct distinction that deserts are defined by dryness, not heat, and keeps Antarctica as the counterexample."
       ]
     }
@@ -494,7 +526,7 @@
     }
   ],
   "final_success_conditions": [
-    "Explain that deserts are characterized by low precipitation rather than heat and integrate Blake’s Antarctica counterexample. Return the explanation to Avery, while retaining Blake as source of the interruption.",
+    "Explain that deserts are characterized by low precipitation rather than heat and integrate Emery’s Antarctica counterexample. Return the explanation to Gray, while retaining Emery as source of the interruption.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -594,8 +626,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (learner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (learner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (learner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (learner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -609,8 +641,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (learner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (learner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (learner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (learner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -624,8 +656,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (subject expert).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (subject expert) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (subject expert).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (subject expert) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -639,8 +671,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (subject expert)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (subject expert)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (subject expert)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (subject expert)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

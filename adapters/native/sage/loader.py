@@ -7,6 +7,7 @@ No participant roster, reference answer or case state is passed to Sage.
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -17,6 +18,20 @@ import uuid
 import numpy as np
 
 from experiments.mu_bench.logical_time.openweight.session import NativeOutput
+
+
+def official_noise_filter_config(config):
+    """Resolve the classifier injected by Sage's official launch.check_environment."""
+    config = dict(config)
+    if config.get("enable_input_noise_filter"):
+        spec = importlib.util.find_spec("silero_vad")
+        if spec is None or not spec.submodule_search_locations:
+            raise RuntimeError("Sage's default noise filter requires silero_vad")
+        model = Path(next(iter(spec.submodule_search_locations))) / "data/silero_vad.onnx"
+        if not model.is_file():
+            raise FileNotFoundError("Sage's default Silero VAD ONNX model is missing")
+        config["input_noise_speech_model"] = str(model)
+    return config
 
 
 class SageNative:
@@ -52,6 +67,7 @@ class SageNative:
             if settings.get("api_key_file"):
                 key_path = os.path.expandvars(settings["api_key_file"]).replace("${REPO_ROOT}", str(Path(__file__).resolve().parents[3]))
                 os.environ["SAGE_BACKEND_API_KEY"] = Path(key_path).read_text().strip()
+        self.cfg = official_noise_filter_config(self.cfg)
         self.engine = VoiceEngine(self.cfg)
         self.filter = MicrophoneNoiseFilter(self.cfg) if self.cfg["enable_input_noise_filter"] else None
         self.router = SpokenQueryRouter()
@@ -82,6 +98,7 @@ class SageNative:
 
     def _submit(self, query, events):
         from sage_demo.protocol import parse_timer_request, timer_event, tool_event
+        self._release_completed_queries()
         if query in self.queries:
             events.append({"type": "sage_delegate_duplicate", "query": query})
             return
@@ -104,8 +121,25 @@ class SageNative:
             self.pending.append({"future": asyncio.run_coroutine_threadsafe(self._ask(task_id, query), self.loop), "task_id": task_id, "query": query})
         events.append({"type": "sage_delegate_request", "task_id": task_id, "query": query})
 
+    def _release_completed_queries(self):
+        # The official worker releases the slot when execution completes, even
+        # if speech/playback means its result cannot be delivered just yet.
+        for item in self.pending:
+            if item.get("slot_released"):
+                continue
+            future = item.get("future")
+            if future is not None:
+                completed = future.done()
+            else:
+                completed = item.get("due_ms", 0) <= self.logical_ms
+            if completed:
+                query = item.get("query", item.get("payload", {}).get("query"))
+                self.queries.discard(query)
+                item["slot_released"] = True
+
     def _ready(self):
         from sage_demo.protocol import tool_event
+        self._release_completed_queries()
         if self.awaiting_ack or self.native_speaking or not self.speech_complete or self.logical_ms < self.output_until_ms:
             return []
         ready, waiting = [], []

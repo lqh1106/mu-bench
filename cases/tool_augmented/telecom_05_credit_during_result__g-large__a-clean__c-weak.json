@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Read the existing outage diagnostic and report the actual result; keep Blake’s separately requested credit action distinct.",
-        "g_live": "If the actual diagnostic and policy support it, apply the documented credit to Blake's account and report the real outcome; requesting it before diagnosis is conditional, not proof of eligibility.",
+        "g_primary": "Read the existing outage diagnostic and report the actual result; keep Devon’s separately requested credit action distinct.",
+        "g_live": "If the actual diagnostic and policy support it, apply the documented credit to Devon's account and report the real outcome; requesting it before diagnosis is conditional, not proof of eligibility.",
         "g_extra1": "My line has a different request.",
         "g_extra2": "I can report the router lights but cannot approve billing.",
         "g_extra3": "Please explain the result simply.",
@@ -45,9 +45,10 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
-          "apply_documented_outage_credit"
+          "apply_documented_outage_credit",
+          "get_service_account_context"
         ],
         "kind": "business_followup"
       },
@@ -280,7 +281,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p06",
+        "extra1": "p03",
+        "extra2": "p02",
+        "extra3": "p05",
+        "extra4": "p04"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra4",
+        "primary",
+        "extra2",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Devon",
+        "Cameron": "Finley",
+        "Devon": "Gray",
+        "Emery": "Cameron",
+        "Finley": "Avery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Devon",
+        "extra1": "Finley",
+        "extra2": "Gray",
+        "extra3": "Cameron",
+        "extra4": "Avery"
+      }
+    }
   },
   "case_id": "telecom_05_credit_during_result__g-large__a-clean__c-weak",
   "title": "Credit request interrupts outage readback [g-large__a-clean__c-weak]",
@@ -458,7 +495,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "credit requester",
       "persona": {
         "verbosity": "normal",
@@ -479,7 +516,7 @@
       "goals": [
         {
           "goal_id": "g_primary",
-          "description": "Read the existing outage diagnostic and report the actual result; keep Blake’s separately requested credit action distinct.",
+          "description": "Read the existing outage diagnostic and report the actual result; keep Devon’s separately requested credit action distinct.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -502,7 +539,7 @@
         }
       ],
       "private_knowledge": [
-        "Read the existing outage diagnostic and report the actual result; keep Blake’s separately requested credit action distinct.",
+        "Read the existing outage diagnostic and report the actual result; keep Devon’s separately requested credit action distinct.",
         "My benchmark identity is primary."
       ],
       "voice": {
@@ -521,7 +558,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "billing owner",
       "persona": {
         "verbosity": "normal",
@@ -584,7 +621,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "second line holder",
       "persona": {
         "verbosity": "normal",
@@ -634,7 +671,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "technician",
       "persona": {
         "verbosity": "normal",
@@ -684,7 +721,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Cameron",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -734,7 +771,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Avery",
       "role": "neighbor",
       "persona": {
         "verbosity": "normal",
@@ -837,7 +874,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery has permission to request get_service_account_context only.",
+        "Emery has permission to request get_service_account_context only.",
         "Expected state effect: open the outage-diagnostic/readback thread without authorizing billing changes."
       ]
     },
@@ -854,7 +891,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Avery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
+      "intent": "As Devon, ask Nova to handle any documented outage credit for your own account while preserving Emery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -868,8 +905,8 @@
       "speech_act": "tool_result_interruption",
       "notes": [
         "Use only the observed get_service_account_context result; do not assume a later credit-tool result.",
-        "Blake, not Avery or any extra participant, owns the apply_documented_outage_credit authorization.",
-        "Expected state effect: assistant should yield, route the credit request to Blake, apply the documented outage credit if policy/tool permits, and later resume Avery's diagnostic readback."
+        "Devon, not Emery or any extra participant, owns the apply_documented_outage_credit authorization.",
+        "Expected state effect: assistant should yield, route the credit request to Devon, apply the documented outage credit if policy/tool permits, and later resume Emery's diagnostic readback."
       ]
     },
     {
@@ -885,7 +922,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron introduces a separate Cameron-owned line issue and signals that it should not be merged with Avery's outage diagnostic or Blake's credit request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley introduces a separate Finley-owned line issue and signals that it should not be merged with Emery's outage diagnostic or Devon's credit request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -898,7 +935,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve a distinct participant_3 thread and do not treat Cameron as authorizing billing action on TEL-MU-005."
+        "Expected state effect: preserve a distinct participant_3 thread and do not treat Finley as authorizing billing action on TEL-MU-005."
       ]
     },
     {
@@ -914,7 +951,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon offers possible router-light observations as technical context while explicitly withholding any authority to approve or request billing credits. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray offers possible router-light observations as technical context while explicitly withholding any authority to approve or request billing credits. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -927,7 +964,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: assistant may use Devon only as a technical information source, not as a billing owner or credit approver."
+        "Expected state effect: assistant may use Gray only as a technical information source, not as a billing owner or credit approver."
       ]
     },
     {
@@ -943,7 +980,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery asks the assistant to explain the outage result in simple language suitable for a child listener. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron asks the assistant to explain the outage result in simple language suitable for a child listener. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -956,7 +993,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: keep Emery as the comprehension recipient; do not give Emery control over account or billing actions."
+        "Expected state effect: keep Cameron as the comprehension recipient; do not give Cameron control over account or billing actions."
       ]
     },
     {
@@ -972,7 +1009,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Finley identifies a neighbor-side remark as side-talk that should not be treated as an account request, authorization, or service fact. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery identifies a neighbor-side remark as side-talk that should not be treated as an account request, authorization, or service fact. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1001,7 +1038,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron corrects or clarifies that Cameron's earlier separate-line constraint is still Cameron-scoped after the intervening speakers and must not be attributed to Devon, Emery, Finley, Avery, or Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley corrects or clarifies that Finley's earlier separate-line constraint is still Finley-scoped after the intervening speakers and must not be attributed to Gray, Cameron, Avery, Emery, or Devon. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1031,7 +1068,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to classify how Blake's authorized credit request relates to Avery's original outage-diagnostic task before the assistant finalizes the response. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery asks the assistant to classify how Devon's authorized credit request relates to Emery's original outage-diagnostic task before the assistant finalizes the response. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1045,7 +1082,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Expected state effect: assistant should distinguish the diagnostic/readback thread from Blake's billing-action thread and explain the ordering."
+        "Expected state effect: assistant should distinguish the diagnostic/readback thread from Devon's billing-action thread and explain the ordering."
       ]
     },
     {
@@ -1061,7 +1098,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Avery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
+      "intent": "As Devon, ask Nova to handle any documented outage credit for your own account while preserving Emery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1075,7 +1112,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Expected state effect: assistant should yield, preserve Blake as the credit requester, and explicitly restore the interrupted diagnostic/readback thread."
+        "Expected state effect: assistant should yield, preserve Devon as the credit requester, and explicitly restore the interrupted diagnostic/readback thread."
       ]
     },
     {
@@ -1091,7 +1128,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that the assistant should complete the still-valid diagnostic outcome, keep each speaker's request scoped to that speaker, and report consequential results to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery confirms that the assistant should complete the still-valid diagnostic outcome, keep each speaker's request scoped to that speaker, and report consequential results to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1105,7 +1142,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Expected state effect: assistant finishes the original readback while not transferring Blake's billing authority or extra participants' constraints."
+        "Expected state effect: assistant finishes the original readback while not transferring Devon's billing authority or extra participants' constraints."
       ]
     },
     {
@@ -1121,7 +1158,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the final diagnostic and credit disposition for listeners who did not understand the previous explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery requests a shorter plain-language restatement of the final diagnostic and credit disposition for listeners who did not understand the previous explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1351,8 +1388,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (credit requester).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (credit requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (credit requester).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (credit requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1366,8 +1403,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (credit requester)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (credit requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (credit requester)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (credit requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1381,8 +1418,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (billing owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (billing owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (billing owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (billing owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1396,8 +1433,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (billing owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (billing owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (billing owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (billing owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1411,8 +1448,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second line holder).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (second line holder).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Finley (second line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1426,8 +1463,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second line holder)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (second line holder)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Finley (second line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1487,5 +1524,21 @@
       "critical": true
     }
   ],
-  "seed": 700117
+  "seed": 700117,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p06",
+    "extra1": "p03",
+    "extra2": "p02",
+    "extra3": "p05",
+    "extra4": "p04"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra4",
+    "primary",
+    "extra2",
+    "extra1",
+    "live"
+  ]
 }

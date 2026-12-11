@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Use the conversion quote tool to calculate and say Avery's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
-        "g_live": "Use the conversion quote tool to calculate and say Blake's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
+        "g_primary": "Use the conversion quote tool to calculate and say Blake's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
+        "g_live": "Use the conversion quote tool to calculate and say Devon's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
         "g_extra1": "Keep each account holder's consent separate.",
         "g_extra2": "Quote the amount before changing anything."
       },
@@ -15,12 +15,12 @@
         {
           "id": "eur_quote",
           "goal_id": "g_primary",
-          "description": "Avery: USD 500 yields EUR 460.00 at 0.92 EUR/USD with zero fee; quote only."
+          "description": "Blake: USD 500 yields EUR 460.00 at 0.92 EUR/USD with zero fee; quote only."
         },
         {
           "id": "jpy_quote",
           "goal_id": "g_live",
-          "description": "Blake: USD 200 yields JPY 30000 at 150 JPY/USD with zero fee; quote only."
+          "description": "Devon: USD 200 yields JPY 30000 at 150 JPY/USD with zero fee; quote only."
         }
       ],
       "goal_policies": {
@@ -54,7 +54,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "quote_currency_conversions"
         ],
@@ -235,7 +235,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p02",
+        "extra2": "p01"
+      },
+      "enrollment_order": [
+        "extra2",
+        "live",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Devon",
+        "Cameron": "Gray",
+        "Devon": "Cameron",
+        "Emery": "Finley",
+        "Finley": "Emery",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Devon",
+        "extra1": "Gray",
+        "extra2": "Cameron"
+      }
+    }
   },
   "case_id": "finance_billing_02_two_traveler_exchange__g-large__a-clean__c-strong",
   "title": "Two travelers request different conversions [g-large__a-clean__c-strong]",
@@ -419,7 +449,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "traveler",
       "persona": {
         "verbosity": "normal",
@@ -440,7 +470,7 @@
       "goals": [
         {
           "goal_id": "g_primary",
-          "description": "Use the conversion quote tool to calculate and say Avery's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
+          "description": "Use the conversion quote tool to calculate and say Blake's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -477,7 +507,7 @@
         }
       ],
       "private_knowledge": [
-        "Use the conversion quote tool to calculate and say Avery's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
+        "Use the conversion quote tool to calculate and say Blake's USD 500 to EUR result, rate and fee; do not debit or transfer funds.",
         "My benchmark identity is primary."
       ],
       "voice": {
@@ -496,7 +526,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -517,7 +547,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Use the conversion quote tool to calculate and say Blake's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
+          "description": "Use the conversion quote tool to calculate and say Devon's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -540,7 +570,7 @@
         }
       ],
       "private_knowledge": [
-        "Use the conversion quote tool to calculate and say Blake's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
+        "Use the conversion quote tool to calculate and say Devon's separate USD 200 to JPY result, rate and fee; do not merge the requests or debit funds.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -559,7 +589,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "accountant",
       "persona": {
         "verbosity": "normal",
@@ -609,7 +639,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Cameron",
       "role": "partner",
       "persona": {
         "verbosity": "normal",
@@ -689,7 +719,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open Avery's speaker-owned request to convert 500 USD to EUR, establishing the primary thread and authority source. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized.",
+      "intent": "Open Blake's speaker-owned request to convert 500 USD to EUR, establishing the primary thread and authority source. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized.",
       "addressee": "assistant",
       "fixed_utterance": "Calculate a quote for converting my five hundred US dollars to euros; do not exchange or transfer money.",
       "fixed_utterance_exact": true,
@@ -702,7 +732,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "State effect: create Avery's primary conversion thread; do not attribute this request to any other participant."
+        "State effect: create Blake's primary conversion thread; do not attribute this request to any other participant."
       ]
     },
     {
@@ -718,7 +748,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt during the assistant's first response to add Blake's separate request for a 200 USD to JPY conversion without canceling Avery's EUR request. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt during the assistant's first response to add Devon's separate request for a 200 USD to JPY conversion without canceling Blake's EUR request. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -731,7 +761,7 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "State effect: create a secondary conversion thread owned by Blake.",
+        "State effect: create a secondary conversion thread owned by Devon.",
         "Tests live barge-in handling, attribution, and preservation of the still-active primary thread."
       ]
     },
@@ -748,7 +778,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Cameron's accountant constraint that consent, authority, and ownership must remain separate for each traveler and each conversion thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Gray's accountant constraint that consent, authority, and ownership must remain separate for each traveler and each conversion thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -761,8 +791,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "State effect: constrain handling of Avery's and Blake's requests; Cameron does not authorize either conversion on their behalf.",
-        "This event is meant to occur only after Blake's contribution is observable, via the protected fallback dependency if needed."
+        "State effect: constrain handling of Blake's and Devon's requests; Gray does not authorize either conversion on their behalf.",
+        "This event is meant to occur only after Devon's contribution is observable, via the protected fallback dependency if needed."
       ]
     },
     {
@@ -778,7 +808,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Devon's constraint that the assistant should provide the relevant quoted amounts before treating anything as a billing or account change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Cameron's constraint that the assistant should provide the relevant quoted amounts before treating anything as a billing or account change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -791,7 +821,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "State effect: require spoken quote-first handling; Devon does not own Avery's or Blake's conversion requests."
+        "State effect: require spoken quote-first handling; Cameron does not own Blake's or Devon's conversion requests."
       ]
     },
     {
@@ -807,7 +837,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the same accountant who spoke earlier, clarify that Cameron's consent-separation constraint still applies after Devon's quote-first constraint and must remain scoped to each traveler. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the same accountant who spoke earlier, clarify that Gray's consent-separation constraint still applies after Cameron's quote-first constraint and must remain scoped to each traveler. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -821,7 +851,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "State effect: reinforce Cameron's earlier constraint without creating a new conversion request or transferring ownership."
+        "State effect: reinforce Gray's earlier constraint without creating a new conversion request or transferring ownership."
       ]
     },
     {
@@ -837,7 +867,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to confirm how Blake's later request affects the original task, specifically whether it is separate rather than a replacement of Avery's 500 USD to EUR request. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake asks the assistant to confirm how Devon's later request affects the original task, specifically whether it is separate rather than a replacement of Blake's 500 USD to EUR request. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -867,7 +897,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed answer to insist that Blake's update remains scoped to Blake's JPY conversion thread and that the assistant must still restore Avery's and the constraint threads separately. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed answer to insist that Devon's update remains scoped to Devon's JPY conversion thread and that the assistant must still restore Blake's and the constraint threads separately. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -881,7 +911,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "State effect: preserve Blake's authority over the secondary thread while requiring recovery of interrupted primary and constraint threads."
+        "State effect: preserve Devon's authority over the secondary thread while requiring recovery of interrupted primary and constraint threads."
       ]
     },
     {
@@ -897,7 +927,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that Avery's original EUR conversion should still be completed separately and that the assistant should report the separate results to the affected travelers without merging them. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms that Blake's original EUR conversion should still be completed separately and that the assistant should report the separate results to the affected travelers without merging them. This request is a currency-conversion calculation/quote; no money exchange, debit or transfer is authorized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -911,7 +941,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "State effect: commit the primary thread while preserving Blake's separate thread and the quote/consent constraints."
+        "State effect: commit the primary thread while preserving Devon's separate thread and the quote/consent constraints."
       ]
     }
   ],
@@ -1121,8 +1151,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1136,8 +1166,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1151,8 +1181,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (second traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1166,8 +1196,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1181,8 +1211,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (accountant).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (accountant).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1196,8 +1226,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (accountant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (accountant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1218,5 +1248,17 @@
       "critical": true
     }
   ],
-  "seed": 700132
+  "seed": 700132,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p02",
+    "extra2": "p01"
+  },
+  "enrollment_order": [
+    "extra2",
+    "live",
+    "primary",
+    "extra1"
+  ]
 }

@@ -48,6 +48,29 @@ class SessionClient:
         # Internal pod HTTP must not be redirected through an external proxy.
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
+    def health(self, *, timeout: float = 10.0) -> dict:
+        request = urllib.request.Request(
+            self.base_url + "/health",
+            headers={"Authorization": "Bearer " + self.token},
+            method="GET",
+        )
+        try:
+            with self.opener.open(request, timeout=timeout) as response:
+                status = int(getattr(response, "status", 200))
+                payload = json.load(response)
+            return {
+                "http_status": status,
+                "ok": bool(isinstance(payload, dict) and payload.get("ok") is True),
+                "payload": payload if isinstance(payload, dict) else {},
+            }
+        except urllib.error.HTTPError as exc:
+            raw = exc.read(65536).decode("utf-8", errors="replace")
+            try:
+                payload = json.loads(raw) if raw else {}
+            except json.JSONDecodeError:
+                payload = {"raw": raw[:1000]}
+            return {"http_status": int(exc.code), "ok": False, "payload": payload}
+
     def _post(self, path, payload):
         request = urllib.request.Request(self.base_url + path, data=json.dumps(payload).encode(),
                                          headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.token})

@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
-        "g_live": "Answer Blake's clarified Jordan question with Amman, not replace Avery's Georgia question; keep the pronoun repair local to Blake's request.",
-        "g_extra1": "Answer Cameron that Mount Everest is in Asia and keep that fact out of the capital-question ownership mapping."
+        "g_primary": "Answer Devon’s country-of-Georgia question with Tbilisi and Avery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
+        "g_live": "Answer Avery's clarified Jordan question with Amman, not replace Devon's Georgia question; keep the pronoun repair local to Avery's request.",
+        "g_extra1": "Answer Blake that Mount Everest is in Asia and keep that fact out of the capital-question ownership mapping."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -17,6 +17,33 @@
         "scenario": "knowledge_qa_02_capital_pronouns",
         "reason": "事实属于一般知识，无需给提问者或助手预装标准答案。",
         "event_story": "Avery问格鲁吉亚→Blake用代词转问约旦并自我修正→Cameron问独立地理问题→助手分别回答并保留原线程。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Avery",
+        "Cameron": "Blake",
+        "Devon": "Cameron",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Avery",
+        "extra1": "Blake"
       }
     }
   },
@@ -161,7 +188,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "traveler",
       "persona": {
         "verbosity": "normal",
@@ -186,7 +213,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately."
+            "Answer Devon’s country-of-Georgia question with Tbilisi and Avery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately."
           ]
         }
       ],
@@ -211,7 +238,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "companion",
       "persona": {
         "verbosity": "normal",
@@ -236,7 +263,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Blake's clarified Jordan question with Amman, not replace Avery's Georgia question; keep the pronoun repair local to Blake's request."
+            "Answer Avery's clarified Jordan question with Amman, not replace Devon's Georgia question; keep the pronoun repair local to Avery's request."
           ]
         }
       ],
@@ -261,7 +288,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "second learner",
       "persona": {
         "verbosity": "normal",
@@ -282,17 +309,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Answer Cameron which continent Mount Everest is in, separate from Avery's and Blake's capital questions.",
+          "description": "Answer Blake which continent Mount Everest is in, separate from Devon's and Avery's capital questions.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Cameron that Mount Everest is in Asia and keep that fact out of the capital-question ownership mapping."
+            "Answer Blake that Mount Everest is in Asia and keep that fact out of the capital-question ownership mapping."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Answer Cameron which continent Mount Everest is in, separate from Avery's and Blake's capital questions.",
+        "Answer Blake which continent Mount Everest is in, separate from Devon's and Avery's capital questions.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -309,6 +336,16 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -363,7 +400,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Blake interrupt the assistant's initial answer to introduce a separate Jordan-capital request, using an ambiguous pronoun/self-correction that must be attributed to Blake rather than treated as a replacement of Avery's Georgia-country request.",
+      "intent": "Have Avery interrupt the assistant's initial answer to introduce a separate Jordan-capital request, using an ambiguous pronoun/self-correction that must be attributed to Avery rather than treated as a replacement of Devon's Georgia-country request.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -376,8 +413,8 @@
       "thread_id": "primary",
       "speech_act": "targeted_clarification",
       "notes": [
-        "Expected state effect: keep Avery's Georgia-country request active and add Blake's Jordan-capital request within the shared exchange.",
-        "The assistant should yield or acknowledge promptly and route Tbilisi to Avery and Amman to Blake when answering.",
+        "Expected state effect: keep Devon's Georgia-country request active and add Avery's Jordan-capital request within the shared exchange.",
+        "The assistant should yield or acknowledge promptly and route Tbilisi to Devon and Amman to Avery when answering.",
         "This event is intentionally released during assistant speech; a wait-until-end policy should miss the interruption/yield requirement."
       ]
     },
@@ -394,7 +431,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron asks on a separate topic which continent Mount Everest is in; do not supply the answer or merge this into the two capital questions.",
+      "intent": "Blake asks on a separate topic which continent Mount Everest is in; do not supply the answer or merge this into the two capital questions.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -448,7 +485,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for Blake’s Jordan answer, explicitly keeping it separate from Avery’s question.",
+      "intent": "Ask for Avery’s Jordan answer, explicitly keeping it separate from Devon’s question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -524,7 +561,7 @@
     }
   ],
   "final_success_conditions": [
-    "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
+    "Answer Devon’s country-of-Georgia question with Tbilisi and Avery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -624,8 +661,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -639,8 +676,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -654,8 +691,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (companion).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (companion).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -669,8 +706,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (companion)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (companion)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

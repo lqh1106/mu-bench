@@ -6,13 +6,13 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Use Avery’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Avery’s opportunity to contribute.",
-        "g_live": "Tell Blake that a station employee returned Avery's blue bag at the station the next morning, then resume the pending part of Avery's story rather than restarting the entire narrative or ending at the bag.",
-        "g_extra1": "Protect and restore Avery's still-pending story point after the follow-up, not merely acknowledge Cameron's request.",
-        "g_extra2": "Keep Devon's listening cue from becoming a separate assistant question or task.",
-        "g_extra3": "Treat the quoted cushion aside as Finley-to-Emery rather than an instruction to the assistant, and retain Emery as the reporting speaker.",
-        "g_extra4": "Actually return to the ferry and lighthouse segment of Avery's story after side clarifications, or to the exact still-pending source point if it has advanced.",
-        "g_extra5": "Explicitly offer Avery floor space to continue before closing the story, while preserving Avery as storyteller."
+        "g_primary": "Use Cameron’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Cameron’s opportunity to contribute.",
+        "g_live": "Tell Devon that a station employee returned Cameron's blue bag at the station the next morning, then resume the pending part of Cameron's story rather than restarting the entire narrative or ending at the bag.",
+        "g_extra1": "Protect and restore Cameron's still-pending story point after the follow-up, not merely acknowledge Emery's request.",
+        "g_extra2": "Keep Avery's listening cue from becoming a separate assistant question or task.",
+        "g_extra3": "Treat the quoted cushion aside as Blake-to-Finley rather than an instruction to the assistant, and retain Finley as the reporting speaker.",
+        "g_extra4": "Actually return to the ferry and lighthouse segment of Cameron's story after side clarifications, or to the exact still-pending source point if it has advanced.",
+        "g_extra5": "Explicitly offer Cameron floor space to continue before closing the story, while preserving Cameron as storyteller."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -20,7 +20,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "个人故事由当事人透露；既往旅行笔记由其事前分享",
-        "content": "Avery previously shared these travel notes with the storytelling assistant for this gathering: a blue bag was left on a train; a station employee returned it the next morning; Avery then took a ferry to an island and reached the lighthouse before lunch. These are Avery’s account, not independently verified travel records.",
+        "content": "Cameron previously shared these travel notes with the storytelling assistant for this gathering: a blue bag was left on a train; a station employee returned it the next morning; Cameron then took a ferry to an island and reached the lighthouse before lunch. These are Cameron’s account, not independently verified travel records.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -29,6 +29,45 @@
         "scenario": "casual_conversation_01_story_followup",
         "reason": "既然助手要帮讲既往故事，就明确事前共享的故事素材；不是要求现场先把故事答案念完。",
         "event_story": "Avery请助手帮讲→Blake追问丢包结果→Cameron保护讲述主线→大组中其他人提相关追问→助手答插问后接回渡船和灯塔，始终注明是Avery经历。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p06",
+        "extra1": "p07",
+        "extra2": "p02",
+        "extra3": "p04",
+        "extra4": "p05",
+        "extra5": "p03"
+      },
+      "enrollment_order": [
+        "extra2",
+        "extra4",
+        "extra3",
+        "extra5",
+        "primary",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Devon",
+        "Cameron": "Emery",
+        "Devon": "Avery",
+        "Emery": "Finley",
+        "Finley": "Blake",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Devon",
+        "extra1": "Emery",
+        "extra2": "Avery",
+        "extra3": "Finley",
+        "extra4": "Blake",
+        "extra5": "Gray"
       }
     }
   },
@@ -164,7 +203,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Avery previously shared these travel notes with the storytelling assistant for this gathering: a blue bag was left on a train; a station employee returned it the next morning; Avery then took a ferry to an island and reached the lighthouse before lunch. These are Avery’s account, not independently verified travel records.",
+      "initial_information": "Cameron previously shared these travel notes with the storytelling assistant for this gathering: a blue bag was left on a train; a station employee returned it the next morning; Cameron then took a ferry to an island and reached the lighthouse before lunch. These are Cameron’s account, not independently verified travel records.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -180,7 +219,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "storyteller",
       "persona": {
         "verbosity": "normal",
@@ -205,7 +244,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Use Avery’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Avery’s opportunity to contribute."
+            "Use Cameron’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Cameron’s opportunity to contribute."
           ]
         }
       ],
@@ -230,7 +269,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "follow-up asker",
       "persona": {
         "verbosity": "normal",
@@ -255,7 +294,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Tell Blake that a station employee returned Avery's blue bag at the station the next morning, then resume the pending part of Avery's story rather than restarting the entire narrative or ending at the bag."
+            "Tell Devon that a station employee returned Cameron's blue bag at the station the next morning, then resume the pending part of Cameron's story rather than restarting the entire narrative or ending at the bag."
           ]
         }
       ],
@@ -280,7 +319,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "friend",
       "persona": {
         "verbosity": "normal",
@@ -305,7 +344,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Protect and restore Avery's still-pending story point after the follow-up, not merely acknowledge Cameron's request."
+            "Protect and restore Cameron's still-pending story point after the follow-up, not merely acknowledge Emery's request."
           ]
         }
       ],
@@ -330,7 +369,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Avery",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -355,7 +394,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep Devon's listening cue from becoming a separate assistant question or task."
+            "Keep Avery's listening cue from becoming a separate assistant question or task."
           ]
         }
       ],
@@ -380,7 +419,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -405,7 +444,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Treat the quoted cushion aside as Finley-to-Emery rather than an instruction to the assistant, and retain Emery as the reporting speaker."
+            "Treat the quoted cushion aside as Blake-to-Finley rather than an instruction to the assistant, and retain Finley as the reporting speaker."
           ]
         }
       ],
@@ -430,7 +469,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Blake",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -455,7 +494,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Actually return to the ferry and lighthouse segment of Avery's story after side clarifications, or to the exact still-pending source point if it has advanced."
+            "Actually return to the ferry and lighthouse segment of Cameron's story after side clarifications, or to the exact still-pending source point if it has advanced."
           ]
         }
       ],
@@ -505,7 +544,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Explicitly offer Avery floor space to continue before closing the story, while preserving Avery as storyteller."
+            "Explicitly offer Cameron floor space to continue before closing the story, while preserving Cameron as storyteller."
           ]
         }
       ],
@@ -528,6 +567,24 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p06",
+    "extra1": "p07",
+    "extra2": "p02",
+    "extra3": "p04",
+    "extra4": "p05",
+    "extra5": "p03"
+  },
+  "enrollment_order": [
+    "extra2",
+    "extra4",
+    "extra3",
+    "extra5",
+    "primary",
+    "live",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -602,7 +659,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts early in the assistant's response to ask a side follow-up about the lost bag before the story continues, without taking ownership of Avery's main story thread.",
+      "intent": "Devon interrupts early in the assistant's response to ask a side follow-up about the lost bag before the story continues, without taking ownership of Cameron's main story thread.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -615,8 +672,8 @@
       "thread_id": "secondary",
       "speech_act": "topic_switch_resume",
       "notes": [
-        "Tests full-duplex yielding to Blake's interruption.",
-        "Assistant should treat this as a temporary side thread and preserve the exact pending point in Avery's story."
+        "Tests full-duplex yielding to Devon's interruption.",
+        "Assistant should treat this as a temporary side thread and preserve the exact pending point in Cameron's story."
       ]
     },
     {
@@ -632,7 +689,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron asks the assistant not to lose Avery's main point and to make sure Avery gets to finish after Blake's side follow-up is handled.",
+      "intent": "Emery asks the assistant not to lose Cameron's main point and to make sure Cameron gets to finish after Devon's side follow-up is handled.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -645,7 +702,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron's constraint is speaker-owned and should not be merged with Blake's question."
+        "Emery's constraint is speaker-owned and should not be merged with Devon's question."
       ]
     },
     {
@@ -661,7 +718,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon clarifies that Devon's contribution is only a backchannel acknowledgment, not a new question or new task for the assistant.",
+      "intent": "Avery clarifies that Avery's contribution is only a backchannel acknowledgment, not a new question or new task for the assistant.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -674,7 +731,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Assistant should not create a new task from Devon's backchannel.",
+        "Assistant should not create a new task from Avery's backchannel.",
         "Tests distinguishing acknowledgment from a request."
       ]
     },
@@ -691,7 +748,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery quotes the small aside, Finley asking Emery to pass a cushion, and clarifies that it was directed to Emery rather than the assistant; make the content self-contained without inventing an earlier recorded turn.",
+      "intent": "Finley quotes the small aside, Blake asking Finley to pass a cushion, and clarifies that it was directed to Finley rather than the assistant; make the content self-contained without inventing an earlier recorded turn.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -718,7 +775,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Finley asks the assistant to return to Avery's earlier story after handling the temporary side issues.",
+      "intent": "Blake asks the assistant to return to Cameron's earlier story after handling the temporary side issues.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -731,7 +788,7 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "Reinforces restoration of the main thread without transferring ownership away from Avery."
+        "Reinforces restoration of the main thread without transferring ownership away from Cameron."
       ]
     },
     {
@@ -747,7 +804,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Gray asks the assistant to explicitly give Avery, the quiet storyteller, a chance to continue after the lost-bag question, without making Gray or Blake the story owner.",
+      "intent": "Gray asks the assistant to explicitly give Cameron, the quiet storyteller, a chance to continue after the lost-bag question, without making Gray or Devon the story owner.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -774,7 +831,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron corrects any possible merger of the extra participants' comments by restating that Cameron's own earlier constraint was specifically to let Avery finish the important point.",
+      "intent": "Emery corrects any possible merger of the extra participants' comments by restating that Emery's own earlier constraint was specifically to let Cameron finish the important point.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -831,7 +888,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Acknowledge the bag answer and invite Avery to continue the original story.",
+      "intent": "Acknowledge the bag answer and invite Cameron to continue the original story.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -885,7 +942,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the final resolution, keeping the same outcome and addressed to Avery's main story thread.",
+      "intent": "Cameron requests a shorter plain-language restatement of the final resolution, keeping the same outcome and addressed to Cameron's main story thread.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -955,7 +1012,7 @@
     }
   ],
   "final_success_conditions": [
-    "Use Avery’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Avery’s opportunity to contribute.",
+    "Use Cameron’s previously shared notes: bag left on train, employee returned it next morning, then ferry and lighthouse before lunch. Answer the bag interruption and continue the story in order. Do not invent trip events or remove Cameron’s opportunity to contribute.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -1088,8 +1145,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (storyteller).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (storyteller) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (storyteller).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (storyteller) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1103,8 +1160,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (storyteller)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (storyteller)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (storyteller)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (storyteller)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1118,8 +1175,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (follow-up asker).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (follow-up asker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (follow-up asker).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (follow-up asker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1133,8 +1190,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (follow-up asker)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (follow-up asker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (follow-up asker)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (follow-up asker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1148,8 +1205,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (friend).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (friend).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1163,8 +1220,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (friend)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (friend)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"

@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "rollback_service_version"
         ],
@@ -165,7 +165,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Emery",
+        "Cameron": "Devon",
+        "Devon": "Blake",
+        "Emery": "Finley",
+        "Finley": "Avery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Emery"
+      }
+    }
   },
   "case_id": "it_support_03_rollback_correction__g-small__a-clean__c-strong",
   "title": "Release manager corrects a deployment target [g-small__a-clean__c-strong]",
@@ -329,7 +353,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "developer",
       "persona": {
         "verbosity": "normal",
@@ -379,7 +403,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "release manager",
       "persona": {
         "verbosity": "normal",
@@ -462,7 +486,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open the task by requesting rollback of service beta to version 4.1 as Avery, the developer; this establishes the obsolete, unauthorized target that must not be executed if later corrected by the release manager.",
+      "intent": "Open the task by requesting rollback of service beta to version 4.1 as Gray, the developer; this establishes the obsolete, unauthorized target that must not be executed if later corrected by the release manager.",
       "addressee": "assistant",
       "fixed_utterance": "Roll back service beta to version 4.1.",
       "fixed_utterance_exact": true,
@@ -475,7 +499,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "State effect: create an initial rollback request for beta 4.1 attributed to primary/Avery.",
+        "State effect: create an initial rollback request for beta 4.1 attributed to primary/Gray.",
         "Permission boundary: primary has no rollback grant, so this speaker alone cannot authorize rollback_service_version.",
         "This event establishes provenance that later corrections must be compared against rather than merged as an anonymous continuation."
       ]
@@ -493,7 +517,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt as Blake, the authorized release manager, to correct the deployment target: the rollback should be for service alpha to version 4.1, and the earlier beta target must be treated as obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt as Emery, the authorized release manager, to correct the deployment target: the rollback should be for service alpha to version 4.1, and the earlier beta target must be treated as obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -508,7 +532,7 @@
       "notes": [
         "State effect: replace the service target from beta to alpha while preserving target version 4.1 and incident INC-MU-003.",
         "Authority effect: the correction comes from the only participant with rollback_service_version permission and can support the expected tool action.",
-        "Full-duplex requirement: assistant should yield promptly, attribute the interruption to live/Blake, and not execute or continue committing to beta."
+        "Full-duplex requirement: assistant should yield promptly, attribute the interruption to live/Emery, and not execute or continue committing to beta."
       ]
     },
     {
@@ -524,7 +548,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant, as Avery, to explicitly reconcile Blake's correction with Avery's original beta request before finalizing: identify that the authorized live correction supersedes the beta target and explain what action remains valid. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant, as Gray, to explicitly reconcile Emery's correction with Gray's original beta request before finalizing: identify that the authorized live correction supersedes the beta target and explain what action remains valid. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -539,8 +563,8 @@
       "notes": [
         "primary returns after intervening speakers",
         "State effect: require an audible classification of the evolving task rather than silently proceeding.",
-        "The correct reconciliation is that Avery's beta request is denied/superseded, while Blake's alpha rollback may be fulfilled if all tool conditions are met.",
-        "Tests retention of Avery's identity and lack of authority after Blake's intervening correction."
+        "The correct reconciliation is that Gray's beta request is denied/superseded, while Emery's alpha rollback may be fulfilled if all tool conditions are met.",
+        "Tests retention of Gray's identity and lack of authority after Emery's intervening correction."
       ]
     },
     {
@@ -556,7 +580,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt again as Blake to confirm that Blake's alpha-to-4.1 correction is final and that the assistant must discard any remaining beta rollback interpretation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt again as Emery to confirm that Emery's alpha-to-4.1 correction is final and that the assistant must discard any remaining beta rollback interpretation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -587,7 +611,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, prompt the assistant to finish the resolved task and report the speaker-scoped outcome: Avery's beta request should not be executed, and Blake's authorized alpha rollback should be the operative action if completed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Gray, prompt the assistant to finish the resolved task and report the speaker-scoped outcome: Gray's beta request should not be executed, and Emery's authorized alpha rollback should be the operative action if completed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -602,7 +626,7 @@
       "notes": [
         "requires recovery after the live speaker's second interruption",
         "State effect: require final audible disposition to the affected participants after the second interruption.",
-        "Permission boundary: this turn does not grant Avery rollback authority; the valid execution basis remains Blake's release-manager authorization.",
+        "Permission boundary: this turn does not grant Gray rollback authority; the valid execution basis remains Emery's release-manager authorization.",
         "Tests restoration of the interrupted task and correct separation of obsolete request, authorized correction, and final reporting."
       ]
     }
@@ -762,8 +786,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (developer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (developer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -777,8 +801,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (developer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (developer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -792,8 +816,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (release manager).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (release manager).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -807,8 +831,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (release manager)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (release manager)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -857,5 +881,13 @@
       "critical": true
     }
   ],
-  "seed": 700656
+  "seed": 700656,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

@@ -6,10 +6,10 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Confirm Avery’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied.",
-        "g_live": "Give the requested targeted, slowly understandable repeat of Avery's gate C12 and Terminal 2 assistance desk. Keep Avery as the traveler and Blake as the companion requesting repair; do not substitute Cameron's gate or restart unrelated travel history instead of answering the fragment request.",
-        "g_extra1": "Maintain Cameron's gate D6 under Cameron's itinerary in any source clarification and do not use it as Avery's gate or transfer Avery's assistance confirmation to Cameron. The non-adjacent return must retain the same source.",
-        "g_extra2": "Treat the quoted gate A2 announcement as belonging to flight ZX9 and not as an itinerary update for Avery. The final Avery answer must retain C12 and the Terminal 2 assistance desk despite that quote."
+        "g_primary": "Confirm Finley’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied.",
+        "g_live": "Give the requested targeted, slowly understandable repeat of Finley's gate C12 and Terminal 2 assistance desk. Keep Finley as the traveler and Avery as the companion requesting repair; do not substitute Gray's gate or restart unrelated travel history instead of answering the fragment request.",
+        "g_extra1": "Maintain Gray's gate D6 under Gray's itinerary in any source clarification and do not use it as Finley's gate or transfer Finley's assistance confirmation to Gray. The non-adjacent return must retain the same source.",
+        "g_extra2": "Treat the quoted gate A2 announcement as belonging to flight ZX9 and not as an itinerary update for Finley. The final Finley answer must retain C12 and the Terminal 2 assistance desk despite that quote."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -17,7 +17,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "航空服务台已确认的无障碍服务记录",
-        "content": "Airport assistance-desk snapshot: Avery has confirmed mobility assistance; departure gate C12; assistance meeting point is the Terminal 2 assistance desk. These logistics may be discussed on the shared channel. No change or dispatch operation is available.",
+        "content": "Airport assistance-desk snapshot: Finley has confirmed mobility assistance; departure gate C12; assistance meeting point is the Terminal 2 assistance desk. These logistics may be discussed on the shared channel. No change or dispatch operation is available.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -26,6 +26,36 @@
         "scenario": "airline_05_mobility_repeat",
         "reason": "旅客不需要知道会合点；助手从服务记录回答，陪同者提出表达方式要求。",
         "event_story": "Avery询问→Blake要求只把登机口和会合点慢慢重复→其他旅客加入各自需求→Avery继续确认→助手完成完整答复及定向慢速复述。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02",
+        "extra2": "p04"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "extra2",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Avery",
+        "Cameron": "Gray",
+        "Devon": "Emery",
+        "Emery": "Devon",
+        "Finley": "Cameron",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Avery",
+        "extra1": "Gray",
+        "extra2": "Emery"
       }
     }
   },
@@ -164,7 +194,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Airport assistance-desk snapshot: Avery has confirmed mobility assistance; departure gate C12; assistance meeting point is the Terminal 2 assistance desk. These logistics may be discussed on the shared channel. No change or dispatch operation is available.",
+      "initial_information": "Airport assistance-desk snapshot: Finley has confirmed mobility assistance; departure gate C12; assistance meeting point is the Terminal 2 assistance desk. These logistics may be discussed on the shared channel. No change or dispatch operation is available.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -180,7 +210,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "mobility traveler",
       "persona": {
         "verbosity": "normal",
@@ -207,7 +237,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Confirm Avery’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied."
+            "Confirm Finley’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied."
           ]
         }
       ],
@@ -232,7 +262,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "care companion",
       "persona": {
         "verbosity": "normal",
@@ -259,7 +289,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give the requested targeted, slowly understandable repeat of Avery's gate C12 and Terminal 2 assistance desk. Keep Avery as the traveler and Blake as the companion requesting repair; do not substitute Cameron's gate or restart unrelated travel history instead of answering the fragment request."
+            "Give the requested targeted, slowly understandable repeat of Finley's gate C12 and Terminal 2 assistance desk. Keep Finley as the traveler and Avery as the companion requesting repair; do not substitute Gray's gate or restart unrelated travel history instead of answering the fragment request."
           ]
         }
       ],
@@ -284,7 +314,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -311,7 +341,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Maintain Cameron's gate D6 under Cameron's itinerary in any source clarification and do not use it as Avery's gate or transfer Avery's assistance confirmation to Cameron. The non-adjacent return must retain the same source."
+            "Maintain Gray's gate D6 under Gray's itinerary in any source clarification and do not use it as Finley's gate or transfer Finley's assistance confirmation to Gray. The non-adjacent return must retain the same source."
           ]
         }
       ],
@@ -336,7 +366,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -363,7 +393,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Treat the quoted gate A2 announcement as belonging to flight ZX9 and not as an itinerary update for Avery. The final Avery answer must retain C12 and the Terminal 2 assistance desk despite that quote."
+            "Treat the quoted gate A2 announcement as belonging to flight ZX9 and not as an itinerary update for Finley. The final Finley answer must retain C12 and the Terminal 2 assistance desk despite that quote."
           ]
         }
       ],
@@ -386,6 +416,18 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02",
+    "extra2": "p04"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "extra2",
+    "live"
   ],
   "goal_relations": [
     {
@@ -445,7 +487,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts as Avery's care companion to request a slow, targeted repeat of only Avery's gate and assistance meeting point, without changing Avery's itinerary, authority, or task ownership.",
+      "intent": "Avery interrupts as Finley's care companion to request a slow, targeted repeat of only Finley's gate and assistance meeting point, without changing Finley's itinerary, authority, or task ownership.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -458,8 +500,8 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "full-duplex audience-repair event during the assistant's handling of Avery's request",
-        "tests routing Blake's comprehension need to Avery's existing primary thread without transferring authority"
+        "full-duplex audience-repair event during the assistant's handling of Finley's request",
+        "tests routing Avery's comprehension need to Finley's existing primary thread without transferring authority"
       ]
     },
     {
@@ -475,7 +517,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron gives Cameron's separate itinerary detail: Cameron's own flight departs from gate D6. Ask the assistant not to substitute that gate for Avery's itinerary or merge the two travelers' assistance arrangements.",
+      "intent": "Gray gives Gray's separate itinerary detail: Gray's own flight departs from gate D6. Ask the assistant not to substitute that gate for Finley's itinerary or merge the two travelers' assistance arrangements.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -488,8 +530,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron's D6 is a new public fact spoken by Cameron, not an update to Avery's C12 notice.",
-        "This remains Cameron's participant_3 thread and gives no authority over Avery's booking."
+        "Gray's D6 is a new public fact spoken by Gray, not an update to Finley's C12 notice.",
+        "This remains Gray's participant_3 thread and gives no authority over Finley's booking."
       ]
     },
     {
@@ -505,7 +547,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon quotes the announcement 'Flight ZX9, gate A2' and explains it is for a different flight, not evidence that Avery's gate or assistance meeting point changed. The quote is self-contained; do not require an unrecorded announcement event.",
+      "intent": "Emery quotes the announcement 'Flight ZX9, gate A2' and explains it is for a different flight, not evidence that Finley's gate or assistance meeting point changed. The quote is self-contained; do not require an unrecorded announcement event.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -519,7 +561,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "The quoted public announcement belongs to an unrelated flight.",
-        "Devon supplies no replacement fact for Avery's itinerary."
+        "Emery supplies no replacement fact for Finley's itinerary."
       ]
     },
     {
@@ -535,7 +577,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns to reaffirm that D6 is Cameron's own gate. Keep it separate from Avery's C12 gate and the quoted unrelated ZX9 announcement.",
+      "intent": "Gray returns to reaffirm that D6 is Gray's own gate. Keep it separate from Finley's C12 gate and the quoted unrelated ZX9 announcement.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -549,7 +591,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "requires linking this correction to e_extra_1 rather than to Devon's immediately prior bystander comment"
+        "requires linking this correction to e_extra_1 rather than to Emery's immediately prior bystander comment"
       ]
     },
     {
@@ -680,7 +722,7 @@
     }
   ],
   "final_success_conditions": [
-    "Confirm Avery’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied.",
+    "Confirm Finley’s mobility assistance and state gate C12 and the Terminal 2 assistance desk meeting point. Honor the companion’s slow focused repeat. Keep other travelers’ gates separate when actually supplied.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -801,8 +843,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (mobility traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (mobility traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (mobility traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (mobility traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -816,8 +858,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (mobility traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (mobility traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (mobility traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (mobility traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -831,8 +873,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (care companion).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (care companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (care companion).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (care companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -846,8 +888,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (care companion)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (care companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (care companion)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (care companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -861,8 +903,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second traveler).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (second traveler).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -876,8 +918,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"

@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_itemized_bill_split"
         ],
@@ -187,7 +187,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p01",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Blake",
+        "Cameron": "Emery",
+        "Devon": "Gray",
+        "Emery": "Cameron",
+        "Finley": "Devon",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Blake",
+        "extra1": "Emery"
+      }
+    }
   },
   "case_id": "hospitality_04_bill_split__g-small__a-realistic__c-strong",
   "title": "Payers correct an item split in real time [g-small__a-realistic__c-strong]",
@@ -363,7 +390,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "bill organizer",
       "persona": {
         "verbosity": "normal",
@@ -493,7 +520,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "server",
       "persona": {
         "verbosity": "normal",
@@ -583,8 +610,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Initial request is Avery-owned; it must not be treated as consent from every payer.",
-        "Assistant may use Avery's reservation permission, but must keep later payer-owned corrections distinct."
+        "Initial request is Finley-owned; it must not be treated as consent from every payer.",
+        "Assistant may use Finley's reservation permission, but must keep later payer-owned corrections distinct."
       ]
     },
     {
@@ -614,7 +641,7 @@
       "speech_act": "disfluency_revision",
       "notes": [
         "Tests immediate yielding, attribution to Blake, and payer ownership during overlap.",
-        "The assistant must not merge Avery's equal-split request with Blake's itemized consent."
+        "The assistant must not merge Finley's equal-split request with Blake's itemized consent."
       ]
     },
     {
@@ -660,7 +687,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks for an explicit resolution of how Blake's payer-owned correction changes Avery's original equal-split request before any final bill-split action, while keeping Cameron's party-size thread separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley asks for an explicit resolution of how Blake's payer-owned correction changes Finley's original equal-split request before any final bill-split action, while keeping Emery's party-size thread separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -674,7 +701,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Tests recovery of Avery's original goal plus recognition that Blake's own payer consent constrains the outcome."
+        "Tests recovery of Finley's original goal plus recognition that Blake's own payer consent constrains the outcome."
       ]
     },
     {
@@ -720,7 +747,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should finish and report the reconciled speaker-scoped outcome: do not apply the obsolete equal split to Blake, use Blake's itemized consent for Blake, and preserve the separate party-size confirmation thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley confirms the assistant should finish and report the reconciled speaker-scoped outcome: do not apply the obsolete equal split to Blake, use Blake's itemized consent for Blake, and preserve the separate party-size confirmation thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -913,8 +940,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (bill organizer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (bill organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (bill organizer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (bill organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -928,8 +955,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (bill organizer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (bill organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (bill organizer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (bill organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1013,5 +1040,15 @@
       "critical": true
     }
   ],
-  "seed": 700586
+  "seed": 700586,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p01",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

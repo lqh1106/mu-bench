@@ -12,7 +12,7 @@ The ordinary Tool-Free and Tool-Augmented audio runners are used. Case goals, ev
 
 The runner delivers session instructions and participant introductions through the existing spoken protocol. The adapter sends exactly the shared runner's system prompt and tool declarations; it adds no roster, ASR hotwords, privileged roles, future event text, target answer or fabricated tool acknowledgment. Where the provider lacks an auto-response-disable switch, the request is audited as unsupported and actual registration replies remain evidence, as with Gemini.
 
-The common cloud-provider interface is 8 kHz mu-law and 200 ms logical ticks. Only format conversion differs: incoming audio is decoded/resampled to the required mono PCM16 16 kHz and paced in approximately 20 ms packets; output PCM16 24 kHz is converted back to the common interface. No model-specific amplification, denoising or changed overlap is applied. Final evaluation and user planning observe ASR of the played output, not the provider's generated-but-unplayed text.
+The native wideband PCM16 interface delivers 200 ms logical ticks without telephony mu-law downsampling: incoming TTS mono PCM16 16 kHz is passed directly (zero resampling) in exact 640-byte 20 ms packets with deadline-locked 1.0x pacing; output mono PCM16 24 kHz (`pcm_s16le`) is retained directly without 24 kHz→8 kHz decimation. No model-specific amplification, denoising or changed overlap is applied. Final evaluation and user planning observe ASR of the played output (`assistant_native.wav`), not the provider's generated-but-unplayed text.
 
 ## Temporary pause versus interruption
 
@@ -26,7 +26,7 @@ No supported item-relative audio-history truncation API is documented for this e
 
 ## Native tools and lifecycle
 
-Each actual `response.function_call_arguments.done` call is passed to the ordinary benchmark tool executor with its original name, arguments and `call_id`. Duplicate identical call IDs are not re-executed; conflicting duplicates are technical errors. For a parallel call batch, all results are paired and returned together in one `conversation.item.create` event, with `role=tool` and `content[].type=input_text`. The provider then continues natively. No OpenAI-style `response.create` is sent.
+Each actual `response.function_call_arguments.done` call is passed to the ordinary benchmark tool executor with its original name, arguments and `call_id`. Duplicate identical call IDs are not re-executed; conflicting duplicates are technical errors. For a parallel call batch, all results are paired and returned together in one `conversation.item.create` event, with `type=message`, `role=tool` and `content[].type=input_text`. The provider then continues natively. No OpenAI-style `response.create` is sent.
 
 The actual `session.created` ID establishes the session identity. Every case gets a fresh session; unexpected disconnects and provider errors remain technical errors, without stitching a replacement conversation into the same result. Shutdown sends `session.close` and records whether the actual `session.closed` acknowledgment arrived. Provider usage is retained when supplied.
 

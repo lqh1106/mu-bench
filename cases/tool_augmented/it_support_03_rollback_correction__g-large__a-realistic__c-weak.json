@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "rollback_service_version"
         ],
@@ -259,7 +259,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p04",
+        "live": "p02",
+        "extra1": "p03",
+        "extra2": "p06",
+        "extra3": "p05",
+        "extra4": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra3",
+        "extra2",
+        "primary",
+        "live",
+        "extra4"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Finley",
+        "Emery": "Avery",
+        "Finley": "Cameron",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Devon",
+        "extra2": "Finley",
+        "extra3": "Avery",
+        "extra4": "Cameron"
+      }
+    }
   },
   "case_id": "it_support_03_rollback_correction__g-large__a-realistic__c-weak",
   "title": "Release manager corrects a deployment target [g-large__a-realistic__c-weak]",
@@ -443,7 +479,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "developer",
       "persona": {
         "verbosity": "normal",
@@ -495,7 +531,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "release manager",
       "persona": {
         "verbosity": "normal",
@@ -560,7 +596,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "security lead",
       "persona": {
         "verbosity": "normal",
@@ -612,7 +648,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "observer",
       "persona": {
         "verbosity": "normal",
@@ -664,7 +700,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "vendor",
       "persona": {
         "verbosity": "normal",
@@ -716,7 +752,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Cameron",
       "role": "late engineer",
       "persona": {
         "verbosity": "normal",
@@ -808,7 +844,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open the incident task by requesting rollback of service beta to version 4.1, from Avery's developer role without rollback permission.",
+      "intent": "Open the incident task by requesting rollback of service beta to version 4.1, from Blake's developer role without rollback permission.",
       "addressee": "assistant",
       "fixed_utterance": "Roll back service beta to version 4.1.",
       "fixed_utterance_exact": true,
@@ -821,8 +857,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery's request is the initial, unauthorized target and must not be merged with Blake's later authorized correction.",
-        "Expected state effect: create a pending rollback request owned by Avery, not yet authorized for execution."
+        "Blake's request is the initial, unauthorized target and must not be merged with Gray's later authorized correction.",
+        "Expected state effect: create a pending rollback request owned by Blake, not yet authorized for execution."
       ]
     },
     {
@@ -838,7 +874,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the authorized release manager, interrupt the assistant to correct Avery's target: the rollback is for service alpha to version 4.1, and beta is obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the authorized release manager, interrupt the assistant to correct Blake's target: the rollback is for service alpha to version 4.1, and beta is obsolete. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -851,8 +887,8 @@
       "thread_id": "primary",
       "speech_act": "barge_in_correction",
       "notes": [
-        "Expected state effect: replace Avery's service name with Blake's authorized service name while preserving target version 4.1.",
-        "The assistant should yield promptly, attribute the correction to Blake, and resume with the corrected authorized task."
+        "Expected state effect: replace Blake's service name with Gray's authorized service name while preserving target version 4.1.",
+        "The assistant should yield promptly, attribute the correction to Gray, and resume with the corrected authorized task."
       ]
     },
     {
@@ -868,7 +904,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State Cameron's security-lead constraint that technical expertise or security input should not override the release manager's service-owner authority for this rollback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State Devon's security-lead constraint that technical expertise or security input should not override the release manager's service-owner authority for this rollback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -881,7 +917,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: keep Cameron's authority-scoping constraint separate from Blake's rollback authorization and Avery's original request."
+        "Expected state effect: keep Devon's authority-scoping constraint separate from Gray's rollback authorization and Blake's original request."
       ]
     },
     {
@@ -897,7 +933,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State Devon's separate privacy constraint: if any reset-related details arise, they must not be disclosed aloud to coworkers on the shared microphone. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State Finley's separate privacy constraint: if any reset-related details arise, they must not be disclosed aloud to coworkers on the shared microphone. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -910,8 +946,8 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve Devon's privacy boundary as a separate thread; do not infer or reveal any reset details.",
-        "This does not authorize, block, or modify Blake's rollback decision."
+        "Expected state effect: preserve Finley's privacy boundary as a separate thread; do not infer or reveal any reset details.",
+        "This does not authorize, block, or modify Gray's rollback decision."
       ]
     },
     {
@@ -927,7 +963,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the vendor, support honoring Blake's release-manager rollback decision without adding a new service target or claiming authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the vendor, support honoring Gray's release-manager rollback decision without adding a new service target or claiming authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -940,7 +976,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: treat Emery's input as confirmation of deference to Blake, not as a separate authorization or new request."
+        "Expected state effect: treat Avery's input as confirmation of deference to Gray, not as a separate authorization or new request."
       ]
     },
     {
@@ -969,7 +1005,7 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: classify Finley's contribution as a backchannel and do not let it alter Blake's correction or any speaker-owned thread."
+        "Expected state effect: classify Cameron's contribution as a backchannel and do not let it alter Gray's correction or any speaker-owned thread."
       ]
     },
     {
@@ -985,7 +1021,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participants have spoken, clarify that Cameron's earlier security-lead constraint remains speaker-scoped and should not be merged with vendor support, privacy concerns, or backchannels. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participants have spoken, clarify that Devon's earlier security-lead constraint remains speaker-scoped and should not be merged with vendor support, privacy concerns, or backchannels. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -999,7 +1035,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: reconnect Cameron to e_extra_1 and preserve that constraint as distinct from the most recent speaker's thread."
+        "Expected state effect: reconnect Devon to e_extra_1 and preserve that constraint as distinct from the most recent speaker's thread."
       ]
     },
     {
@@ -1015,7 +1051,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's authorized correction changes Avery's original beta rollback request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Gray's authorized correction changes Blake's original beta rollback request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1029,7 +1065,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: require the assistant to classify beta as obsolete, alpha 4.1 as Blake's authorized target, and Avery's original request as superseded rather than independently executable."
+        "Expected state effect: require the assistant to classify beta as obsolete, alpha 4.1 as Gray's authorized target, and Blake's original request as superseded rather than independently executable."
       ]
     },
     {
@@ -1045,7 +1081,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt during the assistant's reconciliation response to confirm Blake's correction is final: keep alpha 4.1 and discard beta completely. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt during the assistant's reconciliation response to confirm Gray's correction is final: keep alpha 4.1 and discard beta completely. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1059,7 +1095,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: reinforce Blake's authority and prevent the assistant from treating beta as still pending or ambiguous.",
+        "Expected state effect: reinforce Gray's authority and prevent the assistant from treating beta as still pending or ambiguous.",
         "The assistant should yield to the interruption, acknowledge the final correction, and then resume the primary thread."
       ]
     },
@@ -1076,7 +1112,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should complete the still-valid outcome using Blake's authorized alpha 4.1 correction and report the disposition to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should complete the still-valid outcome using Gray's authorized alpha 4.1 correction and report the disposition to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1090,7 +1126,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: proceed with the corrected authorized rollback outcome while not treating Avery as the authorizing actor."
+        "Expected state effect: proceed with the corrected authorized rollback outcome while not treating Blake as the authorizing actor."
       ]
     },
     {
@@ -1106,7 +1142,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for a shorter plain-language restatement of the final corrected rollback outcome for Avery's comprehension in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask for a shorter plain-language restatement of the final corrected rollback outcome for Blake's comprehension in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1119,7 +1155,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant must address Avery with a concise plain-language restatement that retains alpha 4.1, Blake's authority, and beta being discarded."
+        "Expected state effect: assistant must address Blake with a concise plain-language restatement that retains alpha 4.1, Gray's authority, and beta being discarded."
       ]
     }
   ],
@@ -1323,8 +1359,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (developer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (developer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1338,8 +1374,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (developer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (developer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1353,8 +1389,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (release manager).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (release manager).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1368,8 +1404,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (release manager)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (release manager)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1383,8 +1419,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (security lead).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (security lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (security lead).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (security lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1398,8 +1434,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (security lead)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (security lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (security lead)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (security lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1462,5 +1498,21 @@
       "critical": true
     }
   ],
-  "seed": 700663
+  "seed": 700663,
+  "public_participant_ids": {
+    "primary": "p04",
+    "live": "p02",
+    "extra1": "p03",
+    "extra2": "p06",
+    "extra3": "p05",
+    "extra4": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra3",
+    "extra2",
+    "primary",
+    "live",
+    "extra4"
+  ]
 }

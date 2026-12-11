@@ -54,8 +54,11 @@ from experiments.mu_bench.logical_time.pacing import build_case_pacing
 from experiments.tau_multiuser_voice.models import WorldObservation,ObservationKind
 case=MultiUserVoiceCase.model_validate(json.loads((ROOT/'cases/tool_augmented/hospitality_01_party_size_fix__g-small__a-clean__c-strong.json').read_text()))
 g=OrderedOnlineEventGraph(case,pacing_plan=build_case_pacing(case));g.mark_completed('e_open',2200)
-g.pacing.observe_media(14000,False,False,played_duration_ms=0)
-assert g.ready_events(WorldObservation(sim_time_ms=14000,kind=ObservationKind.CLOCK))[0].event_id=='e_live'
+e_live_deadline=2200+case.task_contract_revision['semantic_event_release']['e_live']['timeout_ms']
+g.pacing.observe_media(e_live_deadline-1000,False,False,played_duration_ms=0)
+assert not g.ready_events(WorldObservation(sim_time_ms=e_live_deadline-1000,kind=ObservationKind.CLOCK))
+g.pacing.observe_media(e_live_deadline,False,False,played_duration_ms=0)
+assert g.ready_events(WorldObservation(sim_time_ms=e_live_deadline,kind=ObservationKind.CLOCK))[0].event_id=='e_live'
 tests.append('approved_semantic_followup_has_relative_deadline')
 g=OrderedOnlineEventGraph(case,pacing_plan=build_case_pacing(case));g.mark_completed('e_open',2200);g.mark_completed('e_live',7000)
 g.pacing.observe_media(18000,True,True,played_duration_ms=1000)

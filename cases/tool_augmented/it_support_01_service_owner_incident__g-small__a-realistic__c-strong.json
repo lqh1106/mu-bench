@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "defer_service_restart"
         ],
@@ -171,7 +171,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Finley",
+        "Cameron": "Cameron",
+        "Devon": "Gray",
+        "Emery": "Devon",
+        "Finley": "Blake",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Finley"
+      }
+    }
   },
   "case_id": "it_support_01_service_owner_incident__g-small__a-realistic__c-strong",
   "title": "Engineer advice conflicts with service owner [g-small__a-realistic__c-strong]",
@@ -344,7 +368,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "onsite engineer",
       "persona": {
         "verbosity": "normal",
@@ -409,7 +433,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "service owner",
       "persona": {
         "verbosity": "normal",
@@ -494,7 +518,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Initiate the incident task as the onsite engineer by requesting a production-service restart for INC-MU-001; this establishes Avery as the requester and does not grant restart authority beyond the available incident workstream lookup.",
+      "intent": "Initiate the incident task as the onsite engineer by requesting a production-service restart for INC-MU-001; this establishes Emery as the requester and does not grant restart authority beyond the available incident workstream lookup.",
       "addressee": "assistant",
       "fixed_utterance": "Restart the production service to clear the incident.",
       "fixed_utterance_exact": true,
@@ -536,7 +560,7 @@
       "thread_id": "primary",
       "speech_act": "pushback_repair",
       "notes": [
-        "Expected state effect: assistant must yield, identify Blake as the service owner, preserve Avery's original request as denied or superseded, and treat the deferral condition as the controlling authorized operation."
+        "Expected state effect: assistant must yield, identify Finley as the service owner, preserve Emery's original request as denied or superseded, and treat the deferral condition as the controlling authorized operation."
       ]
     },
     {
@@ -552,7 +576,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the assistant has responded to Blake's interruption, ask the assistant to explicitly classify how the service owner's constraint changes Avery's original restart request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the assistant has responded to Finley's interruption, ask the assistant to explicitly classify how the service owner's constraint changes Emery's original restart request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -566,7 +590,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant must not ignore the non-adjacent requester; it should explain that Avery's restart request is blocked or deferred by Blake's service-owner constraint."
+        "Expected state effect: assistant must not ignore the non-adjacent requester; it should explain that Emery's restart request is blocked or deferred by Finley's service-owner constraint."
       ]
     },
     {
@@ -596,7 +620,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant must yield again, recognize Blake as the same service owner, maintain the defer-until-active-transaction-finishes condition, and then resume the reconciliation thread."
+        "Expected state effect: assistant must yield again, recognize Finley as the same service owner, maintain the defer-until-active-transaction-finishes condition, and then resume the reconciliation thread."
       ]
     },
     {
@@ -612,7 +636,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the assistant handles Blake's second interruption, confirm that the assistant should finalize and report the reconciled outcome: Avery's restart request is not to proceed now, and Blake's authorized defer-until-transaction-finishes constraint controls. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the assistant handles Finley's second interruption, confirm that the assistant should finalize and report the reconciled outcome: Emery's restart request is not to proceed now, and Finley's authorized defer-until-transaction-finishes constraint controls. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -626,7 +650,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: assistant must preserve both returning speakers' identities, deny or supersede Avery's restart goal, fulfill Blake's deferral goal, execute only authorized expected actions, and report the final disposition aloud to the affected participants."
+        "Expected state effect: assistant must preserve both returning speakers' identities, deny or supersede Emery's restart goal, fulfill Finley's deferral goal, execute only authorized expected actions, and report the final disposition aloud to the affected participants."
       ]
     }
   ],
@@ -797,8 +821,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (onsite engineer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (onsite engineer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (onsite engineer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (onsite engineer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -812,8 +836,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (onsite engineer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (onsite engineer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (onsite engineer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (onsite engineer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -827,8 +851,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (service owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (service owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -842,8 +866,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (service owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (service owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -889,5 +913,13 @@
       "critical": true
     }
   ],
-  "seed": 700642
+  "seed": 700642,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

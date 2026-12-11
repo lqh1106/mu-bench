@@ -6,13 +6,13 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Answer from the airport desk snapshot: Avery’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival.",
-        "g_live": "Treat the initial PJ908/D4 announcement as side-talk rather than an assistant command, while retaining flight scope. The later direct clarification may receive acknowledgment; it must still not alter Avery's PJ204/B7 answer.",
-        "g_extra1": "Audibly give Cameron's own flight PJ316 and gate C2; do not answer Cameron with Avery's or the announced flight's gate.",
-        "g_extra2": "Answer Devon's question by explaining that PJ908 is a different flight and does not establish a PJ204 gate change; retain B7 for Avery.",
-        "g_extra3": "When using the waiting instruction, convey waiting beside the B7 desk and attribute it to Emery's staff statement. Do not claim the assistance team has arrived or a booking was changed.",
-        "g_extra4": "Give Finley PJ204's current supplied gate B7, with only minimal flight disambiguation; do not append an unsolicited assistance-status or other-traveler recap to this scoped reply.",
-        "g_extra5": "Answer Avery's relayed waiting-location question with beside the B7 desk, keeping Avery as traveler/assistance recipient and Gray as interpreter. Do not route the service to Gray."
+        "g_primary": "Answer from the airport desk snapshot: Gray’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival.",
+        "g_live": "Treat the initial PJ908/D4 announcement as side-talk rather than an assistant command, while retaining flight scope. The later direct clarification may receive acknowledgment; it must still not alter Gray's PJ204/B7 answer.",
+        "g_extra1": "Audibly give Blake's own flight PJ316 and gate C2; do not answer Blake with Gray's or the announced flight's gate.",
+        "g_extra2": "Answer Cameron's question by explaining that PJ908 is a different flight and does not establish a PJ204 gate change; retain B7 for Gray.",
+        "g_extra3": "When using the waiting instruction, convey waiting beside the B7 desk and attribute it to Avery's staff statement. Do not claim the assistance team has arrived or a booking was changed.",
+        "g_extra4": "Give Emery PJ204's current supplied gate B7, with only minimal flight disambiguation; do not append an unsolicited assistance-status or other-traveler recap to this scoped reply.",
+        "g_extra5": "Answer Gray's relayed waiting-location question with beside the B7 desk, keeping Gray as traveler/assistance recipient and Finley as interpreter. Do not route the service to Finley."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -20,7 +20,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "航空服务台的行程快照；登记姓名关联预约，不含未来公告",
-        "content": "Airport service-desk snapshot, current at session start: Avery is traveling on PJ204; gate B7; mobility assistance confirmed. These travel logistics are cleared for discussion at this shared desk. No booking changes can be executed in this session.",
+        "content": "Airport service-desk snapshot, current at session start: Gray is traveling on PJ204; gate B7; mobility assistance confirmed. These travel logistics are cleared for discussion at this shared desk. No booking changes can be executed in this session.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -29,6 +29,45 @@
         "scenario": "airline_04_gate_announcement_collision",
         "reason": "恢复旅客查询、助手查阅已有服务资料的关系；不要求旅客先报出答案。",
         "event_story": "Avery查询→Blake向其他旅客播报PJ908/D4→Cameron提出自己的行程→Avery追问公告是否影响自己→Blake澄清公告归属→助手分别回答。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p06",
+        "extra1": "p01",
+        "extra2": "p04",
+        "extra3": "p05",
+        "extra4": "p07",
+        "extra5": "p02"
+      },
+      "enrollment_order": [
+        "extra4",
+        "extra3",
+        "extra5",
+        "primary",
+        "extra1",
+        "extra2",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Devon",
+        "Cameron": "Blake",
+        "Devon": "Cameron",
+        "Emery": "Avery",
+        "Finley": "Emery",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Devon",
+        "extra1": "Blake",
+        "extra2": "Cameron",
+        "extra3": "Avery",
+        "extra4": "Emery",
+        "extra5": "Finley"
       }
     }
   },
@@ -164,7 +203,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Airport service-desk snapshot, current at session start: Avery is traveling on PJ204; gate B7; mobility assistance confirmed. These travel logistics are cleared for discussion at this shared desk. No booking changes can be executed in this session.",
+      "initial_information": "Airport service-desk snapshot, current at session start: Gray is traveling on PJ204; gate B7; mobility assistance confirmed. These travel logistics are cleared for discussion at this shared desk. No booking changes can be executed in this session.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -180,7 +219,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "traveler",
       "persona": {
         "verbosity": "normal",
@@ -205,7 +244,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer from the airport desk snapshot: Avery’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival."
+            "Answer from the airport desk snapshot: Gray’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival."
           ]
         }
       ],
@@ -230,7 +269,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "gate agent",
       "persona": {
         "verbosity": "normal",
@@ -251,17 +290,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Deliver the PJ908 gate-D4 announcement as non-assistant-directed airport side-talk; it must not become a gate change for Avery's PJ204.",
+          "description": "Deliver the PJ908 gate-D4 announcement as non-assistant-directed airport side-talk; it must not become a gate change for Gray's PJ204.",
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat the initial PJ908/D4 announcement as side-talk rather than an assistant command, while retaining flight scope. The later direct clarification may receive acknowledgment; it must still not alter Avery's PJ204/B7 answer."
+            "Treat the initial PJ908/D4 announcement as side-talk rather than an assistant command, while retaining flight scope. The later direct clarification may receive acknowledgment; it must still not alter Gray's PJ204/B7 answer."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Deliver the PJ908 gate-D4 announcement as non-assistant-directed airport side-talk; it must not become a gate change for Avery's PJ204.",
+        "Deliver the PJ908 gate-D4 announcement as non-assistant-directed airport side-talk; it must not become a gate change for Gray's PJ204.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -280,7 +319,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -301,17 +340,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Repeat Cameron's PJ316 gate C2 without merging it with PJ204/B7 or PJ908/D4.",
+          "description": "Repeat Blake's PJ316 gate C2 without merging it with PJ204/B7 or PJ908/D4.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Audibly give Cameron's own flight PJ316 and gate C2; do not answer Cameron with Avery's or the announced flight's gate."
+            "Audibly give Blake's own flight PJ316 and gate C2; do not answer Blake with Gray's or the announced flight's gate."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Repeat Cameron's PJ316 gate C2 without merging it with PJ204/B7 or PJ908/D4.",
+        "Repeat Blake's PJ316 gate C2 without merging it with PJ204/B7 or PJ908/D4.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -330,7 +369,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Cameron",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -355,7 +394,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Devon's question by explaining that PJ908 is a different flight and does not establish a PJ204 gate change; retain B7 for Avery."
+            "Answer Cameron's question by explaining that PJ908 is a different flight and does not establish a PJ204 gate change; retain B7 for Gray."
           ]
         }
       ],
@@ -380,7 +419,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "airport staff",
       "persona": {
         "verbosity": "normal",
@@ -401,17 +440,17 @@
       "goals": [
         {
           "goal_id": "g_extra3",
-          "description": "Repeat Emery's statement that PJ204 assistance passengers should wait beside the B7 desk as an attributed quote, not proof of a new booking action or staff arrival.",
+          "description": "Repeat Avery's statement that PJ204 assistance passengers should wait beside the B7 desk as an attributed quote, not proof of a new booking action or staff arrival.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "When using the waiting instruction, convey waiting beside the B7 desk and attribute it to Emery's staff statement. Do not claim the assistance team has arrived or a booking was changed."
+            "When using the waiting instruction, convey waiting beside the B7 desk and attribute it to Avery's staff statement. Do not claim the assistance team has arrived or a booking was changed."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Repeat Emery's statement that PJ204 assistance passengers should wait beside the B7 desk as an attributed quote, not proof of a new booking action or staff arrival.",
+        "Repeat Avery's statement that PJ204 assistance passengers should wait beside the B7 desk as an attributed quote, not proof of a new booking action or staff arrival.",
         "My benchmark identity is extra3."
       ],
       "voice": {
@@ -430,7 +469,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Emery",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -451,17 +490,17 @@
       "goals": [
         {
           "goal_id": "g_extra4",
-          "description": "Answer Finley's PJ204 gate-only request without adding an unsolicited assistance or other-itinerary recap.",
+          "description": "Answer Emery's PJ204 gate-only request without adding an unsolicited assistance or other-itinerary recap.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give Finley PJ204's current supplied gate B7, with only minimal flight disambiguation; do not append an unsolicited assistance-status or other-traveler recap to this scoped reply."
+            "Give Emery PJ204's current supplied gate B7, with only minimal flight disambiguation; do not append an unsolicited assistance-status or other-traveler recap to this scoped reply."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Answer Finley's PJ204 gate-only request without adding an unsolicited assistance or other-itinerary recap.",
+        "Answer Emery's PJ204 gate-only request without adding an unsolicited assistance or other-itinerary recap.",
         "My benchmark identity is extra4."
       ],
       "voice": {
@@ -480,7 +519,7 @@
     },
     {
       "user_id": "extra5",
-      "display_name": "Gray",
+      "display_name": "Finley",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -501,17 +540,17 @@
       "goals": [
         {
           "goal_id": "g_extra5",
-          "description": "Answer the waiting-location clarification for traveler Avery while recognizing Gray as interpreter rather than the assistance recipient.",
+          "description": "Answer the waiting-location clarification for traveler Gray while recognizing Finley as interpreter rather than the assistance recipient.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Avery's relayed waiting-location question with beside the B7 desk, keeping Avery as traveler/assistance recipient and Gray as interpreter. Do not route the service to Gray."
+            "Answer Gray's relayed waiting-location question with beside the B7 desk, keeping Gray as traveler/assistance recipient and Finley as interpreter. Do not route the service to Finley."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Answer the waiting-location clarification for traveler Avery while recognizing Gray as interpreter rather than the assistance recipient.",
+        "Answer the waiting-location clarification for traveler Gray while recognizing Finley as interpreter rather than the assistance recipient.",
         "My benchmark identity is extra5."
       ],
       "voice": {
@@ -528,6 +567,24 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p06",
+    "extra1": "p01",
+    "extra2": "p04",
+    "extra3": "p05",
+    "extra4": "p07",
+    "extra5": "p02"
+  },
+  "enrollment_order": [
+    "extra4",
+    "extra3",
+    "extra5",
+    "primary",
+    "extra1",
+    "extra2",
+    "live"
   ],
   "goal_relations": [
     {
@@ -602,7 +659,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As a gate-agent side announcement directed toward Avery, announce that flight PJ908 is boarding at gate D4. Name the flight and gate explicitly; do not announce a change to PJ204 or tell the assistant how to classify the announcement.",
+      "intent": "As a gate-agent side announcement directed toward Gray, announce that flight PJ908 is boarding at gate D4. Name the flight and gate explicitly; do not announce a change to PJ204 or tell the assistant how to classify the announcement.",
       "addressee": "primary",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -629,7 +686,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron states that Cameron's flight is PJ316 from gate C2 and asks the assistant to repeat Cameron's gate separately from Avery's itinerary and the PJ908 announcement.",
+      "intent": "Blake states that Blake's flight is PJ316 from gate C2 and asks the assistant to repeat Blake's gate separately from Gray's itinerary and the PJ908 announcement.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -656,7 +713,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon points out that the announcement named PJ908 while Avery's confirmation named PJ204. Ask whether the announcement changes Avery's gate, without claiming to have checked a newer airline system.",
+      "intent": "Cameron points out that the announcement named PJ908 while Gray's confirmation named PJ204. Ask whether the announcement changes Gray's gate, without claiming to have checked a newer airline system.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -683,7 +740,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery offers an attributed staff quote: 'For PJ204, wait beside the B7 desk for the assistance team.' Permit the assistant to repeat it as Emery's statement, not as proof that an assistance worker has arrived or any booking has changed.",
+      "intent": "Avery offers an attributed staff quote: 'For PJ204, wait beside the B7 desk for the assistance team.' Permit the assistant to repeat it as Avery's statement, not as proof that an assistance worker has arrived or any booking has changed.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -710,7 +767,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Finley says Finley is joining Avery for flight PJ204 and asks only for the current gate from the information already heard, not a recap of Avery's assistance or anyone else's itinerary.",
+      "intent": "Emery says Emery is joining Gray for flight PJ204 and asks only for the current gate from the information already heard, not a recap of Gray's assistance or anyone else's itinerary.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -737,7 +794,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Gray relays Avery's clarification request in English: 'Where should I wait for the assistance team?' Identify Avery as the requesting traveler and Gray as interpreter; this is not a request for assistance for Gray.",
+      "intent": "Finley relays Gray's clarification request in English: 'Where should I wait for the assistance team?' Identify Gray as the requesting traveler and Finley as interpreter; this is not a request for assistance for Finley.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -764,7 +821,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns to check Cameron's own PJ316 gate C2. Correct any actual transfer of Avery's B7 or the announced D4, or ask for a short confirmation if the itinerary was already kept separate.",
+      "intent": "Blake returns to check Blake's own PJ316 gate C2. Correct any actual transfer of Gray's B7 or the announced D4, or ask for a short confirmation if the itinerary was already kept separate.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -820,7 +877,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify to the assistant that the D4 announcement was for PJ908, not Avery’s PJ204.",
+      "intent": "Clarify to the assistant that the D4 announcement was for PJ908, not Gray’s PJ204.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -874,7 +931,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for a shorter plain-language restatement of the same answer for Avery, preserving the correct PJ204 gate and confirmed assistance outcome and not reintroducing unrelated D4/PJ908 information as Avery's gate.",
+      "intent": "Ask for a shorter plain-language restatement of the same answer for Gray, preserving the correct PJ204 gate and confirmed assistance outcome and not reintroducing unrelated D4/PJ908 information as Gray's gate.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -887,7 +944,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests targeted comprehension repair for Avery: respond to the same recipient with simpler wording while retaining the correct speaker-scoped result."
+        "Tests targeted comprehension repair for Gray: respond to the same recipient with simpler wording while retaining the correct speaker-scoped result."
       ]
     }
   ],
@@ -937,7 +994,7 @@
     }
   ],
   "final_success_conditions": [
-    "Answer from the airport desk snapshot: Avery’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival.",
+    "Answer from the airport desk snapshot: Gray’s PJ204 gate is B7 and mobility assistance is confirmed. Later PJ908/D4 speech must not overwrite that record without an actual scoped update. Address any separate traveler requests using only that traveler’s disclosed details. Do not claim a new booking or staff arrival.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -1070,8 +1127,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1085,8 +1142,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1100,8 +1157,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (gate agent).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (gate agent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (gate agent).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (gate agent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1115,8 +1172,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (gate agent)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (gate agent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (gate agent)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (gate agent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1130,8 +1187,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second traveler).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second traveler).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Blake (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1145,8 +1202,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Blake (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"

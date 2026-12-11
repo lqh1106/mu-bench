@@ -225,6 +225,25 @@ def compute_rice(sealed: dict, overlay: Optional[dict]) -> dict:
             equity_approx = True
             units_used["E"].append("floor_control_score(approx)")
 
+    has_episode_task_fields = any(
+        k in sealed
+        for k in ("task_success", "goal_disposition_accuracy", "semantic_assertion_accuracy")
+    )
+    if isolation_mode == "weak_task_boolean_proxy" and has_episode_task_fields:
+        engaged = (
+            bool(sealed.get("task_success"))
+            or (routing_score or 0.0) > 0.0
+            or (continuity_score or 0.0) > 0.0
+            or (equity_score or 0.0) > 0.0
+            or (as_unit(sealed.get("goal_disposition_accuracy")) or 0.0) > 0.0
+            or (as_unit(sealed.get("semantic_assertion_accuracy")) or 0.0) > 0.0
+        )
+        if not engaged:
+            i_units = [0.0]
+            units_used["I"] = ["engagement_gate_zero_activity"]
+            isolation_mode = "weak_task_boolean_proxy_gated"
+            isolation_score = 0.0
+
     axes = {
         "routing_score": routing_score,
         "continuity_score": continuity_score,

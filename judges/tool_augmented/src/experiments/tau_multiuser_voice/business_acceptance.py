@@ -26,6 +26,8 @@ def aggregate_matches(case,expected,trace,contains):
   for k,v in a.arguments.items():
    if k in MAP_FIELDS and isinstance(v,dict):merged.setdefault(k,{}).update(deepcopy(v))
    else:merged[k]=deepcopy(v)
+  if isinstance(a.arguments.get('unresolved_children'),list) and isinstance(merged.get('assignments_by_child'),dict):
+   for child in a.arguments['unresolved_children']:merged['assignments_by_child'].pop(child,None)
  return calls if contains(merged,expected.argument_subset,case) else []
 
 def transient_assertion(case,assertion):
@@ -55,6 +57,11 @@ def project(case,state):
     if not set(moved)&set(keep):b['keep_original_user_ids']=sorted(set(resource.get('participant_user_ids',[]))-set(moved))
    if scene=='shared_home_03_grocery_threads':
     b['excluded_items_by_owner']={k:v for k,v in b.get('excluded_items_by_owner',{}).items() if v}
+   if scene=='family_coordination_01_pickup_assignments':
+    unresolved=set(b.get('unresolved_children',[]) or [])
+    if isinstance(b.get('assignments_by_child'),dict) and unresolved:
+     for child in unresolved:
+      if b.get('assignments',{}).get(child)=='unresolved':b['assignments_by_child'].pop(child,None)
  return out
 
 

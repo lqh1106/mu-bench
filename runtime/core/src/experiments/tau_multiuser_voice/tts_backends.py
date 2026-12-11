@@ -326,6 +326,7 @@ class CosyVoiceTTS:
         self._entry_by_voice_id: dict[str, VoiceCatalogEntry] = {}
         self._profile_by_voice_id: dict[str, Any] = {}
         self._binding_profile_by_voice_id: dict[str, dict[str, object]] = {}
+        self._identity_by_voice_id: dict[str, dict[str, Any]] = {}
 
     def register_profiles(self, users: list[Any]) -> None:
         if not users:
@@ -353,6 +354,24 @@ class CosyVoiceTTS:
             user.voice.voice_id: dict(
                 getattr(binding_by_user.get(user.user_id), "persona_voice_profile", {})
             )
+            for user in users
+        }
+        self._identity_by_voice_id = {
+            user.voice.voice_id: {
+                "user_id": getattr(user, "user_id", None),
+                "public_participant_id": (
+                    getattr(user, "public_participant_id", None)
+                    or getattr(
+                        binding_by_user.get(user.user_id),
+                        "public_participant_id",
+                        None,
+                    )
+                ),
+                "display_name": (
+                    getattr(user, "display_name", None)
+                    or getattr(binding_by_user.get(user.user_id), "display_name", None)
+                ),
+            }
             for user in users
         }
 
@@ -684,6 +703,7 @@ class CosyVoiceTTS:
                 "reference_sha256": entry.source_sha256,
                 "text": text,
                 "style": style,
+                "identity": self._identity_by_voice_id.get(voice_id, {}),
                 "sample_rate": self.sample_rate,
             }
             if (self.case_id == _MMHM_WAIVER_CASE
@@ -765,6 +785,7 @@ class CosyVoiceTTS:
                         "catalog_version": self.catalog.catalog_version,
                         "voice_catalog_id": entry.voice_catalog_id,
                         "voice_id": voice_id,
+                        "identity": self._identity_by_voice_id.get(voice_id, {}),
                         "reference_audio_path": str(reference_path),
                         "validation": validation,
                     },

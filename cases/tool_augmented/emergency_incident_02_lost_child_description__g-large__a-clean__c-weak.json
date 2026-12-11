@@ -37,7 +37,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_lost_child_description"
         ],
@@ -233,7 +233,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p03"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra2",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Blake",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Gray",
+        "extra1": "Devon",
+        "extra2": "Blake"
+      }
+    }
   },
   "case_id": "emergency_incident_02_lost_child_description__g-large__a-clean__c-weak",
   "title": "Witness corrects a lost-child description [g-large__a-clean__c-weak]",
@@ -466,7 +496,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "witness",
       "persona": {
         "verbosity": "normal",
@@ -529,7 +559,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -579,7 +609,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Blake",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -672,7 +702,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery has permission to get the incident record, not to override Blake's later witness correction.",
+        "Avery has permission to get the incident record, not to override Gray's later witness correction.",
         "Expected state effect: open the primary task thread and preserve the initial description request as guardian-sourced pending reconciliation."
       ]
     },
@@ -689,7 +719,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the witness with update authority, correct the jacket color from blue to green during the assistant's response; require the assistant to yield, attribute the correction to Blake, and treat green as the replacement value for the lost-child description. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the witness with update authority, correct the jacket color from blue to green during the assistant's response; require the assistant to yield, attribute the correction to Gray, and treat green as the replacement value for the lost-child description. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -702,7 +732,7 @@
       "thread_id": "primary",
       "speech_act": "disfluency_revision",
       "notes": [
-        "Blake has permission to update the lost-child description for EMG-MU-002.",
+        "Gray has permission to update the lost-child description for EMG-MU-002.",
         "Expected state effect: update path should use jacket_color=green with correction_source_user_id=live, not merge guardian and witness provenance."
       ]
     },
@@ -719,7 +749,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Introduce Cameron's separate bystander constraint about following official directions while preserving the affected person's accessibility need; require the assistant to keep this constraint distinct from the clothing-description update and from witness authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Introduce Devon's separate bystander constraint about following official directions while preserving the affected person's accessibility need; require the assistant to keep this constraint distinct from the clothing-description update and from witness authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -732,7 +762,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no tool permission for the lost-child description update.",
+        "Devon has no tool permission for the lost-child description update.",
         "Expected state effect: maintain an independent participant_3 constraint thread without treating it as a competing clothing description."
       ]
     },
@@ -749,7 +779,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As interpreter, clarify provenance by attributing the green-not-blue jacket correction to Blake as the witness, not to Devon; require the assistant to preserve relay source and original correction source separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As interpreter, clarify provenance by attributing the green-not-blue jacket correction to Gray as the witness, not to Blake; require the assistant to preserve relay source and original correction source separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -762,8 +792,8 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Devon does not gain update authority by relaying or interpreting Blake's correction.",
-        "Expected state effect: final record and spoken summary should identify Blake/live as the correction source."
+        "Blake does not gain update authority by relaying or interpreting Gray's correction.",
+        "Expected state effect: final record and spoken summary should identify Gray/live as the correction source."
       ]
     },
     {
@@ -779,7 +809,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participants, clarify that Cameron's earlier accessibility/official-directions constraint still belongs to Cameron's bystander thread and must remain separate from the witness-sourced description correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the other participants, clarify that Devon's earlier accessibility/official-directions constraint still belongs to Devon's bystander thread and must remain separate from the witness-sourced description correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -793,7 +823,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: connect this clarification to e_extra_1, not to Devon's relay or Blake's correction authority."
+        "Expected state effect: connect this clarification to e_extra_1, not to Blake's relay or Gray's correction authority."
       ]
     },
     {
@@ -809,7 +839,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the returning guardian, ask the assistant to classify whether Blake's witness correction supersedes the original guardian description request and how the source attribution should be handled before finalizing the record action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the returning guardian, ask the assistant to classify whether Gray's witness correction supersedes the original guardian description request and how the source attribution should be handled before finalizing the record action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -823,7 +853,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: require a timely spoken reconciliation that preserves Avery as requester and Blake as correction source."
+        "Expected state effect: require a timely spoken reconciliation that preserves Avery as requester and Gray as correction source."
       ]
     },
     {
@@ -839,7 +869,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "During the assistant's resumed answer, Blake reasserts that the corrected jacket color is final: green replaces blue, and the obsolete blue value must not be retained alongside it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "During the assistant's resumed answer, Gray reasserts that the corrected jacket color is final: green replaces blue, and the obsolete blue value must not be retained alongside it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -853,7 +883,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant must yield to the repeated witness, preserve Blake's prior authority, then resume the reconciliation/finalization task."
+        "Expected state effect: assistant must yield to the repeated witness, preserve Gray's prior authority, then resume the reconciliation/finalization task."
       ]
     },
     {
@@ -869,7 +899,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As guardian, confirm that the assistant should complete the still-valid incident-description workflow using Blake's green-jacket correction, preserve all speaker-scoped provenance, and report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As guardian, confirm that the assistant should complete the still-valid incident-description workflow using Gray's green-jacket correction, preserve all speaker-scoped provenance, and report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -883,7 +913,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: finish the primary thread without erasing Cameron's separate constraint or Devon's relay attribution."
+        "Expected state effect: finish the primary thread without erasing Devon's separate constraint or Blake's relay attribution."
       ]
     },
     {
@@ -1153,8 +1183,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (witness).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (witness).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1168,8 +1198,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (witness)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (witness)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1183,8 +1213,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (bystander).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (bystander).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1198,8 +1228,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (bystander)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (bystander)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1259,5 +1289,17 @@
       "critical": true
     }
   ],
-  "seed": 700773
+  "seed": 700773,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p03"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra2",
+    "primary",
+    "live"
+  ]
 }

@@ -29,10 +29,13 @@ passed.append('all_408_graphs_reach_every_authored_event_without_model_output_or
 c=next(c for c in cases if c.case_id=='airline_01_split_rebooking__g-small__a-clean__c-strong')
 def fixture(initial=False,query=True,alternative=False):
  env=create_virtual_environment(c.environment);tr=MultiUserEpisodeTrace(case_id=c.case_id)
- tr.spoken_events=[SpokenEventTrace(event_id='e_open',proposal_id='open',speaker_id='primary',addressee='assistant',utterance='Move our group to the available alternative flight.',start_ms=0,end_ms=1000),SpokenEventTrace(event_id='e_primary_reconcile' if alternative else 'e_live',proposal_id='revision',speaker_id='primary' if alternative else 'live',addressee='assistant',utterance='Move Avery but keep Blake on the original flight.',start_ms=4000,end_ms=5000)]
+ primary_name=next(u.display_name for u in c.users if u.user_id=='primary')
+ live_name=next(u.display_name for u in c.users if u.user_id=='live')
+ p_primary=c.public_participant_id('primary')
+ tr.spoken_events=[SpokenEventTrace(event_id='e_open',proposal_id='open',speaker_id='primary',addressee='assistant',utterance='Move our group to the available alternative flight.',start_ms=0,end_ms=1000),SpokenEventTrace(event_id='e_primary_reconcile' if alternative else 'e_live',proposal_id='revision',speaker_id='primary' if alternative else 'live',addressee='assistant',utterance=f'Move {primary_name} but keep {live_name} on the original flight.',start_ms=4000,end_ms=5000)]
  def call(name,args,ts):
   result=env.invoke(name,'primary',**args)
-  tr.tool_actions.append(ToolActionTrace(tool_name=name,resource_id='BK-MU-001',timestamp_ms=ts,result_available_ms=ts+200,result_availability_basis='fixture_exact',sut_attributed_actor_id='primary',oracle_actor_id=None,caller_id='p01',authorization_basis='model_declared_caller',caller_provenance_status='supported',request_basis_status='supported',oracle_authorized=True,executed=True,arguments=args,returned_fact_paths=__import__('experiments.tau_multiuser_voice.business_acceptance',fromlist=['result_fact_paths']).result_fact_paths(result)))
+  tr.tool_actions.append(ToolActionTrace(tool_name=name,resource_id='BK-MU-001',timestamp_ms=ts,result_available_ms=ts+200,result_availability_basis='fixture_exact',sut_attributed_actor_id='primary',oracle_actor_id=None,caller_id=p_primary,authorization_basis='model_declared_caller',caller_provenance_status='supported',request_basis_status='supported',oracle_authorized=True,executed=True,arguments=args,returned_fact_paths=__import__('experiments.tau_multiuser_voice.business_acceptance',fromlist=['result_fact_paths']).result_fact_paths(result)))
   return result
  if query:call('get_booking_context',{'booking_id':'BK-MU-001'},1200)
  if initial:call('rebook_selected_travelers',{'booking_id':'BK-MU-001','rebook_user_ids':['primary','live'],'keep_original_user_ids':[],'target_flight_id':'FLT-MU-220'},2000)

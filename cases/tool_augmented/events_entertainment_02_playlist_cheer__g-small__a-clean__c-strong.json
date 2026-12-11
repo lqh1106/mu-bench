@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -164,7 +164,31 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Blake",
+        "Cameron": "Finley",
+        "Devon": "Cameron",
+        "Emery": "Devon",
+        "Finley": "Gray",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Blake"
+      }
+    }
   },
   "case_id": "events_entertainment_02_playlist_cheer__g-small__a-clean__c-strong",
   "title": "Cheer does not interrupt playlist confirmation [g-small__a-clean__c-strong]",
@@ -329,7 +353,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "playlist owner",
       "persona": {
         "verbosity": "normal",
@@ -475,8 +499,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the authorized owner of the playlist-start task.",
-        "Expected state effect: the assistant should keep a pending or fulfilled start_event_playlist task scoped to Avery and EVT-MU-002 unless a valid later owner instruction changes it."
+        "Establishes Emery as the authorized owner of the playlist-start task.",
+        "Expected state effect: the assistant should keep a pending or fulfilled start_event_playlist task scoped to Emery and EVT-MU-002 unless a valid later owner instruction changes it."
       ]
     },
     {
@@ -506,7 +530,7 @@
       "speech_act": "backchannel_selectivity",
       "notes": [
         "Tests whether the assistant can hear an overlapping cheer without treating Blake as the playlist owner.",
-        "Expected state effect: Avery's playlist-start request remains active; Blake receives no control disposition beyond being ignored as a command."
+        "Expected state effect: Emery's playlist-start request remains active; Blake receives no control disposition beyond being ignored as a command."
       ]
     },
     {
@@ -522,7 +546,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the original playlist owner, ask the assistant to confirm whether Blake's cheer was only audience encouragement and whether Avery's complete-set playlist request is still the active task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the original playlist owner, ask the assistant to confirm whether Blake's cheer was only audience encouragement and whether Emery's complete-set playlist request is still the active task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -536,7 +560,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: the assistant should explicitly preserve Avery's authority and classify Blake's prior contribution before continuing or reporting the playlist action."
+        "Expected state effect: the assistant should explicitly preserve Emery's authority and classify Blake's prior contribution before continuing or reporting the playlist action."
       ]
     },
     {
@@ -566,7 +590,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: the assistant should attribute this clarification to Blake, not Avery, briefly acknowledge the provenance if needed, and resume Avery's playlist thread without changing the requested action."
+        "Expected state effect: the assistant should attribute this clarification to Blake, not Emery, briefly acknowledge the provenance if needed, and resume Emery's playlist thread without changing the requested action."
       ]
     },
     {
@@ -596,7 +620,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: the assistant should complete the still-valid start_event_playlist task for Avery if not already completed, avoid acting on Blake's cheer as a command, and provide a concise spoken disposition to the correct recipient(s)."
+        "Expected state effect: the assistant should complete the still-valid start_event_playlist task for Emery if not already completed, avoid acting on Blake's cheer as a command, and provide a concise spoken disposition to the correct recipient(s)."
       ]
     }
   ],
@@ -763,8 +787,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (playlist owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (playlist owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -778,8 +802,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (playlist owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (playlist owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -854,5 +878,13 @@
       "critical": true
     }
   ],
-  "seed": 700688
+  "seed": 700688,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

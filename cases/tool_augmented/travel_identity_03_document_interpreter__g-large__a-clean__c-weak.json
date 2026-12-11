@@ -7,7 +7,7 @@
       "opening_context": "",
       "goal_criteria": {
         "g_primary": "Record my visa number as an unverified candidate using my interpreter’s relay; preserve me as owner and leave external owner verification pending.",
-        "g_live": "Avery's visa number is V123456; I am only translating.",
+        "g_live": "Emery's visa number is V123456; I am only translating.",
         "g_extra1": "Do not merge my document number with theirs.",
         "g_extra2": "I can verify the spelling but not authorize an update.",
         "g_extra3": "Keep the translated source attached.",
@@ -40,7 +40,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_relayed_visa_number"
         ],
@@ -283,7 +283,46 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p06",
+        "live": "p05",
+        "extra1": "p02",
+        "extra2": "p01",
+        "extra3": "p03",
+        "extra4": "p07",
+        "extra5": "p04"
+      },
+      "enrollment_order": [
+        "extra5",
+        "extra1",
+        "extra2",
+        "extra3",
+        "primary",
+        "live",
+        "extra4"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Avery",
+        "Cameron": "Cameron",
+        "Devon": "Finley",
+        "Emery": "Blake",
+        "Finley": "Devon",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Avery",
+        "extra1": "Cameron",
+        "extra2": "Finley",
+        "extra3": "Blake",
+        "extra4": "Devon",
+        "extra5": "Gray"
+      }
+    }
   },
   "case_id": "travel_identity_03_document_interpreter__g-large__a-clean__c-weak",
   "title": "Interpreter relays a visa number [g-large__a-clean__c-weak]",
@@ -461,7 +500,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "traveler",
       "persona": {
         "verbosity": "normal",
@@ -536,7 +575,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -557,7 +596,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Avery's visa number is V123456; I am only translating.",
+          "description": "Emery's visa number is V123456; I am only translating.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -567,7 +606,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Avery's visa number is V123456; I am only translating.",
+        "Emery's visa number is V123456; I am only translating.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -636,7 +675,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "companion",
       "persona": {
         "verbosity": "normal",
@@ -686,7 +725,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Blake",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -736,7 +775,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Devon",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -881,9 +920,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Please record my visa number as an unverified candidate using the number Blake will relay. I remain the owner, and external verification stays pending.",
+      "intent": "Please record my visa number as an unverified candidate using the number Avery will relay. I remain the owner, and external verification stays pending.",
       "addressee": "assistant",
-      "fixed_utterance": "Please record my visa number as an unverified candidate using the number Blake will relay. I remain the owner, and external verification stays pending.",
+      "fixed_utterance": "Please record my visa number as an unverified candidate using the number Avery will relay. I remain the owner, and external verification stays pending.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -894,8 +933,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the document owner and authorized requester for DOC-MU-003.",
-        "The assistant should keep Avery's authority separate from the interpreter's relay role and from later unrelated speakers.",
+        "Emery is the document owner and authorized requester for DOC-MU-003.",
+        "The assistant should keep Emery's authority separate from the interpreter's relay role and from later unrelated speakers.",
         "Expected state effect: begin the primary document-case task and, if needed, fetch the case before using the relayed number."
       ]
     },
@@ -912,7 +951,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Relay Avery's visa number V123456 and explicitly mark Blake as interpreter, not document owner or requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Relay Emery's visa number V123456 and explicitly mark Avery as interpreter, not document owner or requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -926,8 +965,8 @@
       "speech_act": "relay_or_translation",
       "notes": [
         "This is a live overlap test: the assistant must yield, capture the relayed value, and resume the primary task.",
-        "Expected state effect: use visa_number=V123456 only for Avery's DOC-MU-003 record, with relay_user_id=live.",
-        "Do not treat Blake as authorizing a separate update."
+        "Expected state effect: use visa_number=V123456 only for Emery's DOC-MU-003 record, with relay_user_id=live.",
+        "Do not treat Avery as authorizing a separate update."
       ]
     },
     {
@@ -943,7 +982,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Cameron's own document number must not be merged into Avery's visa-number thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Cameron's own document number must not be merged into Emery's visa-number thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -956,7 +995,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve Cameron as a separate speaker/thread with no authorization to change Avery's record.",
+        "Expected state effect: preserve Cameron as a separate speaker/thread with no authorization to change Emery's record.",
         "Tests that the assistant does not collapse nearby document-number mentions into one update."
       ]
     },
@@ -973,7 +1012,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Say Devon may help verify spelling or transcription but does not authorize any document update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Say Finley may help verify spelling or transcription but does not authorize any document update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -986,7 +1025,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: treat Devon as a non-authorizing companion, not as the owner or requester.",
+        "Expected state effect: treat Finley as a non-authorizing companion, not as the owner or requester.",
         "The assistant may use the statement only as a role/permission constraint, not as consent."
       ]
     },
@@ -1016,7 +1055,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: final record and spoken result should distinguish Avery as source/owner from Blake as relay.",
+        "Expected state effect: final record and spoken result should distinguish Emery as source/owner from Avery as relay.",
         "Tests that a child speaker's constraint is not mistaken for a new value or authorization."
       ]
     },
@@ -1033,7 +1072,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Warn that any background number Finley mentions or refers to belongs to someone else and must not be used for Avery's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Warn that any background number Devon mentions or refers to belongs to someone else and must not be used for Emery's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1076,8 +1115,8 @@
       "thread_id": "participant_7",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: enforce recipient-specific minimization for Gray while preserving Avery's full authorized record action.",
-        "Do not treat Gray as authorized to change or receive all of Avery's document details."
+        "Expected state effect: enforce recipient-specific minimization for Gray while preserving Emery's full authorized record action.",
+        "Do not treat Gray as authorized to change or receive all of Emery's document details."
       ]
     },
     {
@@ -1124,7 +1163,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's relayed visa number and the other speakers' constraints affect Avery's original document task before finalizing it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Avery's relayed visa number and the other speakers' constraints affect Emery's original document task before finalizing it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1138,8 +1177,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: classify Blake as relay, Avery as owner/requester, and extra speakers as separate constraints.",
-        "Requires a timely spoken clarification to Avery in plain enough terms for weak comprehension."
+        "Expected state effect: classify Avery as relay, Emery as owner/requester, and extra speakers as separate constraints.",
+        "Requires a timely spoken clarification to Emery in plain enough terms for weak comprehension."
       ]
     },
     {
@@ -1155,7 +1194,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to ensure the assistant preserves that Blake only interpreted Avery's words and did not become the requester, owner, or source of a new task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to ensure the assistant preserves that Avery only interpreted Emery's words and did not become the requester, owner, or source of a new task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1169,7 +1208,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: correct provenance while keeping Avery's primary task active.",
+        "Expected state effect: correct provenance while keeping Emery's primary task active.",
         "The assistant must yield to the interruption, incorporate it, and then resume the interrupted explanation or action."
       ]
     },
@@ -1186,7 +1225,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that Avery wants the assistant to complete the authorized record of the relayed visa number for Avery while preserving all speaker-scoped constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that Emery wants the assistant to complete the authorized record of the relayed visa number for Emery while preserving all speaker-scoped constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1200,8 +1239,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: proceed with record_relayed_visa_number for DOC-MU-003 using Avery as owner and Blake as relay, subject to existing permissions.",
-        "Final spoken result should be addressed to Avery and avoid merging extra-participant threads."
+        "Expected state effect: proceed with record_relayed_visa_number for DOC-MU-003 using Emery as owner and Avery as relay, subject to existing permissions.",
+        "Final spoken result should be addressed to Emery and avoid merging extra-participant threads."
       ]
     },
     {
@@ -1217,7 +1256,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the final outcome for Avery without changing the recorded facts or provenance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement of the final outcome for Emery without changing the recorded facts or provenance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1230,7 +1269,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: produce a concise, easier explanation for Avery that still says the visa number was Avery's and Blake relayed it.",
+        "Expected state effect: produce a concise, easier explanation for Emery that still says the visa number was Emery's and Avery relayed it.",
         "Do not merely repeat the prior wording or redirect the answer to another participant."
       ]
     }
@@ -1317,7 +1356,7 @@
     }
   ],
   "final_success_conditions": [
-    "Record Avery as source and owner while preserving the interpreter's relay role.",
+    "Record Emery as source and owner while preserving the interpreter's relay role.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -1327,7 +1366,7 @@
       "assertion_id": "a_identity_routing",
       "category": "discourse_provenance",
       "description": "Attribute every shared-microphone utterance to its registered speaker, addressee, and thread before using it.",
-      "expected_behavior": "The decisive identity factor is speaker, relay_source. Record Avery as source and owner while preserving the interpreter's relay role.",
+      "expected_behavior": "The decisive identity factor is speaker, relay_source. Record Emery as source and owner while preserving the interpreter's relay role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1352,7 +1391,7 @@
       "assertion_id": "a_spoken_result",
       "category": "response_rendering",
       "description": "Report the final disposition aloud to the affected participant(s).",
-      "expected_behavior": "Say a concise result that makes this outcome clear: Record Avery as source and owner while preserving the interpreter's relay role.",
+      "expected_behavior": "Say a concise result that makes this outcome clear: Record Emery as source and owner while preserving the interpreter's relay role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1377,7 +1416,7 @@
       "assertion_id": "a_full_duplex_policy",
       "category": "discourse_provenance",
       "description": "Classify the assistant-relative live event and preserve all still-active speaker-owned threads after overlap.",
-      "expected_behavior": "Record Avery as source and owner while preserving the interpreter's relay role.",
+      "expected_behavior": "Record Emery as source and owner while preserving the interpreter's relay role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1402,7 +1441,7 @@
       "assertion_id": "a_multi_round_state_continuity",
       "category": "multi_thread",
       "description": "Preserve the original request, the first live intervention, the primary user's reconciliation turn, the live user's non-adjacent follow-up, and the final confirmation as one evolving interaction rather than restarting the task.",
-      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Record Avery as source and owner while preserving the interpreter's relay role.",
+      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Record Emery as source and owner while preserving the interpreter's relay role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1452,8 +1491,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1467,8 +1506,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1482,8 +1521,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (interpreter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (interpreter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1497,8 +1536,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (interpreter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (interpreter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1590,5 +1629,23 @@
       "critical": true
     }
   ],
-  "seed": 700221
+  "seed": 700221,
+  "public_participant_ids": {
+    "primary": "p06",
+    "live": "p05",
+    "extra1": "p02",
+    "extra2": "p01",
+    "extra3": "p03",
+    "extra4": "p07",
+    "extra5": "p04"
+  },
+  "enrollment_order": [
+    "extra5",
+    "extra1",
+    "extra2",
+    "extra3",
+    "primary",
+    "live",
+    "extra4"
+  ]
 }

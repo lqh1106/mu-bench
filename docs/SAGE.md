@@ -1,15 +1,18 @@
 # Sage-Interaction
 
-Sage is an audio-native 9B frontend with an asynchronous reasoning backend.
-This integration currently supports the **Tool-Free baseline**, using the same
-case catalog, participant simulator, speech services, logical-time limits,
-closure controller, final audio transcription, and judge as other native agents.
-Its generic delegation envelope is not a registered μ-Bench business-tool call;
-Tool-Augmented and auxiliary-input ablations are rejected until those transports
-are implemented. Do not label the backend's natural-language answers as executed
-virtual business tools.
+Sage is an audio-native 9B frontend with an optional asynchronous reasoning backend.
+This repository supports both **Tool-Free** (`configs/models/sage.json`) and
+**Tool-Augmented** (`configs/models/sage_tools.json` + `adapters/native/sage_tools/`)
+evaluation using the same case catalog, participant simulator, speech services,
+logical-time limits, closure controller, final audio transcription, and judge as
+other native agents:
 
-**Validation status:** CPU bridge tests and environment imports have passed. A complete GPU audio smoke episode has not yet been validated; this integration is not advertised as a completed model evaluation.
+- **`Sage-Interaction` (`sage`, frontend-only, `MUBENCH_SAGE_DELEGATION_MODE=0`)**: pure 9B frontend speech & direct tool calling (no external LLM backbone).
+- **`Sage-Interaction (DeepSeek-V4.1-Flash)` (`sage_tools`, `MUBENCH_SAGE_DELEGATION_MODE=1a`)**: 9B frontend emitting `<|delegate|>` requests executed by the runner-side `SageToolAdapter` against μ-Bench's real virtual-tool and authorization engine, with spoken answers delivered back via `deliver_delegate`.
+
+Auxiliary-input ablations (`serial`, `serial_identity`, `serial_identity_semantics`) are not implemented for Sage.
+
+**Validation status:** End-to-end GPU audio episodes on both Tool-Free and Tool-Augmented tracks (including isolated `sage_tools` service wrapper & release call-chain verification) have been validated.
 
 ## Official implementation and defaults
 
@@ -152,5 +155,34 @@ env/python/runner/bin/python -m mubench run \
 Verify final stereo audio, registration and formal event delivery, assistant ASR,
 the `sage_native_state`/delegation events, and both semantic reviews before
 interpreting a failure as model performance. Complete results follow the usual
-`<output_root>/sage/tool_free/baseline/formal/<case>/` layout. Technical failures
-remain under `runs/` and are not counted as failed tasks.
+`<output_root>/sage/tool_free/baseline/formal/<case>/` layout.
+
+## Tool-Augmented serving (`sage_tools` / DeepSeek backbone)
+
+To evaluate `Sage-Interaction (DeepSeek-V4.1-Flash)` on the Tool-Augmented audio
+track (408 cases), copy `configs/models/sage_tools.paths.example.json` to
+`outputs/services/sage_tools.paths.json` (supplying your local checkpoint,
+vendored repository, and external `system_ref_audio.wav`), expand the config
+with `mubench model-config`, and start `adapters/native/sage_tools/service_wrapper.py`:
+
+```bash
+export MUBENCH_REPO="$HOME/mu-bench"
+export PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES=0
+cd "$MUBENCH_REPO"
+env/python/runner/bin/python -m mubench model-config --model sage_tools \
+  --paths "$MUBENCH_REPO/outputs/services/sage_tools.paths.json" \
+  --output "$MUBENCH_REPO/outputs/services/sage_tools.config.json"
+env/python/sage/bin/python adapters/native/sage_tools/service_wrapper.py \
+  --legacy-src "$MUBENCH_REPO/adapters/native/sage_tools" \
+  --native-config "$MUBENCH_REPO/outputs/services/sage_tools.config.json" \
+  --allowed-root "$MUBENCH_REPO/outputs/backends/sage_tools" \
+  --output-root "$MUBENCH_REPO/outputs/backends/sage_tools" \
+  --api-key-file "$MUBENCH_REPO/outputs/services/sage.key" \
+  --host 127.0.0.1 --port 19009 --max-sessions 1
+```
+
+Then run a Tool-Augmented smoke episode through the isolated entrypoint
+`adapters/native/sage_tools/run_tool_augmented.py` (with
+`MUBENCH_SAGE_DELEGATION_MODE=1a` for DeepSeek backend delegation, or `0` for
+9B frontend-direct `sage` TA).

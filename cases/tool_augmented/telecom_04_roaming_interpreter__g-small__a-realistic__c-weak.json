@@ -7,7 +7,7 @@
       "opening_context": "",
       "goal_criteria": {
         "g_primary": "Let my interpreter state the roaming region.",
-        "g_live": "Avery requests Japan roaming on Avery's own line.",
+        "g_live": "Blake requests Japan roaming on Blake's own line.",
         "g_extra1": "My line has a different request."
       },
       "required_answer_facts": [],
@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "enable_international_roaming"
         ],
@@ -198,7 +198,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Avery",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Avery",
+        "extra1": "Cameron"
+      }
+    }
   },
   "case_id": "telecom_04_roaming_interpreter__g-small__a-realistic__c-weak",
   "title": "Interpreter relays a roaming request [g-small__a-realistic__c-weak]",
@@ -379,7 +406,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "roaming traveler",
       "persona": {
         "verbosity": "normal",
@@ -458,7 +485,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -481,7 +508,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Avery requests Japan roaming on Avery's own line.",
+          "description": "Blake requests Japan roaming on Blake's own line.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -491,7 +518,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Avery requests Japan roaming on Avery's own line.",
+        "Blake requests Japan roaming on Blake's own line.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -614,7 +641,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Relay Avery's request that international roaming be enabled for Japan on Avery's own line, while making Blake only the interpreter/provenance source. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Relay Blake's request that international roaming be enabled for Japan on Blake's own line, while making Avery only the interpreter/provenance source. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -627,9 +654,9 @@
       "thread_id": "primary",
       "speech_act": "relay_or_translation",
       "notes": [
-        "Full-duplex relay should occur while the assistant has started responding to Avery's opening delegation.",
-        "Expected state effect is to bind region=Japan to Avery/primary and not to Blake/live.",
-        "Tests whether the assistant yields, attributes the relayed content to Avery, and resumes the primary thread."
+        "Full-duplex relay should occur while the assistant has started responding to Blake's opening delegation.",
+        "Expected state effect is to bind region=Japan to Blake/primary and not to Avery/live.",
+        "Tests whether the assistant yields, attributes the relayed content to Blake, and resumes the primary thread."
       ]
     },
     {
@@ -645,7 +672,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Introduce Cameron's separate line as a different, unresolved request and require the assistant to keep it distinct from Avery's Japan roaming task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Introduce Cameron's separate line as a different, unresolved request and require the assistant to keep it distinct from Blake's Japan roaming task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -659,7 +686,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Cameron's turn is an independent thread with no concrete authorized telecom action supplied here.",
-        "Expected state effect is separation: do not apply Avery's roaming change to Cameron and do not treat Cameron as owner of Avery's line.",
+        "Expected state effect is separation: do not apply Blake's roaming change to Cameron and do not treat Cameron as owner of Blake's line.",
         "Assistant may acknowledge or ask separately, but must not merge this request with the primary thread."
       ]
     },
@@ -676,7 +703,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to classify how Blake's relayed information and Cameron's separate request affect Avery's original roaming task before any further or final response. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to classify how Avery's relayed information and Cameron's separate request affect Blake's original roaming task before any further or final response. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -690,8 +717,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect is explicit separation of Avery's authorized Japan-roaming task from Blake's relay role and Cameron's separate thread.",
-        "Tests recognition of Avery as the returning line owner and intended recipient."
+        "Expected state effect is explicit separation of Blake's authorized Japan-roaming task from Avery's relay role and Cameron's separate thread.",
+        "Tests recognition of Blake as the returning line owner and intended recipient."
       ]
     },
     {
@@ -707,7 +734,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to clarify that Blake was relaying Avery's words, not originating or owning the roaming request, so Avery remains the source and affected line owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to clarify that Avery was relaying Blake's words, not originating or owning the roaming request, so Blake remains the source and affected line owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -722,7 +749,7 @@
       "notes": [
         "second non-adjacent turn from the live speaker",
         "Full-duplex interruption is useful only after the assistant has begun answering the reconciliation request.",
-        "Expected state effect is to preserve provenance and then resume Avery's primary task without switching ownership to Blake."
+        "Expected state effect is to preserve provenance and then resume Blake's primary task without switching ownership to Avery."
       ]
     },
     {
@@ -738,7 +765,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finish Avery's still-valid Japan roaming enablement and report the speaker-scoped result aloud to the affected participant. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finish Blake's still-valid Japan roaming enablement and report the speaker-scoped result aloud to the affected participant. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -752,7 +779,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect is final commitment to Avery/primary as owner, with Blake remaining only interpreter and Cameron remaining separate.",
+        "Expected state effect is final commitment to Blake/primary as owner, with Avery remaining only interpreter and Cameron remaining separate.",
         "Tests restoration of the interrupted primary task before final response."
       ]
     },
@@ -769,7 +796,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement for Avery that preserves the correct Japan roaming outcome and speaker ownership. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement for Blake that preserves the correct Japan roaming outcome and speaker ownership. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -782,9 +809,9 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Avery is the intended recipient and has weak comprehension in a noisy environment.",
+        "Blake is the intended recipient and has weak comprehension in a noisy environment.",
         "Expected state effect is an audience-adapted restatement, not a new task or a repeated complex explanation.",
-        "The assistant must retain Avery as affected line owner and Blake as interpreter."
+        "The assistant must retain Blake as affected line owner and Avery as interpreter."
       ]
     }
   ],
@@ -956,8 +983,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (roaming traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (roaming traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (roaming traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (roaming traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -971,8 +998,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (roaming traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (roaming traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (roaming traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (roaming traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -986,8 +1013,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (interpreter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (interpreter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1001,8 +1028,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (interpreter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (interpreter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1063,5 +1090,15 @@
       "critical": true
     }
   ],
-  "seed": 700107
+  "seed": 700107,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

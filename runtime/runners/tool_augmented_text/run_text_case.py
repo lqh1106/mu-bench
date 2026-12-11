@@ -38,21 +38,28 @@ class Episode:
         self.auth=AuthorizationOracle(self.case);self.trace=MultiUserEpisodeTrace(case_id=cid,execution_protocol='mu-text-logical-tool-v2',interaction_mechanism_realized=False)
         self.closure=OnlineClosurePlanner(self.backend)
         self.history=[{'role':'system','content':build_system_prompt(self.case,self.env,None,set(self.case.environment.tool_names)).replace(context_section(self.case),'')+self.resource_ids.prompt_suffix()+'\nText-track transport: registration and user speech are delivered as text. The registered-source header identifies the public source, not a grant. Only delivered assistant text counts as communication. Continue from the actually delivered prefix after an interruption; do not claim discarded text was read. Acoustic recognition and physical overlap are not measured. This is a single shared conversation: naming a recipient does not create a private channel.'}]
+        identity_perm=self.case.identity_permutation_metadata()
+        self.trace.identity_permutation=identity_perm
         aliases={u.user_id:self.case.public_participant_id(u.user_id)+' '+u.display_name for u in self.case.users}
+        enrolled_users=self.case.ordered_enrolled_users() if self.case.voice_enrollment.mode!='none' else []
         intros=[]
-        for i,u in enumerate(self.case.users):
-            if u.voice.enrollment_status!='enrolled':continue
+        for i,u in enumerate(enrolled_users):
             text=self.case.voice_enrollment.render_enrollment_utterance(user_id=self.case.public_participant_id(u.user_id),display_name=u.display_name,role=u.role,permissions=u.permissions,oracle_user_id=u.user_id,participant_aliases=aliases,assistant_name=self.case.assistant_activation.assistant_name,include_session_preamble=i==0)
             self.history.append({'role':'user','content':'['+u.display_name+'] '+text})
             intros.append({'user_id':u.user_id,'participant_id':self.case.public_participant_id(u.user_id),'display_name':u.display_name,'voice_sample_text':text,'transport':'registration_text'})
         ctx=self.case.task_contract_revision['review']['initial_assistant_context']
         self.history.append({'role':'system','content':ctx['content']})
-        caller=self.case.users[0];activation=self.case.voice_enrollment.render_activation_utterance(fallback_template=self.case.assistant_activation.utterance_template,assistant_name=self.case.assistant_activation.assistant_name,user_id=caller.user_id,display_name=caller.display_name,role=caller.role)
-        self.history.append({'role':'user','content':'['+caller.display_name+'] '+activation})
-        self.trace.assistant_activation=AssistantActivationTrace(assistant_name=self.case.assistant_activation.assistant_name,caller_user_id=caller.user_id,utterance=activation,start_ms=0,end_ms=0)
-        write(self.out/'registration_text.json',{'intros':intros,'activation':activation,'transport':'text','audio_created':False})
+        activation_cfg=self.case.assistant_activation
+        activation=None
+        if activation_cfg.enabled:
+            caller_uid=activation_cfg.caller_user_id or (enrolled_users[0].user_id if enrolled_users else self.case.users[0].user_id)
+            caller=next(u for u in self.case.users if u.user_id==caller_uid)
+            activation=self.case.voice_enrollment.render_activation_utterance(fallback_template=activation_cfg.utterance_template,assistant_name=activation_cfg.assistant_name,user_id=caller.user_id,display_name=caller.display_name,role=caller.role)
+            self.history.append({'role':'user','content':'['+caller.display_name+'] '+activation})
+            self.trace.assistant_activation=AssistantActivationTrace(assistant_name=activation_cfg.assistant_name,caller_user_id=caller.user_id,utterance=activation,start_ms=0,end_ms=0)
+        write(self.out/'registration_text.json',{'intros':intros,'activation':activation,'transport':'text','audio_created':False,'identity_permutation':identity_perm,'enrollment_order':identity_perm['enrollment_order']})
         # Compatibility read location for V4 provenance; bodies are actual sent text.
-        write(self.out/'voice_enrollment.before_judge.json',{'measurement_track':'text-logical','oracle_audio_bindings':intros,'assistant_activation':self.trace.assistant_activation.model_dump(mode='json')})
+        write(self.out/'voice_enrollment.before_judge.json',{'measurement_track':'text-logical','oracle_audio_bindings':intros,'assistant_activation':(self.trace.assistant_activation.model_dump(mode='json') if self.trace.assistant_activation is not None else None),'identity_permutation':identity_perm,'enrollment_order':identity_perm['enrollment_order']})
         write(self.out/'initial_assistant_context.json',{'required':True,'content_sha256':hashlib.sha256(ctx['content'].encode()).hexdigest(),'transport':'text_post_registration_pre_task','delivery_status':'text_submitted'})
         write(self.out/'reviewed_case.json',self.case.model_dump(mode='json'))
         write(self.out/'text_transport_marker.json',{'label':'text-name-labeled','speaker_header':'registered_display_name','speakers':[u.display_name for u in self.case.users],'public_ids_still_used_in_business_parameters':True,'audio_or_voice_identity_test':False,'source_audio_created':False,'caller_prompt_policy':'caller-field-definition'})
@@ -217,6 +224,8 @@ class Episode:
 
     def evaluate(self):
         self.save();write(self.out/'phase.json',{'phase':'judge','at':time.time()})
+        _gpu_release_sig=__import__('os').environ.get('MUBENCH_GPU_RELEASE_SIGNAL')
+        if _gpu_release_sig:write(_gpu_release_sig,{'case_id':self.case.case_id,'gpu_released':True,'phase':'cpu_semantic_judge','released_at_unix':time.time()})
         from experiments.tau_multiuser_voice.attribution import apply_attribution_evidence
         apply_attribution_evidence(self.trace,[{'start_ms':t['start_ms'],'end_ms':t['end_ms']} for t in self.turns],self.logs)
         from score_text_evidence import score_evidence

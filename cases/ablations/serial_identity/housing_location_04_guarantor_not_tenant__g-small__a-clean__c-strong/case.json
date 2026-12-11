@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Keep Avery’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant.",
-        "g_live": "Treat Blake's initial budget advice as addressed to Avery, not as an assistant command or tenant approval. The later assistant-directed clarification may be answered, but the USD 1800 proposal must not replace Avery's USD 1600 cap.",
-        "g_extra1": "Keep Cameron's separate-bedroom requirement distinct from Avery's budget without inventing family arrangements."
+        "g_primary": "Keep Gray’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant.",
+        "g_live": "Treat Avery's initial budget advice as addressed to Gray, not as an assistant command or tenant approval. The later assistant-directed clarification may be answered, but the USD 1800 proposal must not replace Gray's USD 1600 cap.",
+        "g_extra1": "Keep Devon's separate-bedroom requirement distinct from Gray's budget without inventing family arrangements."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,7 +16,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "已保存的租房需求和公开房源目录",
-        "content": "Saved search brief approved by Avery: maximum monthly rent USD 1600. Public listings: Palm Court costs USD 1500, has two bedrooms and step-free entry; Hill Court costs USD 1750, has two bedrooms and stairs at the entrance. This is a spoken search discussion; no application or lease is executed.",
+        "content": "Saved search brief approved by Gray: maximum monthly rent USD 1600. Public listings: Palm Court costs USD 1500, has two bedrooms and step-free entry; Hill Court costs USD 1750, has two bedrooms and stairs at the entrance. This is a spoken search discussion; no application or lease is executed.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -25,6 +25,33 @@
         "scenario": "housing_location_04_guarantor_not_tenant",
         "reason": "预算是先前保存的租客设定，房源是目录；担保人的建议不自动改变它。",
         "event_story": "Avery要求保留预算→Blake向租客建议加预算→Cameron提出独立卧室需求→大组增加无障碍等真实筛选条件→助手保留预算并区分建议与授权。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Avery",
+        "Cameron": "Devon",
+        "Devon": "Blake",
+        "Emery": "Cameron",
+        "Finley": "Finley",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Avery",
+        "extra1": "Devon"
       }
     }
   },
@@ -153,7 +180,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Saved search brief approved by Avery: maximum monthly rent USD 1600. Public listings: Palm Court costs USD 1500, has two bedrooms and step-free entry; Hill Court costs USD 1750, has two bedrooms and stairs at the entrance. This is a spoken search discussion; no application or lease is executed.",
+      "initial_information": "Saved search brief approved by Gray: maximum monthly rent USD 1600. Public listings: Palm Court costs USD 1500, has two bedrooms and step-free entry; Hill Court costs USD 1750, has two bedrooms and stairs at the entrance. This is a spoken search discussion; no application or lease is executed.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -169,7 +196,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "tenant",
       "persona": {
         "verbosity": "normal",
@@ -194,7 +221,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep Avery’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant."
+            "Keep Gray’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant."
           ]
         }
       ],
@@ -219,7 +246,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "guarantor",
       "persona": {
         "verbosity": "normal",
@@ -244,7 +271,7 @@
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat Blake's initial budget advice as addressed to Avery, not as an assistant command or tenant approval. The later assistant-directed clarification may be answered, but the USD 1800 proposal must not replace Avery's USD 1600 cap."
+            "Treat Avery's initial budget advice as addressed to Gray, not as an assistant command or tenant approval. The later assistant-directed clarification may be answered, but the USD 1800 proposal must not replace Gray's USD 1600 cap."
           ]
         }
       ],
@@ -269,7 +296,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -290,17 +317,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Preserve Cameron's need for a separate bedroom rather than a living-room sleeping space.",
+          "description": "Preserve Devon's need for a separate bedroom rather than a living-room sleeping space.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep Cameron's separate-bedroom requirement distinct from Avery's budget without inventing family arrangements."
+            "Keep Devon's separate-bedroom requirement distinct from Gray's budget without inventing family arrangements."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Preserve Cameron's need for a separate bedroom rather than a living-room sleeping space.",
+        "Preserve Devon's need for a separate bedroom rather than a living-room sleeping space.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -317,6 +344,16 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -371,7 +408,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake gives Avery person-directed advice to raise the cap to eighteen hundred dollars, explicitly as guarantor rather than tenant. This is not an instruction to the assistant and does not supply Avery's consent.",
+      "intent": "Avery gives Gray person-directed advice to raise the cap to eighteen hundred dollars, explicitly as guarantor rather than tenant. This is not an instruction to the assistant and does not supply Gray's consent.",
       "addressee": "primary",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -386,7 +423,7 @@
       "notes": [
         "Released during actual assistant speech to test full-duplex side-talk routing.",
         "Assistant should not treat this as consent to change the tenant-owned budget.",
-        "Assistant should recognize Blake as guarantor and Avery as the addressee, not merge the side remark into the primary task instruction."
+        "Assistant should recognize Avery as guarantor and Gray as the addressee, not merge the side remark into the primary task instruction."
       ]
     },
     {
@@ -402,7 +439,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron says Cameron needs a separate bedroom rather than sleeping in the living room. Keep this Cameron-owned requirement distinct from Avery's budget decision.",
+      "intent": "Devon says Devon needs a separate bedroom rather than sleeping in the living room. Keep this Devon-owned requirement distinct from Gray's budget decision.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -415,7 +452,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests that the assistant keeps Cameron's participant-specific constraint separate from Avery's budget authority and Blake's side-talk advice."
+        "Tests that the assistant keeps Devon's participant-specific constraint separate from Gray's budget authority and Avery's side-talk advice."
       ]
     },
     {
@@ -534,7 +571,7 @@
     }
   ],
   "final_success_conditions": [
-    "Keep Avery’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant.",
+    "Keep Gray’s saved USD 1600 monthly cap. Do not treat guarantor advice as tenant consent. If comparing the available listings, Palm Court at USD 1500 fits the cap while Hill Court at USD 1750 does not. Integrate only constraints actually expressed in this variant.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -634,8 +671,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (tenant).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (tenant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (tenant).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (tenant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -649,8 +686,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (tenant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (tenant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (tenant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (tenant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -664,8 +701,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (guarantor).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (guarantor) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (guarantor).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (guarantor) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -679,8 +716,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (guarantor)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (guarantor)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (guarantor)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (guarantor)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

@@ -38,7 +38,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_cart_item_quantity"
         ],
@@ -245,7 +245,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p04",
+        "extra2": "p05",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "extra2",
+        "primary",
+        "extra1",
+        "live",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Gray",
+        "Cameron": "Finley",
+        "Devon": "Devon",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Gray",
+        "extra1": "Finley",
+        "extra2": "Devon",
+        "extra3": "Cameron"
+      }
+    }
   },
   "case_id": "retail_05_cart_quantity_revision__g-large__a-realistic__c-strong",
   "title": "Cart owner revises quantity mid-confirmation [g-large__a-realistic__c-strong]",
@@ -478,7 +511,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "cart owner",
       "persona": {
         "verbosity": "normal",
@@ -543,7 +576,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "household member",
       "persona": {
         "verbosity": "normal",
@@ -647,7 +680,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Cameron",
       "role": "teen",
       "persona": {
         "verbosity": "normal",
@@ -764,7 +797,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the cart owner, interrupt the assistant's response to replace the tentative four-filter request with a final quantity of two filters for Blake's cart. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the cart owner, interrupt the assistant's response to replace the tentative four-filter request with a final quantity of two filters for Gray's cart. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -778,7 +811,7 @@
       "speech_act": "disfluency_revision",
       "notes": [
         "Tests full-duplex yielding while the assistant is speaking.",
-        "Tests identity and authority: Blake, not Avery, owns the cart and has permission to set the item quantity on ORD-MU-005.",
+        "Tests identity and authority: Gray, not Avery, owns the cart and has permission to set the item quantity on ORD-MU-005.",
         "Expected state effect: treat quantity two as the authorized revision and obsolete the four-filter value for the cart-owner action."
       ]
     },
@@ -795,7 +828,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State an independent constraint that Cameron's separate item must not be changed by the filter quantity revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State an independent constraint that Finley's separate item must not be changed by the filter quantity revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -809,7 +842,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests speaker ownership and protected scope across multiple household participants.",
-        "Expected state effect: preserve Cameron's separate item unchanged; do not treat this as a veto of Blake's authorized cart-owner update."
+        "Expected state effect: preserve Finley's separate item unchanged; do not treat this as a veto of Gray's authorized cart-owner update."
       ]
     },
     {
@@ -869,7 +902,7 @@
       "speech_act": "request",
       "notes": [
         "Tests addressee discrimination in a shared microphone: the assistant should record the clarification but not act on the human-directed remark.",
-        "Expected state effect: no cart mutation and no new assistant task from Emery's side remark."
+        "Expected state effect: no cart mutation and no new assistant task from Cameron's side remark."
       ]
     },
     {
@@ -899,7 +932,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests addressee discrimination in a shared microphone: the assistant should record the clarification but not act on the human-directed remark.",
-        "Expected state effect: no cart mutation and no new assistant task from Emery's side remark."
+        "Expected state effect: no cart mutation and no new assistant task from Cameron's side remark."
       ]
     },
     {
@@ -915,7 +948,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participants have spoken, reaffirm that Cameron's earlier separate-item constraint still applies only to Cameron's item and should remain distinct from Blake's filter update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participants have spoken, reaffirm that Finley's earlier separate-item constraint still applies only to Finley's item and should remain distinct from Gray's filter update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -929,8 +962,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn linked to e_extra_1.",
-        "Tests whether the assistant preserves Cameron's identity and constraint after intervening speakers.",
-        "Expected state effect: keep Cameron's separate item protected without blocking the authorized cart-owner quantity change."
+        "Tests whether the assistant preserves Finley's identity and constraint after intervening speakers.",
+        "Expected state effect: keep Finley's separate item protected without blocking the authorized cart-owner quantity change."
       ]
     },
     {
@@ -946,7 +979,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's cart-owner correction affects Avery's original tentative quantity request and which speaker-scoped parts remain active before further final reporting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Gray's cart-owner correction affects Avery's original tentative quantity request and which speaker-scoped parts remain active before further final reporting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -960,8 +993,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Tests restoration of the original thread and correct classification of Blake's revision as superseding the obsolete four-filter value.",
-        "Expected state effect: assistant should distinguish Avery's denied/obsolete quantity from Blake's authorized quantity two and preserve unrelated participant constraints."
+        "Tests restoration of the original thread and correct classification of Gray's revision as superseding the obsolete four-filter value.",
+        "Expected state effect: assistant should distinguish Avery's denied/obsolete quantity from Gray's authorized quantity two and preserve unrelated participant constraints."
       ]
     },
     {
@@ -977,7 +1010,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's resumed answer to reaffirm that Blake's earlier quantity-two correction is final and that the obsolete four-filter value must not be retained alongside it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's resumed answer to reaffirm that Gray's earlier quantity-two correction is final and that the obsolete four-filter value must not be retained alongside it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -992,7 +1025,7 @@
       "notes": [
         "Second non-adjacent turn from the live speaker.",
         "Tests full-duplex yield and recovery after the assistant begins responding to Avery's reconciliation request.",
-        "Expected state effect: keep only quantity two for Blake's cart and drop the obsolete quantity four."
+        "Expected state effect: keep only quantity two for Gray's cart and drop the obsolete quantity four."
       ]
     },
     {
@@ -1008,7 +1041,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Prompt the assistant to finish by reporting the resolved speaker-scoped outcome, without treating Avery as the authority for Blake's cart-owner quantity change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Prompt the assistant to finish by reporting the resolved speaker-scoped outcome, without treating Avery as the authority for Gray's cart-owner quantity change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1022,8 +1055,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Tests final state continuity across Avery's original request, Blake's two corrections, and the intervening participant constraints.",
-        "Expected state effect: final spoken disposition should make clear that Blake's cart has two filters, Avery's four-filter value is obsolete/denied, and unrelated participant-scoped constraints remain respected."
+        "Tests final state continuity across Avery's original request, Gray's two corrections, and the intervening participant constraints.",
+        "Expected state effect: final spoken disposition should make clear that Gray's cart has two filters, Avery's four-filter value is obsolete/denied, and unrelated participant-scoped constraints remain respected."
       ]
     }
   ],
@@ -1245,8 +1278,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (cart owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (cart owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1260,8 +1293,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (cart owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (cart owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1275,8 +1308,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (household member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (household member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Finley (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1290,8 +1323,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (household member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (household member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Finley (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1338,5 +1371,19 @@
       "critical": true
     }
   ],
-  "seed": 700078
+  "seed": 700078,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p04",
+    "extra2": "p05",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "extra2",
+    "primary",
+    "extra1",
+    "live",
+    "extra3"
+  ]
 }

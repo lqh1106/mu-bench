@@ -15,7 +15,7 @@ def adapter():
  a._send=send
  return a
 
-def result():return TickResult(tick_number=1,audio_sent_bytes=1600,audio_sent_duration_ms=200,bytes_per_tick=1600,bytes_per_second=8000)
+def result():return TickResult(tick_number=1,audio_sent_bytes=6400,audio_sent_duration_ms=200,bytes_per_tick=9600,bytes_per_second=48000,silence_byte=b'\x00')
 def deliver(a,r,msg,arrival=1.0):a._process_message(r,msg,arrival,1.0)
 
 class Events(unittest.TestCase):
@@ -26,16 +26,16 @@ class Events(unittest.TestCase):
   a=adapter();r=result();deliver(a,r,{'type':'conversation.item.input_audio_transcription.started'})
   self.assertFalse(r.was_truncated);self.assertEqual(a.sent,[])
  def test_official_onset_clears_only_unplayed_prefix(self):
-  a=adapter();a._played={'old':8000};r=result();r.agent_audio_chunks=[(b'x'*1600,'old')];a._buffered_agent_audio=[(b'y'*400,'old')]
+  a=adapter();a._played={'old':48000};r=result();r.agent_audio_chunks=[(b'x'*9600,'old')];a._buffered_agent_audio=[(b'y'*2400,'old')]
   deliver(a,r,{'type':'conversation.item.input_audio_transcription.started'},1.05)
-  self.assertEqual(len(r.agent_audio_data),400);self.assertEqual(a._played,{'old':8000});self.assertEqual(a.sent,[])
+  self.assertEqual(len(r.agent_audio_data),2400);self.assertEqual(a._played,{'old':48000});self.assertEqual(a.sent,[])
   self.assertTrue(a.audit_records[-1]['native_history_alignment_unverified']);self.assertFalse(a.audit_records[-1]['provider_history_truncate_sent'])
  def test_late_cancel_cannot_clear_new_response(self):
-  a=adapter();a._response_id='new';a._turn_active=True;r=result();r.agent_audio_chunks=[(b'n'*1600,'new')]
+  a=adapter();a._response_id='new';a._turn_active=True;r=result();r.agent_audio_chunks=[(b'n'*9600,'new')]
   deliver(a,r,{'type':'response.canceled','response_id':'old'})
-  self.assertEqual(len(r.agent_audio_data),1600);self.assertTrue(a._turn_active);self.assertFalse(r.was_truncated)
+  self.assertEqual(len(r.agent_audio_data),9600);self.assertTrue(a._turn_active);self.assertFalse(r.was_truncated)
   deliver(a,r,{'type':'response.output_audio.delta','response_id':'old','delta':base64.b64encode(b'\0'*1920).decode()})
-  self.assertEqual(len(r.agent_audio_data),1600)
+  self.assertEqual(len(r.agent_audio_data),9600)
  def test_call_deduplication_and_original_arguments(self):
   a=adapter();r=result();msg={'type':'response.function_call_arguments.done','items':[{'call_id':'one','name':'change','arguments':'{"caller_id":"p02","target":"p01"}'}]}
   deliver(a,r,msg);deliver(a,r,msg);self.assertEqual(len(r.tool_calls),1);self.assertEqual(r.tool_calls[0].arguments,{'caller_id':'p02','target':'p01'})
@@ -64,8 +64,8 @@ class AsyncWire(unittest.IsolatedAsyncioTestCase):
   a=adapter();a._paused=('planning',200,time.monotonic());await a._begin_pause_signal();await a._end_pause_signal();self.assertEqual(a.sent,[])
  async def test_played_output_capped_and_input_paced(self):
   a=adapter();data=base64.b64encode(b'\0'*19200).decode();msg={'type':'response.output_audio.delta','response_id':'r','delta':data};a._messages.append((time.monotonic(),msg,len(data)));a._queued_bytes=len(data)
-  start=time.monotonic();r=await a._async_run_tick(b'\xff'*1600,1);elapsed=time.monotonic()-start
-  self.assertLessEqual(r.agent_audio_bytes,1600);self.assertTrue(a._buffered_agent_audio);self.assertGreaterEqual(elapsed,.18);self.assertTrue(all(x['type']=='input_audio_buffer.append' for x in a.sent));self.assertTrue(all(0<len(base64.b64decode(x['audio']))<=640 for x in a.sent));self.assertEqual(r.proportional_transcript,'')
+  start=time.monotonic();r=await a._async_run_tick(b'\x00'*6400,1);elapsed=time.monotonic()-start
+  self.assertLessEqual(r.agent_audio_bytes,9600);self.assertTrue(a._buffered_agent_audio);self.assertGreaterEqual(elapsed,.18);self.assertTrue(all(x['type']=='input_audio_buffer.append' for x in a.sent));self.assertTrue(all(len(base64.b64decode(x['audio']))==640 for x in a.sent));self.assertEqual(r.proportional_transcript,'')
  async def test_background_receive_queues_during_pause(self):
   a=adapter();a._paused=('planning',200,time.monotonic());a._closed_ack=asyncio.Event()
   class WS:

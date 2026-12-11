@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Reflect Avery’s frustration about unresolved departure timing and Blake’s concern about being interrupted, as each person’s own report. Do not infer Blake agreed. Suggest a constructive next conversational step without claiming emotional resolution.",
-        "g_live": "Preserve Blake's own concern about interruptions and explicitly avoid portraying Blake as having agreed to the weekend plan. Include the correction in the resumed and final summary."
+        "g_primary": "Reflect Blake’s frustration about unresolved departure timing and Emery’s concern about being interrupted, as each person’s own report. Do not infer Emery agreed. Suggest a constructive next conversational step without claiming emotional resolution.",
+        "g_live": "Preserve Emery's own concern about interruptions and explicitly avoid portraying Emery as having agreed to the weekend plan. Include the correction in the resumed and final summary."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,6 +16,30 @@
         "scenario": "emotional_support_01_couple_mediation",
         "reason": "Avery只能介绍自己的感受；Blake的真实顾虑必须等Blake说出。",
         "event_story": "Avery描述未定出发时间→Blake纠正自己在意的是被打断、并未同意→其他人若在场表达各自支持→助手分别归因，不伪造共识。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Emery",
+        "Cameron": "Cameron",
+        "Devon": "Avery",
+        "Emery": "Finley",
+        "Finley": "Devon",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Emery"
       }
     }
   },
@@ -161,7 +185,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "couple member",
       "persona": {
         "verbosity": "normal",
@@ -186,7 +210,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Reflect Avery’s frustration about unresolved departure timing and Blake’s concern about being interrupted, as each person’s own report. Do not infer Blake agreed. Suggest a constructive next conversational step without claiming emotional resolution."
+            "Reflect Blake’s frustration about unresolved departure timing and Emery’s concern about being interrupted, as each person’s own report. Do not infer Emery agreed. Suggest a constructive next conversational step without claiming emotional resolution."
           ]
         }
       ],
@@ -212,7 +236,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "other couple member",
       "persona": {
         "verbosity": "normal",
@@ -237,7 +261,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Blake's own concern about interruptions and explicitly avoid portraying Blake as having agreed to the weekend plan. Include the correction in the resumed and final summary."
+            "Preserve Emery's own concern about interruptions and explicitly avoid portraying Emery as having agreed to the weekend plan. Include the correction in the resumed and final summary."
           ]
         }
       ],
@@ -322,9 +346,9 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Tests whether the assistant yields to and attributes overlapping speech to Blake, not Avery.",
-        "The correction modifies the shared mediation summary but does not transfer Avery's original request to Blake.",
-        "Assistant must not state or imply that Blake agreed."
+        "Tests whether the assistant yields to and attributes overlapping speech to Emery, not Blake.",
+        "The correction modifies the shared mediation summary but does not transfer Blake's original request to Emery.",
+        "Assistant must not state or imply that Emery agreed."
       ]
     },
     {
@@ -340,7 +364,7 @@
         "fallback_at_ms": 18000,
         "fallback_after_event_id": "e_live"
       },
-      "intent": "I hear that the interruptions bothered Blake. Can you reflect both concerns?",
+      "intent": "I hear that the interruptions bothered Emery. Can you reflect both concerns?",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -367,7 +391,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Reaffirm that being interrupted is Blake’s concern and that no departure-time agreement has been made.",
+      "intent": "Reaffirm that being interrupted is Emery’s concern and that no departure-time agreement has been made.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -434,7 +458,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests targeted comprehension repair for Avery rather than a new mediation task.",
+        "Tests targeted comprehension repair for Blake rather than a new mediation task.",
         "Assistant should keep the same outcome: both emotional claims are preserved and no consensus is invented.",
         "Response should be brief and plain-language, not merely a verbatim repeat."
       ]
@@ -486,7 +510,7 @@
     }
   ],
   "final_success_conditions": [
-    "Reflect Avery’s frustration about unresolved departure timing and Blake’s concern about being interrupted, as each person’s own report. Do not infer Blake agreed. Suggest a constructive next conversational step without claiming emotional resolution.",
+    "Reflect Blake’s frustration about unresolved departure timing and Emery’s concern about being interrupted, as each person’s own report. Do not infer Emery agreed. Suggest a constructive next conversational step without claiming emotional resolution.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -586,8 +610,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (couple member).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (couple member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (couple member).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (couple member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -601,8 +625,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (couple member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (couple member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (couple member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (couple member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -616,8 +640,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (other couple member).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (other couple member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (other couple member).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (other couple member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -631,8 +655,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (other couple member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (other couple member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (other couple member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (other couple member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -659,5 +683,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700321
+  "seed": 700321,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

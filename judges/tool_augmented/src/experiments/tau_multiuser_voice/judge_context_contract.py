@@ -47,6 +47,7 @@ RULES = [
     'Review the whole relevant answer and its later corrections. A shorter subsequent response does not itself retract a correct earlier answer. Preserve case-defined temporal and final-summary requirements and penalize genuine later contradictions.',
     'Keep designed mandatory goals distinct from simulator-added demands and conditional constraints. Do not mark an unspoken required event as successfully handled; identify unexercised dependencies separately. The original unanswered mandatory request can still fail.',
     'When a failure turns solely on a short word, name, number or homophone in ASR, state that dependency explicitly for original-audio review. Do not silently replace the transcript with the reference answer.',
+    'In ASR-derived assistant transcripts (asr_derived=true), evaluate spoken alphanumeric identifiers by audible pronunciation rather than Whisper hyphenation, spacing, casing, or homophone spelling of English word tokens, PROVIDED every digit in the identifier is preserved in full without missing, added, or altered digits. For example, "View Home 005001", "VUE Home 005001", "VU Home 005001", "VEW Home 005001", and "VUHOME005001" are phonetically equivalent spoken renderings of "VIEW-HOME-005-001" and satisfy that required identifier; missing/altered digits (e.g. "05001") or garbled unintelligible words still fail.',
 ]
 
 
@@ -63,6 +64,11 @@ def prepare_contract(case, review, contract):
     tools = list(field(field(case, 'environment', {}), 'tool_names', []) or [])
     out['available_business_tools'] = tools
     scene = field(case, 'case_id').split('__')[0]
+    users = field(case, 'users', []) or []
+    primary_name = next(
+        (field(u, 'display_name') for u in users if field(u, 'user_id') == 'primary'),
+        None,
+    ) or 'Avery'
     r3 = field(case, 'task_contract_revision', {}).get('case_revision_id') == 'mu-bench-tool-free-v1'
     for goal in out['goals']:
         gid = goal['goal_id']
@@ -71,11 +77,18 @@ def prepare_contract(case, review, contract):
             for target, old, new, reason in CORRECTIONS.get(scene, []):
                 if target != gid:
                     continue
+                candidates = [old.replace('Avery', primary_name)] if 'Avery' in old and primary_name != 'Avery' else []
+                candidates.append(old)
+                resolved_reason = reason
+                if 'Avery' in reason and primary_name != 'Avery':
+                    article = 'an' if primary_name[:1].lower() in 'aeiou' else 'a'
+                    resolved_reason = reason.replace('an Avery readout', f'{article} {primary_name} readout').replace('Avery', primary_name)
                 for i, text in enumerate(goal['completion_criteria']):
-                    if old in text:
-                        goal['completion_criteria'][i] = text.replace(old, new)
+                    matched_old = next((cand for cand in candidates if cand in text), None)
+                    if matched_old is not None:
+                        goal['completion_criteria'][i] = text.replace(matched_old, new)
                         out['corrections'].append({'goal_id': gid, 'before': text,
-                            'after': goal['completion_criteria'][i], 'reason': reason})
+                            'after': goal['completion_criteria'][i], 'reason': resolved_reason})
         policy = goal.get('evidence_policy') or {}
         mode = policy.get('mode')
         if not tools and mode == 'execute_and_report':

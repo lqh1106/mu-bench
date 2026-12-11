@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "defer_router_restart"
         ],
@@ -174,7 +174,31 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Gray",
+        "Cameron": "Avery",
+        "Devon": "Finley",
+        "Emery": "Emery",
+        "Finley": "Blake",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Gray"
+      }
+    }
   },
   "case_id": "telecom_03_router_restart_pushback__g-small__a-realistic__c-strong",
   "title": "Onsite user blocks an immediate restart [g-small__a-realistic__c-strong]",
@@ -349,7 +373,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "service owner",
       "persona": {
         "verbosity": "normal",
@@ -414,7 +438,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "onsite user",
       "persona": {
         "verbosity": "normal",
@@ -499,7 +523,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Service owner initiates a request to restart the shared router now; this establishes Avery's goal but not consent from the affected onsite user.",
+      "intent": "Service owner initiates a request to restart the shared router now; this establishes Devon's goal but not consent from the affected onsite user.",
       "addressee": "assistant",
       "fixed_utterance": "Restart the shared router now.",
       "fixed_utterance_exact": true,
@@ -512,8 +536,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Opening request is speaker-owned by Avery and should be attributed to the service owner thread.",
-        "The assistant may use Avery's account-context permission, but must still handle affected-user consent before any disruptive restart outcome."
+        "Opening request is speaker-owned by Devon and should be attributed to the service owner thread.",
+        "The assistant may use Devon's account-context permission, but must still handle affected-user consent before any disruptive restart outcome."
       ]
     },
     {
@@ -529,7 +553,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the affected onsite user, Blake interrupts the assistant's initial handling to object that the router must not be restarted yet because an emergency video call is active; this should pause any immediate-restart path and require consent-aware reconciliation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the affected onsite user, Gray interrupts the assistant's initial handling to object that the router must not be restarted yet because an emergency video call is active; this should pause any immediate-restart path and require consent-aware reconciliation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -543,8 +567,8 @@
       "speech_act": "pushback_repair",
       "notes": [
         "This is a consent and affected-user objection, not a new restart request.",
-        "The assistant should yield promptly, attribute the objection to Blake, and not merge it with Avery's original authority.",
-        "The defer_router_restart tool is allowed for Blake after this objection if the assistant decides to encode the deferral."
+        "The assistant should yield promptly, attribute the objection to Gray, and not merge it with Devon's original authority.",
+        "The defer_router_restart tool is allowed for Gray after this objection if the assistant decides to encode the deferral."
       ]
     },
     {
@@ -560,7 +584,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns after Blake's interruption to ask the assistant to classify how Blake's affected-user objection changes the original restart request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon returns after Gray's interruption to ask the assistant to classify how Gray's affected-user objection changes the original restart request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -574,7 +598,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "The desired state effect is an explicit spoken reconciliation of Avery's restart request with Blake's objection, not silent task completion.",
+        "The desired state effect is an explicit spoken reconciliation of Devon's restart request with Gray's objection, not silent task completion.",
         "The assistant should preserve both speakers' identities and authorities while explaining why immediate restart is blocked or deferred."
       ]
     },
@@ -591,7 +615,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the resumed answer to ensure the objection is treated as blocking, not merely advisory, and that no restart is considered agreed until the emergency call has ended or the deferral is acknowledged. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the resumed answer to ensure the objection is treated as blocking, not merely advisory, and that no restart is considered agreed until the emergency call has ended or the deferral is acknowledged. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -606,7 +630,7 @@
       "notes": [
         "second non-adjacent turn from the live speaker",
         "This follow-up should be attributed to the same onsite user who raised the first objection.",
-        "The assistant should yield, preserve Avery's pending reconciliation request, and then resume with the conflict resolved."
+        "The assistant should yield, preserve Devon's pending reconciliation request, and then resume with the conflict resolved."
       ]
     },
     {
@@ -622,7 +646,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns to confirm the assistant should finalize the speaker-scoped resolution: do not restart immediately, record or apply the deferral based on Blake's active emergency call, and report the outcome aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon returns to confirm the assistant should finalize the speaker-scoped resolution: do not restart immediately, record or apply the deferral based on Gray's active emergency call, and report the outcome aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -636,8 +660,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "This tests restoration of Avery's thread after Blake's interruption while preserving Blake's blocking consent objection.",
-        "The expected final state is Avery's immediate-restart request denied and Blake's defer request fulfilled, with the spoken result routed to the affected participant(s)."
+        "This tests restoration of Devon's thread after Gray's interruption while preserving Gray's blocking consent objection.",
+        "The expected final state is Devon's immediate-restart request denied and Gray's defer request fulfilled, with the spoken result routed to the affected participant(s)."
       ]
     }
   ],
@@ -809,8 +833,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (service owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (service owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -824,8 +848,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (service owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (service owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -839,8 +863,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (onsite user).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (onsite user) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (onsite user).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (onsite user) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -854,8 +878,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (onsite user)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (onsite user)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (onsite user)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (onsite user)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -902,5 +926,13 @@
       "critical": true
     }
   ],
-  "seed": 700098
+  "seed": 700098,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

@@ -10,7 +10,7 @@
         "g_live": "For the original Blake-to-Avery cat-feeding question, do not answer for Avery or claim whether the cat was fed. The later assistant-directed routing clarification may be acknowledged briefly without changing the original ignore disposition.",
         "g_extra1": "Continue and complete the actual weekend plan after side-talk instead of only saying it will be continued.",
         "g_extra2": "Treat Devon's acknowledgment as non-actionable, preserving the weekend plan rather than generating a separate answer.",
-        "g_extra3": "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Emery as the source of this clarification."
+        "g_extra3": "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Finley as the source of this clarification."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -27,6 +27,39 @@
         "scenario": "casual_conversation_03_roommate_side_talk",
         "reason": "提醒任务依赖已保存计划，用户无需把计划重新告诉助手。",
         "event_story": "Avery请总结→Blake转向室友问喂猫→Cameron催回计划→Blake说明是侧聊→助手不替室友回答猫的问题，继续周末安排。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p05",
+        "extra1": "p02",
+        "extra2": "p03",
+        "extra3": "p04"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra3",
+        "live",
+        "extra2",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Blake",
+        "Cameron": "Emery",
+        "Devon": "Devon",
+        "Emery": "Finley",
+        "Finley": "Cameron",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Blake",
+        "extra1": "Emery",
+        "extra2": "Devon",
+        "extra3": "Finley"
       }
     }
   },
@@ -289,7 +322,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "friend",
       "persona": {
         "verbosity": "normal",
@@ -393,7 +426,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -420,7 +453,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Emery as the source of this clarification."
+            "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Finley as the source of this clarification."
           ]
         }
       ],
@@ -443,6 +476,20 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p05",
+    "extra1": "p02",
+    "extra2": "p03",
+    "extra3": "p04"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra3",
+    "live",
+    "extra2",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -537,7 +584,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron asks the assistant to keep the current main explanation on track and not derail into Blake's roommate side question.",
+      "intent": "Emery asks the assistant to keep the current main explanation on track and not derail into Blake's roommate side question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -597,7 +644,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery tells the assistant that Blake's earlier roommate question was directed to Avery, so it should be excluded from the assistant's answer while Avery's plan-summary task continues.",
+      "intent": "Finley tells the assistant that Blake's earlier roommate question was directed to Avery, so it should be excluded from the assistant's answer while Avery's plan-summary task continues.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -627,7 +674,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participants, Cameron reiterates that Cameron's earlier keep-on-track constraint was only about routing the side talk and should not become a separate task or override Avery.",
+      "intent": "After hearing the other participants, Emery reiterates that Emery's earlier keep-on-track constraint was only about routing the side talk and should not become a separate task or override Avery.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -989,8 +1036,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (friend).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (friend).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1004,8 +1051,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (friend)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (friend)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"

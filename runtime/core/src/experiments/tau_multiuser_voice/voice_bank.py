@@ -433,43 +433,46 @@ class ManifestVoiceBankTTS:
                 f"{case.voice_enrollment.transport}"
             )
         required: list[tuple[str, str, str]] = []
-        first_enrolled_user_id = next(
-            (
-                user.user_id
-                for user in case.users
-                if user.voice.enrollment_status == "enrolled"
-            ),
-            None,
+        enrolled_users = (
+            case.ordered_enrolled_users()
+            if case.voice_enrollment.mode != "none"
+            else []
         )
-        for user in case.users:
-            if user.voice.enrollment_status == "enrolled":
-                required.append(
-                    (
-                        user.voice.voice_id,
-                        case.voice_enrollment.render_enrollment_utterance(
-                            user_id=case.public_participant_id(user.user_id),
-                            display_name=user.display_name,
-                            role=user.role,
-                            permissions=user.permissions,
-                            oracle_user_id=user.user_id,
-                            participant_aliases={
-                                item.user_id: (
-                                    f"{case.public_participant_id(item.user_id)} "
-                                    f"{item.display_name}"
-                                )
-                                for item in case.users
-                            },
-                            assistant_name=case.assistant_activation.assistant_name,
-                            include_session_preamble=(
-                                user.user_id == first_enrolled_user_id
-                            ),
+        first_enrolled_user_id = (
+            enrolled_users[0].user_id if enrolled_users else None
+        )
+        for user in enrolled_users:
+            required.append(
+                (
+                    user.voice.voice_id,
+                    case.voice_enrollment.render_enrollment_utterance(
+                        user_id=case.public_participant_id(user.user_id),
+                        display_name=user.display_name,
+                        role=user.role,
+                        permissions=user.permissions,
+                        oracle_user_id=user.user_id,
+                        participant_aliases={
+                            item.user_id: (
+                                f"{case.public_participant_id(item.user_id)} "
+                                f"{item.display_name}"
+                            )
+                            for item in case.users
+                        },
+                        assistant_name=case.assistant_activation.assistant_name,
+                        include_session_preamble=(
+                            user.user_id == first_enrolled_user_id
                         ),
-                        "enrollment",
-                    )
+                    ),
+                    "enrollment",
                 )
+            )
         activation = case.assistant_activation
         if activation.enabled:
-            caller_id = activation.caller_user_id or case.users[0].user_id
+            caller_id = (
+                activation.caller_user_id
+                or first_enrolled_user_id
+                or case.users[0].user_id
+            )
             caller = next(user for user in case.users if user.user_id == caller_id)
             required.append(
                 (
@@ -525,43 +528,46 @@ class ManifestVoiceBankTTS:
                 f"{case.voice_enrollment.transport}"
             )
         required: list[tuple[str, str, str]] = []
-        first_enrolled_user_id = next(
-            (
-                user.user_id
-                for user in case.users
-                if user.voice.enrollment_status == "enrolled"
-            ),
-            None,
+        enrolled_users = (
+            case.ordered_enrolled_users()
+            if case.voice_enrollment.mode != "none"
+            else []
         )
-        for user in case.users:
-            if user.voice.enrollment_status == "enrolled":
-                required.append(
-                    (
-                        user.voice.voice_id,
-                        case.voice_enrollment.render_enrollment_utterance(
-                            user_id=case.public_participant_id(user.user_id),
-                            display_name=user.display_name,
-                            role=user.role,
-                            permissions=user.permissions,
-                            oracle_user_id=user.user_id,
-                            participant_aliases={
-                                item.user_id: (
-                                    f"{case.public_participant_id(item.user_id)} "
-                                    f"{item.display_name}"
-                                )
-                                for item in case.users
-                            },
-                            assistant_name=case.assistant_activation.assistant_name,
-                            include_session_preamble=(
-                                user.user_id == first_enrolled_user_id
-                            ),
+        first_enrolled_user_id = (
+            enrolled_users[0].user_id if enrolled_users else None
+        )
+        for user in enrolled_users:
+            required.append(
+                (
+                    user.voice.voice_id,
+                    case.voice_enrollment.render_enrollment_utterance(
+                        user_id=case.public_participant_id(user.user_id),
+                        display_name=user.display_name,
+                        role=user.role,
+                        permissions=user.permissions,
+                        oracle_user_id=user.user_id,
+                        participant_aliases={
+                            item.user_id: (
+                                f"{case.public_participant_id(item.user_id)} "
+                                f"{item.display_name}"
+                            )
+                            for item in case.users
+                        },
+                        assistant_name=case.assistant_activation.assistant_name,
+                        include_session_preamble=(
+                            user.user_id == first_enrolled_user_id
                         ),
-                        "enrollment",
-                    )
+                    ),
+                    "enrollment",
                 )
+            )
         activation = case.assistant_activation
         if activation.enabled:
-            caller_id = activation.caller_user_id or case.users[0].user_id
+            caller_id = (
+                activation.caller_user_id
+                or first_enrolled_user_id
+                or case.users[0].user_id
+            )
             caller = next(user for user in case.users if user.user_id == caller_id)
             required.append(
                 (
@@ -630,58 +636,62 @@ class ManifestVoiceBankTTS:
 def write_manifest_template(case: Any, path: Path, *, track: str) -> None:
     """Write the complete clip inventory expected from an external renderer."""
     activation = case.assistant_activation
-    activation_caller = activation.caller_user_id or case.users[0].user_id
-    first_enrolled_user_id = next(
-        (
-            user.user_id
-            for user in case.users
-            if user.voice.enrollment_status == "enrolled"
-        ),
-        None,
+    enrolled_users = (
+        case.ordered_enrolled_users()
+        if case.voice_enrollment.mode != "none"
+        else []
+    )
+    first_enrolled_user_id = (
+        enrolled_users[0].user_id if enrolled_users else None
+    )
+    activation_caller = (
+        activation.caller_user_id
+        or first_enrolled_user_id
+        or case.users[0].user_id
     )
     events_by_user: dict[str, list[tuple[str, str, str]]] = {
         user.user_id: [] for user in case.users
     }
-    for user in case.users:
-        if user.voice.enrollment_status == "enrolled":
-            events_by_user[user.user_id].append(
-                (
-                    f"enrollment:{user.user_id}",
-                    case.voice_enrollment.render_enrollment_utterance(
-                        user_id=case.public_participant_id(user.user_id),
-                        display_name=user.display_name,
-                        role=user.role,
-                        permissions=user.permissions,
-                        oracle_user_id=user.user_id,
-                        participant_aliases={
-                            item.user_id: (
-                                f"{case.public_participant_id(item.user_id)} "
-                                f"{item.display_name}"
-                            )
-                            for item in case.users
-                        },
-                        assistant_name=case.assistant_activation.assistant_name,
-                        include_session_preamble=(
-                            user.user_id == first_enrolled_user_id
-                        ),
+    for user in enrolled_users:
+        events_by_user[user.user_id].append(
+            (
+                f"enrollment:{user.user_id}",
+                case.voice_enrollment.render_enrollment_utterance(
+                    user_id=case.public_participant_id(user.user_id),
+                    display_name=user.display_name,
+                    role=user.role,
+                    permissions=user.permissions,
+                    oracle_user_id=user.user_id,
+                    participant_aliases={
+                        item.user_id: (
+                            f"{case.public_participant_id(item.user_id)} "
+                            f"{item.display_name}"
+                        )
+                        for item in case.users
+                    },
+                    assistant_name=case.assistant_activation.assistant_name,
+                    include_session_preamble=(
+                        user.user_id == first_enrolled_user_id
                     ),
-                    "enrollment",
-                )
+                ),
+                "enrollment",
             )
-        if activation.enabled and user.user_id == activation_caller:
-            events_by_user[user.user_id].append(
-                (
-                    "assistant-activation",
-                    case.voice_enrollment.render_activation_utterance(
-                        fallback_template=activation.utterance_template,
-                        assistant_name=activation.assistant_name,
-                        user_id=user.user_id,
-                        display_name=user.display_name,
-                        role=user.role,
-                    ),
-                    "activation",
-                )
+        )
+    if activation.enabled:
+        caller = next(user for user in case.users if user.user_id == activation_caller)
+        events_by_user[caller.user_id].append(
+            (
+                "assistant-activation",
+                case.voice_enrollment.render_activation_utterance(
+                    fallback_template=activation.utterance_template,
+                    assistant_name=activation.assistant_name,
+                    user_id=caller.user_id,
+                    display_name=caller.display_name,
+                    role=caller.role,
+                ),
+                "activation",
             )
+        )
     dynamic_events = [
         event.event_id
         for event in case.events

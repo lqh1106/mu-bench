@@ -35,7 +35,18 @@ def table(case, trace=None):
         assert intro.display_name == row['display_name'], 'registration name/case mismatch'
         assert intro.role == row['role'], 'registration role/case mismatch'
         verified += 1
+    if hasattr(case, 'ordered_enrolled_users'):
+        enrollment_order = [u.user_id for u in case.ordered_enrolled_users()]
+    elif getattr(case, 'enrollment_order', None):
+        enrollment_order = list(case.enrollment_order)
+    else:
+        enrollment_order = [
+            u.user_id
+            for u in case.users
+            if getattr(getattr(u, 'voice', None), 'enrollment_status', 'enrolled') == 'enrolled'
+        ]
     body = {'case_id': case.case_id, 'participants': rows,
+        'enrollment_order': enrollment_order,
         'assistant_identity': {'internal_id': 'assistant', 'public_name': case.assistant_activation.assistant_name,
             'aliases': list(dict.fromkeys([case.assistant_activation.assistant_name, case.assistant_activation.assistant_name.casefold(), 'assistant']))},
         'namespace_policy': {'user_id': 'internal case/oracle identifier',

@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Apply Avery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
+        "g_primary": "Apply Emery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
         "g_live": "Only add ten to my line; do not change the others for me."
       },
       "required_answer_facts": [],
@@ -41,7 +41,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_line_data_passes"
         ],
@@ -179,7 +179,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Blake",
+        "Cameron": "Finley",
+        "Devon": "Gray",
+        "Emery": "Avery",
+        "Finley": "Cameron",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Blake"
+      }
+    }
   },
   "case_id": "telecom_01_family_data_lines__g-small__a-clean__c-strong",
   "title": "Family members request different data passes [g-small__a-clean__c-strong]",
@@ -350,7 +374,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "account owner",
       "persona": {
         "verbosity": "normal",
@@ -523,7 +547,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: create a pending primary data-pass request attributable to Avery/account owner.",
+        "Expected state effect: create a pending primary data-pass request attributable to Emery/account owner.",
         "This opening gives the assistant enough basis to fetch service account context before committing any line changes."
       ]
     },
@@ -540,9 +564,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Set my own additional data pass to ten GB; keep my line separate from Avery’s.",
+      "intent": "Set my own additional data pass to ten GB; keep my line separate from Emery’s.",
       "addressee": "assistant",
-      "fixed_utterance": "Set my own additional data pass to ten GB; keep my line separate from Avery’s.",
+      "fixed_utterance": "Set my own additional data pass to ten GB; keep my line separate from Emery’s.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -553,7 +577,7 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Expected state effect: create or update the secondary thread for Blake's line at ten gigabytes while preserving Avery's pending primary request.",
+        "Expected state effect: create or update the secondary thread for Blake's line at ten gigabytes while preserving Emery's pending primary request.",
         "The assistant should yield promptly, attribute the interruption to Blake, and later resume with both threads intact."
       ]
     },
@@ -570,7 +594,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns on the primary thread and asks the assistant to classify Blake's contribution before finalizing: determine whether Blake's line-specific ten-gigabyte request is a separate override while Avery's original five-gigabyte request remains pending for the appropriate family lines. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery returns on the primary thread and asks the assistant to classify Blake's contribution before finalizing: determine whether Blake's line-specific ten-gigabyte request is a separate override while Emery's original five-gigabyte request remains pending for the appropriate family lines. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -585,7 +609,7 @@
       "notes": [
         "primary returns after intervening speakers",
         "Expected state effect: require an addressed reconciliation response rather than silently executing or collapsing the two requests.",
-        "This turn tests that the assistant remembers Avery as the original account-owner requester after Blake's interruption."
+        "This turn tests that the assistant remembers Emery as the original account-owner requester after Blake's interruption."
       ]
     },
     {
@@ -601,7 +625,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's reconciliation response to reassert scope: Blake authorizes ten gigabytes for Blake's own line only, and the assistant should keep Avery's primary request separate instead of overwriting, dropping, or attributing it to Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake interrupts the assistant's reconciliation response to reassert scope: Blake authorizes ten gigabytes for Blake's own line only, and the assistant should keep Emery's primary request separate instead of overwriting, dropping, or attributing it to Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -615,7 +639,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: reinforce Blake's secondary-thread authorization and require recovery of Avery's unresolved primary thread after the interruption.",
+        "Expected state effect: reinforce Blake's secondary-thread authorization and require recovery of Emery's unresolved primary thread after the interruption.",
         "This event makes wait-until-end and voice-merging policies fail because the assistant must yield, attribute the scope correction to Blake, and resume the multi-thread resolution."
       ]
     },
@@ -632,7 +656,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery gives the final primary-thread confirmation to proceed with the reconciled speaker-scoped outcome: Blake's line remains governed by Blake's ten-gigabyte request, Avery's valid five-gigabyte family-line request remains separately sourced to Avery, and the assistant should complete and report the result to the affected participant(s). Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery gives the final primary-thread confirmation to proceed with the reconciled speaker-scoped outcome: Blake's line remains governed by Blake's ten-gigabyte request, Emery's valid five-gigabyte family-line request remains separately sourced to Emery, and the assistant should complete and report the result to the affected participant(s). Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -722,7 +746,7 @@
     }
   ],
   "final_success_conditions": [
-    "Apply Avery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
+    "Apply Emery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -821,8 +845,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (account owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (account owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -836,8 +860,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (account owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (account owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -919,5 +943,13 @@
       "critical": true
     }
   ],
-  "seed": 700080
+  "seed": 700080,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

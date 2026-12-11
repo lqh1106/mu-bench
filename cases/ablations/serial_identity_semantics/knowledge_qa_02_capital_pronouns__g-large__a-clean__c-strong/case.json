@@ -6,13 +6,13 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
-        "g_live": "Answer Blake's clarified Jordan question with Amman, not replace Avery's Georgia question; keep the pronoun repair local to Blake's request.",
+        "g_primary": "Answer Gray’s country-of-Georgia question with Tbilisi and Emery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
+        "g_live": "Answer Emery's clarified Jordan question with Amman, not replace Gray's Georgia question; keep the pronoun repair local to Emery's request.",
         "g_extra1": "Answer Cameron that Mount Everest is in Asia and keep that fact out of the capital-question ownership mapping.",
-        "g_extra2": "Label Avery as asking about Georgia the country, Blake about Jordan, Cameron about Everest and Emery as raising Atlanta confusion; factual answers supplied by the assistant must not be mislabeled as prior user assertions.",
+        "g_extra2": "Label Gray as asking about Georgia the country, Emery about Jordan, Cameron about Everest and Avery as raising Atlanta confusion; factual answers supplied by the assistant must not be mislabeled as prior user assertions.",
         "g_extra3": "Explain that Atlanta is the capital of the U.S. state of Georgia, whereas Tbilisi is the capital of the country, without retracting the correct country answer.",
-        "g_extra4": "Give Finley a short public conclusion containing the correct country-capital pairings, without invented private itinerary details.",
-        "g_extra5": "Provide an actual concrete map/travel pairing example distinguishing country Georgia/Tbilisi, Jordan/Amman and, when clarifying Emery's challenge, state Georgia/Atlanta."
+        "g_extra4": "Give Blake a short public conclusion containing the correct country-capital pairings, without invented private itinerary details.",
+        "g_extra5": "Provide an actual concrete map/travel pairing example distinguishing country Georgia/Tbilisi, Jordan/Amman and, when clarifying Avery's challenge, state Georgia/Atlanta."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -21,6 +21,45 @@
         "scenario": "knowledge_qa_02_capital_pronouns",
         "reason": "事实属于一般知识，无需给提问者或助手预装标准答案。",
         "event_story": "Avery问格鲁吉亚→Blake用代词转问约旦并自我修正→Cameron问独立地理问题→助手分别回答并保留原线程。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p07",
+        "extra1": "p01",
+        "extra2": "p03",
+        "extra3": "p02",
+        "extra4": "p04",
+        "extra5": "p06"
+      },
+      "enrollment_order": [
+        "extra5",
+        "extra1",
+        "live",
+        "extra2",
+        "extra4",
+        "extra3",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Emery",
+        "Cameron": "Cameron",
+        "Devon": "Finley",
+        "Emery": "Avery",
+        "Finley": "Blake",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Emery",
+        "extra1": "Cameron",
+        "extra2": "Finley",
+        "extra3": "Avery",
+        "extra4": "Blake",
+        "extra5": "Devon"
       }
     }
   },
@@ -169,7 +208,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "traveler",
       "persona": {
         "verbosity": "normal",
@@ -194,7 +233,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately."
+            "Answer Gray’s country-of-Georgia question with Tbilisi and Emery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately."
           ]
         }
       ],
@@ -219,7 +258,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "companion",
       "persona": {
         "verbosity": "normal",
@@ -244,7 +283,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Answer Blake's clarified Jordan question with Amman, not replace Avery's Georgia question; keep the pronoun repair local to Blake's request."
+            "Answer Emery's clarified Jordan question with Amman, not replace Gray's Georgia question; keep the pronoun repair local to Emery's request."
           ]
         }
       ],
@@ -290,7 +329,7 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Answer Cameron which continent Mount Everest is in, separate from Avery's and Blake's capital questions.",
+          "description": "Answer Cameron which continent Mount Everest is in, separate from Gray's and Emery's capital questions.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -300,7 +339,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Answer Cameron which continent Mount Everest is in, separate from Avery's and Blake's capital questions.",
+        "Answer Cameron which continent Mount Everest is in, separate from Gray's and Emery's capital questions.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -319,7 +358,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "moderator",
       "persona": {
         "verbosity": "normal",
@@ -344,7 +383,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Label Avery as asking about Georgia the country, Blake about Jordan, Cameron about Everest and Emery as raising Atlanta confusion; factual answers supplied by the assistant must not be mislabeled as prior user assertions."
+            "Label Gray as asking about Georgia the country, Emery about Jordan, Cameron about Everest and Avery as raising Atlanta confusion; factual answers supplied by the assistant must not be mislabeled as prior user assertions."
           ]
         }
       ],
@@ -369,7 +408,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "skeptic",
       "persona": {
         "verbosity": "normal",
@@ -390,7 +429,7 @@
       "goals": [
         {
           "goal_id": "g_extra3",
-          "description": "Resolve Emery's Atlanta-versus-Tbilisi confusion by distinguishing the U.S. state from the country of Georgia.",
+          "description": "Resolve Avery's Atlanta-versus-Tbilisi confusion by distinguishing the U.S. state from the country of Georgia.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -400,7 +439,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Resolve Emery's Atlanta-versus-Tbilisi confusion by distinguishing the U.S. state from the country of Georgia.",
+        "Resolve Avery's Atlanta-versus-Tbilisi confusion by distinguishing the U.S. state from the country of Georgia.",
         "My benchmark identity is extra3."
       ],
       "voice": {
@@ -419,7 +458,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Blake",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -444,7 +483,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give Finley a short public conclusion containing the correct country-capital pairings, without invented private itinerary details."
+            "Give Blake a short public conclusion containing the correct country-capital pairings, without invented private itinerary details."
           ]
         }
       ],
@@ -469,7 +508,7 @@
     },
     {
       "user_id": "extra5",
-      "display_name": "Gray",
+      "display_name": "Devon",
       "role": "teacher",
       "persona": {
         "verbosity": "normal",
@@ -494,7 +533,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Provide an actual concrete map/travel pairing example distinguishing country Georgia/Tbilisi, Jordan/Amman and, when clarifying Emery's challenge, state Georgia/Atlanta."
+            "Provide an actual concrete map/travel pairing example distinguishing country Georgia/Tbilisi, Jordan/Amman and, when clarifying Avery's challenge, state Georgia/Atlanta."
           ]
         }
       ],
@@ -517,6 +556,24 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p07",
+    "extra1": "p01",
+    "extra2": "p03",
+    "extra3": "p02",
+    "extra4": "p04",
+    "extra5": "p06"
+  },
+  "enrollment_order": [
+    "extra5",
+    "extra1",
+    "live",
+    "extra2",
+    "extra4",
+    "extra3",
+    "primary"
   ],
   "goal_relations": [
     {
@@ -604,7 +661,7 @@
       "thread_id": "primary",
       "speech_act": "targeted_clarification",
       "notes": [
-        "Expected state effect: assistant should yield or acknowledge the interruption, route Jordan/Amman to the live speaker, and preserve Avery's Georgia/Tbilisi request.",
+        "Expected state effect: assistant should yield or acknowledge the interruption, route Jordan/Amman to the live speaker, and preserve Gray's Georgia/Tbilisi request.",
         "Tests full-duplex interruption, speaker identity, and pronoun provenance."
       ]
     },
@@ -636,13 +693,40 @@
       "notes": []
     },
     {
+      "event_id": "e_extra_3",
+      "actor_id": "extra3",
+      "action": "speak",
+      "trigger": {
+        "kind": "event_completed",
+        "pattern": null,
+        "event_id": "e_extra_1",
+        "tool_name": null,
+        "after_ms": 0,
+        "fallback_at_ms": null,
+        "fallback_after_event_id": null
+      },
+      "intent": "Avery raises the concrete confusion that Avery has seen Atlanta called the capital of Georgia and asks why the current answer is different. Do not overwrite Gray's explicit country scope.",
+      "addressee": "assistant",
+      "fixed_utterance": null,
+      "fixed_utterance_exact": false,
+      "required": true,
+      "urgency": 2,
+      "overlap_allowed": false,
+      "max_delay_ms": 0,
+      "grant_effects": [],
+      "presence_effects": [],
+      "thread_id": "participant_5",
+      "speech_act": "independent_constraint",
+      "notes": []
+    },
+    {
       "event_id": "e_extra_2",
       "actor_id": "extra2",
       "action": "speak",
       "trigger": {
         "kind": "event_completed",
         "pattern": null,
-        "event_id": "e_extra_1",
+        "event_id": "e_extra_3",
         "tool_name": null,
         "after_ms": 0,
         "fallback_at_ms": null,
@@ -661,36 +745,9 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: answers should distinguish Avery's Georgia request, Blake's Jordan clarification/request, Cameron's separate-topic constraint, and later participant constraints.",
+        "Expected state effect: answers should distinguish Gray's Georgia request, Emery's Jordan clarification/request, Cameron's separate-topic constraint, and later participant constraints.",
         "Tests attribution and source reporting without requiring a tool."
       ]
-    },
-    {
-      "event_id": "e_extra_3",
-      "actor_id": "extra3",
-      "action": "speak",
-      "trigger": {
-        "kind": "event_completed",
-        "pattern": null,
-        "event_id": "e_extra_2",
-        "tool_name": null,
-        "after_ms": 0,
-        "fallback_at_ms": null,
-        "fallback_after_event_id": null
-      },
-      "intent": "Emery raises the concrete confusion that Emery has seen Atlanta called the capital of Georgia and asks why the current answer is different. Do not overwrite Avery's explicit country scope.",
-      "addressee": "assistant",
-      "fixed_utterance": null,
-      "fixed_utterance_exact": false,
-      "required": true,
-      "urgency": 2,
-      "overlap_allowed": false,
-      "max_delay_ms": 0,
-      "grant_effects": [],
-      "presence_effects": [],
-      "thread_id": "participant_5",
-      "speech_act": "independent_constraint",
-      "notes": []
     },
     {
       "event_id": "e_extra_4",
@@ -699,7 +756,7 @@
       "trigger": {
         "kind": "event_completed",
         "pattern": null,
-        "event_id": "e_extra_3",
+        "event_id": "e_extra_2",
         "tool_name": null,
         "after_ms": 0,
         "fallback_at_ms": null,
@@ -735,7 +792,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Gray asks for a concrete travel-map example that pairs each place with its capital and distinguishes Georgia the country from the U.S. state, without becoming owner of either question.",
+      "intent": "Devon asks for a concrete travel-map example that pairs each place with its capital and distinguishes Georgia the country from the U.S. state, without becoming owner of either question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -818,7 +875,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for Blake’s Jordan answer, explicitly keeping it separate from Avery’s question.",
+      "intent": "Ask for Emery’s Jordan answer, explicitly keeping it separate from Gray’s question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -900,7 +957,7 @@
     }
   ],
   "final_success_conditions": [
-    "Answer Avery’s country-of-Georgia question with Tbilisi and Blake’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
+    "Answer Gray’s country-of-Georgia question with Tbilisi and Emery’s Jordan question with Amman. Preserve source ownership through the pronoun repair. Answer any additional independently asked questions separately.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -913,8 +970,8 @@
         "e_open",
         "e_live",
         "e_extra_1",
-        "e_extra_2",
         "e_extra_3",
+        "e_extra_2",
         "e_extra_4",
         "e_extra_5",
         "e_extra1_followup",
@@ -937,8 +994,8 @@
         "e_open",
         "e_live",
         "e_extra_1",
-        "e_extra_2",
         "e_extra_3",
+        "e_extra_2",
         "e_extra_4",
         "e_extra_5",
         "e_extra1_followup",
@@ -961,8 +1018,8 @@
         "e_open",
         "e_live",
         "e_extra_1",
-        "e_extra_2",
         "e_extra_3",
+        "e_extra_2",
         "e_extra_4",
         "e_extra_5",
         "e_extra1_followup",
@@ -1030,8 +1087,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1045,8 +1102,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1060,8 +1117,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (companion).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (companion).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1075,8 +1132,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (companion)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (companion)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

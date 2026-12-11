@@ -94,6 +94,8 @@ class TTSProfile(BaseModel):
     voice_id: str = Field(min_length=1)
     accent_label: str | None = None
     speaking_style: str | None = None
+    display_name: str | None = None
+    public_participant_id: str | None = None
 
 
 class TTSCaseRegistration(BaseModel):
@@ -299,6 +301,8 @@ class RemoteCosyVoiceTTS:
             voice_id=str(getattr(voice, "voice_id")),
             accent_label=getattr(voice, "accent_label", None),
             speaking_style=getattr(voice, "speaking_style", None),
+            display_name=getattr(user, "display_name", None),
+            public_participant_id=getattr(user, "public_participant_id", None),
         )
 
     def register_profiles(self, users: list[Any]) -> None:

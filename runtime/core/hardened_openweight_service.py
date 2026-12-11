@@ -19,6 +19,55 @@ import signal
 import sys
 import time
 import traceback
+
+_OOM_MARKERS = (
+    "outofmemoryerror",
+    "cuda out of memory",
+    "cudaerrormemoryallocation",
+    "cublas_status_alloc_failed",
+    "hip out of memory",
+    "oom-killed",
+)
+
+
+def _text_has_oom(text: str | None) -> bool:
+    if not text:
+        return False
+    low = str(text).lower()
+    return any(m in low for m in _OOM_MARKERS)
+
+
+def record_manager_error(manager: Any, exc: BaseException, tb_tail: list[str] | None = None) -> None:
+    err_type = type(exc).__name__
+    err_msg = str(exc)[:500]
+    combined = " ".join([err_type, err_msg] + list(tb_tail or []))
+    manager._last_error_type = err_type
+    manager._last_error = err_msg
+    if _text_has_oom(combined):
+        manager._cuda_oom_detected = True
+        manager._oom_count = int(getattr(manager, "_oom_count", 0)) + 1
+
+
+def record_manager_actor_exit(manager: Any, actor: Any) -> None:
+    code = getattr(actor.process, "exitcode", None)
+    if code is not None and code != 0:
+        manager._last_actor_exit_code = int(code)
+    last_err = getattr(actor, "last_error", None)
+    if last_err:
+        manager._last_error = str(last_err)[:500]
+    if code == -9 or _text_has_oom(str(last_err or "")):
+        manager._cuda_oom_detected = True
+        manager._oom_count = int(getattr(manager, "_oom_count", 0)) + 1
+
+
+def manager_health_diagnostics(manager: Any) -> dict[str, Any]:
+    return {
+        "cuda_oom_detected": bool(getattr(manager, "_cuda_oom_detected", False)),
+        "oom_count": int(getattr(manager, "_oom_count", 0)),
+        "last_error_type": getattr(manager, "_last_error_type", None),
+        "last_error": getattr(manager, "_last_error", None),
+        "last_actor_exit_code": getattr(manager, "_last_actor_exit_code", None),
+    }
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
@@ -133,6 +182,7 @@ def build_server(legacy, manager, *, host: str, port: int, token: str):
                     "actor_count": len(manager.actors),
                     "start_reservation_count": len(manager.starts),
                     "model_step_performed": False,
+                    **manager_health_diagnostics(manager),
                 },
             )
 
@@ -152,6 +202,8 @@ def build_server(legacy, manager, *, host: str, port: int, token: str):
                     raise legacy.SessionProtocolError("unknown endpoint")
                 self.reply(200, {"ok": True, "result": result})
             except Exception as exc:  # noqa: BLE001
+                tb_tail = traceback.format_exc().splitlines()[-12:]
+                record_manager_error(manager, exc, tb_tail)
                 manager.reap()
                 diagnostic = {
                     "ok": False,
@@ -201,6 +253,7 @@ def main() -> None:
                 for sid in dead:
                     actor = self.actors.pop(sid, None)
                     if actor is not None:
+                        record_manager_actor_exit(self, actor)
                         try:
                             actor.connection.close()
                         except Exception:

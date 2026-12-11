@@ -121,6 +121,13 @@ class LogicalTimeOpenAIAdapter(DiscreteTimeOpenAIAdapter):
         return {key: list(values) for key, values in self._pending_truncate_acks.items()}
 
     @property
+    def input_sample_rate(self) -> int:
+        return int(self.audio_format.sample_rate)
+
+    @property
+    def output_sample_rate(self) -> int:
+        return int(self.audio_format.sample_rate)
+
     def logical_clock_paused(self) -> bool:
         return self._paused
 
@@ -206,7 +213,15 @@ class LogicalTimeOpenAIAdapter(DiscreteTimeOpenAIAdapter):
             )
         effective_tick = self._tick_count if tick_number is None else tick_number
         self._current_logical_time_ms = int(effective_tick * self.tick_duration_ms)
-        result = super().run_tick(user_audio=user_audio, tick_number=tick_number)
+        orig_run = self._bg_loop.run_coroutine
+        def _aligned_run(coro, timeout=None):
+            eff = 120.0 if timeout is None else max(float(timeout), 120.0)
+            return orig_run(coro, timeout=eff)
+        self._bg_loop.run_coroutine = _aligned_run
+        try:
+            result = super().run_tick(user_audio=user_audio, tick_number=tick_number)
+        finally:
+            self._bg_loop.run_coroutine = orig_run
 
         # agent_audio_chunks excludes silence padding.  It is therefore the only
         # safe source for item-relative committed playback accounting.
@@ -646,6 +661,9 @@ class LogicalTimeOpenAIAdapter(DiscreteTimeOpenAIAdapter):
         tick_ms = int(result.bytes_per_tick / result.bytes_per_second * 1000)
         within_tick_ms = max(0, min(within_tick_ms, tick_ms))
         byte_limit = int(within_tick_ms * result.bytes_per_second / 1000)
+        sample_width = getattr(self.audio_format, "bytes_per_sample", 1)
+        if sample_width > 1:
+            byte_limit -= byte_limit % sample_width
 
         original = list(result.agent_audio_chunks)
         buffered = list(self._buffered_agent_audio)

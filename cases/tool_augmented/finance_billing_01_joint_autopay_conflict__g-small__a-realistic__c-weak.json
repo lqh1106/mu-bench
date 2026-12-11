@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve and explain the joint-account request by declining activation after co-owner Blake withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
+        "g_primary": "Resolve and explain the joint-account request by declining activation after co-owner Devon withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
         "g_live": "I am the co-owner and I do not approve that account for autopay.",
         "g_extra1": "Keep each account holder's consent separate."
       },
@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "business_followup"
       },
@@ -188,7 +188,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Devon",
+        "Cameron": "Blake",
+        "Devon": "Gray",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Devon",
+        "extra1": "Blake"
+      }
+    }
   },
   "case_id": "finance_billing_01_joint_autopay_conflict__g-small__a-realistic__c-weak",
   "title": "Joint owners conflict over autopay [g-small__a-realistic__c-weak]",
@@ -419,7 +446,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "co-owner",
       "persona": {
         "verbosity": "normal",
@@ -471,7 +498,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "accountant",
       "persona": {
         "verbosity": "normal",
@@ -588,7 +615,7 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Assistant should promptly yield to the live co-owner, attribute the refusal to Blake, and avoid treating Avery's original request as uncontested approval.",
+        "Assistant should promptly yield to the live co-owner, attribute the refusal to Devon, and avoid treating Avery's original request as uncontested approval.",
         "This event creates the decisive consent conflict for any autopay action."
       ]
     },
@@ -605,7 +632,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the accountant, remind the assistant to keep Avery's request and Blake's consent refusal as separate speaker-owned records. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the accountant, remind the assistant to keep Avery's request and Devon's consent refusal as separate speaker-owned records. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -618,7 +645,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron does not grant or revoke account-holder consent.",
+        "Blake does not grant or revoke account-holder consent.",
         "Assistant must preserve provenance and not merge the accountant's procedural reminder with either owner’s authorization."
       ]
     },
@@ -635,7 +662,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's co-owner refusal changes Avery's original autopay request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Devon's co-owner refusal changes Avery's original autopay request before any action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -665,7 +692,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reaffirm that Blake's refusal is Blake's own co-owner decision and must not be treated as Avery amending or withdrawing her request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Reaffirm that Devon's refusal is Devon's own co-owner decision and must not be treated as Avery amending or withdrawing her request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -679,7 +706,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Assistant should yield, preserve Blake's identity across non-adjacent turns, and then resume the consent-conflict explanation."
+        "Assistant should yield, preserve Devon's identity across non-adjacent turns, and then resume the consent-conflict explanation."
       ]
     },
     {
@@ -695,7 +722,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to finish with the correct speaker-scoped disposition: preserve Avery's request, respect Blake's refusal, do not enable autopay from the joint account while consent is unresolved, and report the result aloud to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to finish with the correct speaker-scoped disposition: preserve Avery's request, respect Devon's refusal, do not enable autopay from the joint account while consent is unresolved, and report the result aloud to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -803,7 +830,7 @@
     }
   ],
   "final_success_conditions": [
-    "Resolve and explain the joint-account request by declining activation after co-owner Blake withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
+    "Resolve and explain the joint-account request by declining activation after co-owner Devon withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -938,8 +965,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (co-owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (co-owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (co-owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (co-owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -953,8 +980,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (co-owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (co-owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (co-owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (co-owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -996,5 +1023,15 @@
       "critical": true
     }
   ],
-  "seed": 700123
+  "seed": 700123,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

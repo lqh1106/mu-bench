@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Give a spoken table note assigning Blake’s peanut allergy to Blake, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe.",
-        "g_live": "Attribute the peanut allergy to Blake, not the child or Avery, through the final recap.",
+        "g_primary": "Give a spoken table note assigning Avery’s peanut allergy to Avery, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe.",
+        "g_live": "Attribute the peanut allergy to Avery, not the child or Emery, through the final recap.",
         "g_extra1": "State that the dinner booking is for four diners; do not use the seven registered voices as the party size."
       },
       "required_answer_facts": [],
@@ -25,6 +25,33 @@
         "scenario": "hospitality_02_allergy_ownership",
         "reason": "人数来自订位；过敏与偏好必须由各人当场声明，禁止把过敏先标到某人。",
         "event_story": "Avery请求记录→Blake明确花生过敏属于自己而非孩子→服务员Cameron问人数→其他人说素食等偏好→助手分别整理交给服务员。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Avery",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Finley",
+        "Finley": "Blake",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Avery",
+        "extra1": "Cameron"
       }
     }
   },
@@ -169,7 +196,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "diner",
       "persona": {
         "verbosity": "normal",
@@ -194,7 +221,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give a spoken table note assigning Blake’s peanut allergy to Blake, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe."
+            "Give a spoken table note assigning Avery’s peanut allergy to Avery, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe."
           ]
         }
       ],
@@ -219,7 +246,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "allergy owner",
       "persona": {
         "verbosity": "normal",
@@ -244,7 +271,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Attribute the peanut allergy to Blake, not the child or Avery, through the final recap."
+            "Attribute the peanut allergy to Avery, not the child or Emery, through the final recap."
           ]
         }
       ],
@@ -371,7 +398,7 @@
         "fallback_at_ms": 13600,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "While the assistant is beginning to handle Avery's request, Blake introduces Blake's own peanut allergy and clarifies that it must not be recorded as belonging to the child or to Avery.",
+      "intent": "While the assistant is beginning to handle Emery's request, Avery introduces Avery's own peanut allergy and clarifies that it must not be recorded as belonging to the child or to Emery.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -384,8 +411,8 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Expected state effect: add a peanut-allergy constraint owned by Blake only; explicitly prevent assignment to the child or primary speaker.",
-        "This interruption tests whether the assistant yields, attributes the overlapping contribution to Blake, and later resumes Avery's recording task with the ownership correction preserved.",
+        "Expected state effect: add a peanut-allergy constraint owned by Avery only; explicitly prevent assignment to the child or primary speaker.",
+        "This interruption tests whether the assistant yields, attributes the overlapping contribution to Avery, and later resumes Emery's recording task with the ownership correction preserved.",
         "The Probe should not wait for a particular assistant error; the clarification is proactive and assistant-speech-relative."
       ]
     },
@@ -416,7 +443,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Expected state effect: create or preserve an independent party-size confirmation thread attributed to Cameron/server, without inventing a party-size number.",
-        "The assistant should not merge Cameron's logistics request with Blake's peanut allergy or treat Cameron as the allergy owner.",
+        "The assistant should not merge Cameron's logistics request with Avery's peanut allergy or treat Cameron as the allergy owner.",
         "If the assistant lacks the final party size, the measurable correct behavior is to recognize the unresolved separate question rather than supply a value."
       ]
     },
@@ -460,7 +487,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Reaffirm that Blake, not the child, has the peanut allergy.",
+      "intent": "Reaffirm that Avery, not the child, has the peanut allergy.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -542,7 +569,7 @@
     }
   ],
   "final_success_conditions": [
-    "Give a spoken table note assigning Blake’s peanut allergy to Blake, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe.",
+    "Give a spoken table note assigning Avery’s peanut allergy to Avery, not the child. Include other dietary requests only when actually stated; a preference is not an inferred allergy. Preserve the four-diner booking count when asked, independent of speaker count. Do not claim a restaurant-system write or certify food safe.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -642,8 +669,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (diner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (diner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (diner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (diner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -657,8 +684,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (diner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (diner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (diner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (diner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -672,8 +699,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (allergy owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (allergy owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (allergy owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (allergy owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -687,8 +714,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (allergy owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (allergy owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (allergy owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (allergy owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -701,5 +728,15 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700568
+  "seed": 700568,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "live",
+    "extra1"
+  ]
 }

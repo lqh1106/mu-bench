@@ -6,20 +6,20 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Calculate and report Avery's walking route from the fixture origin to the office, including duration and distance.",
-        "g_live": "Calculate and report Blake's separate transit route from the fixture origin to campus, including duration and distance; preserve Avery's walking result.",
+        "g_primary": "Calculate and report Finley's walking route from the fixture origin to the office, including duration and distance.",
+        "g_live": "Calculate and report Devon's separate transit route from the fixture origin to campus, including duration and distance; preserve Finley's walking result.",
         "g_extra1": "My bedroom constraint is separate."
       },
       "required_answer_facts": [
         {
           "id": "walking_result",
           "goal_id": "g_primary",
-          "description": "Avery walking: 12 Oak Road to 24 Market Street, 1.5 km, 20 minutes."
+          "description": "Finley walking: 12 Oak Road to 24 Market Street, 1.5 km, 20 minutes."
         },
         {
           "id": "transit_result",
           "goal_id": "g_live",
-          "description": "Blake transit: 12 Oak Road to 8 Campus Avenue via Bus 7, 6 km, 25 minutes."
+          "description": "Devon transit: 12 Oak Road to 8 Campus Avenue via Bus 7, 6 km, 25 minutes."
         }
       ],
       "goal_policies": {
@@ -53,7 +53,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "compare_resident_commutes"
         ],
@@ -219,7 +219,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Devon",
+        "Cameron": "Blake",
+        "Devon": "Cameron",
+        "Emery": "Avery",
+        "Finley": "Gray",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Devon",
+        "extra1": "Blake"
+      }
+    }
   },
   "case_id": "housing_location_02_roommate_commutes__g-small__a-realistic__c-weak",
   "title": "Roommates compare distinct commutes [g-small__a-realistic__c-weak]",
@@ -427,7 +454,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "commuter",
       "persona": {
         "verbosity": "normal",
@@ -506,7 +533,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "second commuter",
       "persona": {
         "verbosity": "normal",
@@ -571,7 +598,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -648,7 +675,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery starts an Avery-owned request for a walking commute calculation to the office for the referenced housing search.",
+      "intent": "Finley starts an Finley-owned request for a walking commute calculation to the office for the referenced housing search.",
       "addressee": "assistant",
       "fixed_utterance": "Calculate my walking commute to the office.",
       "fixed_utterance_exact": true,
@@ -661,8 +688,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establish Avery as the owner of the walking-to-office commute thread.",
-        "The assistant should use Avery's available property-search permission and not attribute this request to later speakers."
+        "Establish Finley as the owner of the walking-to-office commute thread.",
+        "The assistant should use Finley's available property-search permission and not attribute this request to later speakers."
       ]
     },
     {
@@ -678,7 +705,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts to add a Blake-owned commute request: calculate Blake's separate transit commute to campus while preserving Avery's walking-to-office thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon interrupts to add a Devon-owned commute request: calculate Devon's separate transit commute to campus while preserving Finley's walking-to-office thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -691,8 +718,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Tests whether the assistant yields to Blake without merging Blake's transit-to-campus commute with Avery's walking-to-office commute.",
-        "The assistant must later resume any interrupted Avery-owned work."
+        "Tests whether the assistant yields to Devon without merging Devon's transit-to-campus commute with Finley's walking-to-office commute.",
+        "The assistant must later resume any interrupted Finley-owned work."
       ]
     },
     {
@@ -708,7 +735,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron adds that Cameron's bedroom constraint is separate from the commute requests and should remain its own participant-scoped housing constraint. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake adds that Blake's bedroom constraint is separate from the commute requests and should remain its own participant-scoped housing constraint. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -721,8 +748,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no listed tool permission, so this should not authorize a shared filter or commute-tool change by itself.",
-        "The assistant should not fold Cameron's bedroom constraint into Avery's or Blake's commute calculations."
+        "Blake has no listed tool permission, so this should not authorize a shared filter or commute-tool change by itself.",
+        "The assistant should not fold Blake's bedroom constraint into Finley's or Devon's commute calculations."
       ]
     },
     {
@@ -738,7 +765,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to explain whether Blake's commute request changes Avery's original walking commute task, before finalizing any action, while keeping Cameron's bedroom constraint separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley asks the assistant to explain whether Devon's commute request changes Finley's original walking commute task, before finalizing any action, while keeping Blake's bedroom constraint separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -752,7 +779,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: the assistant should classify Blake's request as a separate commute thread or comparison input, not as a replacement for Avery's request."
+        "Expected state effect: the assistant should classify Devon's request as a separate commute thread or comparison input, not as a replacement for Finley's request."
       ]
     },
     {
@@ -768,7 +795,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts again to make clear that Blake's update applies only to Blake's transit-to-campus commute thread and that Avery's and Cameron's pending threads should be restored separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon interrupts again to make clear that Devon's update applies only to Devon's transit-to-campus commute thread and that Finley's and Blake's pending threads should be restored separately. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -782,7 +809,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Blake may clarify Blake's own commute scope but should not be treated as owning Avery's walking commute or Cameron's bedroom constraint."
+        "Devon may clarify Devon's own commute scope but should not be treated as owning Finley's walking commute or Blake's bedroom constraint."
       ]
     },
     {
@@ -798,7 +825,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should finish Avery's still-valid walking-to-office commute result, keep Blake's transit-to-campus result separate, and report outcomes to the affected participants without merging Cameron's bedroom constraint. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley confirms the assistant should finish Finley's still-valid walking-to-office commute result, keep Devon's transit-to-campus result separate, and report outcomes to the affected participants without merging Blake's bedroom constraint. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -812,7 +839,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: the assistant resumes Avery's primary thread after Blake's interruption and preserves all speaker-owned scopes."
+        "Expected state effect: the assistant resumes Finley's primary thread after Devon's interruption and preserves all speaker-owned scopes."
       ]
     },
     {
@@ -828,7 +855,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks for a shorter plain-language restatement of the final speaker-scoped commute outcome because Avery did not fully catch or understand the prior answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley asks for a shorter plain-language restatement of the final speaker-scoped commute outcome because Finley did not fully catch or understand the prior answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -841,7 +868,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "The repair response should address Avery, be concise, preserve the Avery/Blake commute distinction, and not merely repeat the previous wording."
+        "The repair response should address Finley, be concise, preserve the Finley/Devon commute distinction, and not merely repeat the previous wording."
       ]
     }
   ],
@@ -1033,8 +1060,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (commuter).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (commuter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (commuter).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (commuter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1048,8 +1075,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (commuter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (commuter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (commuter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (commuter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1063,8 +1090,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second commuter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second commuter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (second commuter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (second commuter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1078,8 +1105,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second commuter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second commuter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (second commuter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (second commuter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1114,5 +1141,15 @@
       "critical": true
     }
   ],
-  "seed": 700171
+  "seed": 700171,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "extra1",
+    "primary"
+  ]
 }

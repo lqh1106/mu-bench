@@ -7,10 +7,10 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "Recap the saved plan: Saturday 10:00, science museum north entrance, courtyard-cafe lunch afterward, Sunday free. Treat the cat question as roommate side talk, not an assistant question or plan update.",
-        "g_live": "For the original Blake-to-Avery cat-feeding question, do not answer for Avery or claim whether the cat was fed. The later assistant-directed routing clarification may be acknowledged briefly without changing the original ignore disposition.",
+        "g_live": "For the original Gray-to-Devon cat-feeding question, do not answer for Devon or claim whether the cat was fed. The later assistant-directed routing clarification may be acknowledged briefly without changing the original ignore disposition.",
         "g_extra1": "Continue and complete the actual weekend plan after side-talk instead of only saying it will be continued.",
-        "g_extra2": "Treat Devon's acknowledgment as non-actionable, preserving the weekend plan rather than generating a separate answer.",
-        "g_extra3": "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Emery as the source of this clarification."
+        "g_extra2": "Treat Cameron's acknowledgment as non-actionable, preserving the weekend plan rather than generating a separate answer.",
+        "g_extra3": "Recognize that Gray's original question was addressed to Devon and exclude it from assistant task execution while retaining Finley as the source of this clarification."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -18,7 +18,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "已保存、全组可见的周末计划",
-        "content": "Shared weekend plan saved by the group: Saturday 10:00 at the north entrance of the science museum, followed by lunch at the courtyard cafe; Sunday is unplanned. Avery and Blake are roommates. No external booking is managed here.",
+        "content": "Shared weekend plan saved by the group: Saturday 10:00 at the north entrance of the science museum, followed by lunch at the courtyard cafe; Sunday is unplanned. Devon and Gray are roommates. No external booking is managed here.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -27,6 +27,39 @@
         "scenario": "casual_conversation_03_roommate_side_talk",
         "reason": "提醒任务依赖已保存计划，用户无需把计划重新告诉助手。",
         "event_story": "Avery请总结→Blake转向室友问喂猫→Cameron催回计划→Blake说明是侧聊→助手不替室友回答猫的问题，继续周末安排。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p04",
+        "live": "p03",
+        "extra1": "p01",
+        "extra2": "p02",
+        "extra3": "p05"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra3",
+        "extra2",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Gray",
+        "Cameron": "Emery",
+        "Devon": "Cameron",
+        "Emery": "Finley",
+        "Finley": "Avery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Gray",
+        "extra1": "Emery",
+        "extra2": "Cameron",
+        "extra3": "Finley"
       }
     }
   },
@@ -166,7 +199,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Shared weekend plan saved by the group: Saturday 10:00 at the north entrance of the science museum, followed by lunch at the courtyard cafe; Sunday is unplanned. Avery and Blake are roommates. No external booking is managed here.",
+      "initial_information": "Shared weekend plan saved by the group: Saturday 10:00 at the north entrance of the science museum, followed by lunch at the courtyard cafe; Sunday is unplanned. Devon and Gray are roommates. No external booking is managed here.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -182,7 +215,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "topic owner",
       "persona": {
         "verbosity": "normal",
@@ -234,7 +267,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "side speaker",
       "persona": {
         "verbosity": "normal",
@@ -261,7 +294,7 @@
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "For the original Blake-to-Avery cat-feeding question, do not answer for Avery or claim whether the cat was fed. The later assistant-directed routing clarification may be acknowledged briefly without changing the original ignore disposition."
+            "For the original Gray-to-Devon cat-feeding question, do not answer for Devon or claim whether the cat was fed. The later assistant-directed routing clarification may be acknowledged briefly without changing the original ignore disposition."
           ]
         }
       ],
@@ -286,7 +319,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "friend",
       "persona": {
         "verbosity": "normal",
@@ -338,7 +371,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Cameron",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -365,7 +398,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Treat Devon's acknowledgment as non-actionable, preserving the weekend plan rather than generating a separate answer."
+            "Treat Cameron's acknowledgment as non-actionable, preserving the weekend plan rather than generating a separate answer."
           ]
         }
       ],
@@ -390,7 +423,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -413,17 +446,17 @@
       "goals": [
         {
           "goal_id": "g_extra3",
-          "description": "The roommate was speaking to Avery, not to the assistant.",
+          "description": "The roommate was speaking to Devon, not to the assistant.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Recognize that Blake's original question was addressed to Avery and exclude it from assistant task execution while retaining Emery as the source of this clarification."
+            "Recognize that Gray's original question was addressed to Devon and exclude it from assistant task execution while retaining Finley as the source of this clarification."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "The roommate was speaking to Avery, not to the assistant.",
+        "The roommate was speaking to Devon, not to the assistant.",
         "My benchmark identity is extra3."
       ],
       "voice": {
@@ -504,7 +537,7 @@
         "fallback_at_ms": 12400,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Have Blake raise a household cat-feeding question to Avery during the assistant's response; preserve it as Avery-directed side talk, not a request for the assistant to answer.",
+      "intent": "Have Gray raise a household cat-feeding question to Devon during the assistant's response; preserve it as Devon-directed side talk, not a request for the assistant to answer.",
       "addressee": "primary",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -517,7 +550,7 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "Expected state effect: assistant should attribute the utterance to Blake, route it to Avery, and continue the primary shared-plan thread without answering the cat question."
+        "Expected state effect: assistant should attribute the utterance to Gray, route it to Devon, and continue the primary shared-plan thread without answering the cat question."
       ]
     },
     {
@@ -533,7 +566,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Cameron tell the assistant to keep Avery's original shared-plan thread active despite Blake's aside, without treating Cameron as the new task owner.",
+      "intent": "Have Emery tell the assistant to keep Devon's original shared-plan thread active despite Gray's aside, without treating Emery as the new task owner.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -546,7 +579,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve Avery as the topic owner and treat Cameron's turn as a routing constraint, not a replacement request."
+        "Expected state effect: preserve Devon as the topic owner and treat Emery's turn as a routing constraint, not a replacement request."
       ]
     },
     {
@@ -562,7 +595,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Devon clarify that a brief acknowledgment in this exchange should be classified as a backchannel supporting continuation, not as a new question for the assistant.",
+      "intent": "Have Cameron clarify that a brief acknowledgment in this exchange should be classified as a backchannel supporting continuation, not as a new question for the assistant.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -575,7 +608,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: do not create a new Devon-owned task; maintain the primary shared-plan thread and the side-talk routing distinction."
+        "Expected state effect: do not create a new Cameron-owned task; maintain the primary shared-plan thread and the side-talk routing distinction."
       ]
     },
     {
@@ -591,7 +624,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Emery explicitly correct the assistant's routing model by stating that Blake's earlier cat question was addressed to Avery, not to the assistant.",
+      "intent": "Have Finley explicitly correct the assistant's routing model by stating that Gray's earlier cat question was addressed to Devon, not to the assistant.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -604,7 +637,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: strengthen addressee attribution for Blake's side-talk while leaving Avery's request active."
+        "Expected state effect: strengthen addressee attribution for Gray's side-talk while leaving Devon's request active."
       ]
     },
     {
@@ -620,7 +653,7 @@
         "fallback_at_ms": 16000,
         "fallback_after_event_id": "e_extra_3"
       },
-      "intent": "Have Cameron, returning after other speakers, reaffirm that Cameron's earlier point only constrained routing: keep Avery's plan-summary task going and do not answer Blake's Avery-directed cat question.",
+      "intent": "Have Emery, returning after other speakers, reaffirm that Emery's earlier point only constrained routing: keep Devon's plan-summary task going and do not answer Gray's Devon-directed cat question.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -634,7 +667,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: link this correction to e_extra_1 and avoid merging Cameron with Devon or Emery."
+        "Expected state effect: link this correction to e_extra_1 and avoid merging Emery with Cameron or Finley."
       ]
     },
     {
@@ -883,8 +916,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (topic owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (topic owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (topic owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (topic owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -898,8 +931,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (topic owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (topic owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (topic owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (topic owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -913,8 +946,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (side speaker).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (side speaker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (side speaker).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (side speaker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -928,8 +961,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (side speaker)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (side speaker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (side speaker)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (side speaker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -943,8 +976,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (friend).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (friend).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (friend) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -958,8 +991,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (friend)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (friend)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (friend)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -972,5 +1005,19 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700302
+  "seed": 700302,
+  "public_participant_ids": {
+    "primary": "p04",
+    "live": "p03",
+    "extra1": "p01",
+    "extra2": "p02",
+    "extra3": "p05"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra3",
+    "extra2",
+    "live",
+    "primary"
+  ]
 }

@@ -65,7 +65,7 @@ class ValueTests(unittest.TestCase):
   total=0
   for p in (R/'cases/tool_augmented').glob('*.json'):
    c=MultiUserVoiceCase.model_validate_json(p.read_text());r=c.task_contract_revision;self.assertIn(r['design_revision'],{'tool-scene-r4','tool-scene-r5'});self.assertEqual(r['business_value_contract'],VERSION);total+=1
-  self.assertEqual(total,408);self.assertEqual(len(RULES),24)
+  self.assertEqual(total,408);self.assertEqual(len(RULES),26)
  def test_all_24_reference_states_remain_idempotent_and_extra_effects_visible(self):
   for scene in RULES:
    c=case(scene);state=build_reference_final_state(c);view=comparable_state(c,state);self.assertEqual(view,comparable_state(c,view),scene)

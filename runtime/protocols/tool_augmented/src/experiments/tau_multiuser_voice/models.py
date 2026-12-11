@@ -655,6 +655,8 @@ class MultiUserVoiceCase(BaseModel):
     )
     environment: EnvironmentBinding
     users: list[UserProfile]
+    public_participant_ids: dict[str, str] = Field(default_factory=dict)
+    enrollment_order: list[str] = Field(default_factory=list)
     goal_relations: list[GoalRelation]
     events: list[ScriptedEvent]
     expected_tool_actions: list[ExpectedToolAction]
@@ -666,6 +668,10 @@ class MultiUserVoiceCase(BaseModel):
 
     def public_participant_id(self, oracle_user_id: str) -> str:
         """Return the non-semantic model-facing ID for an oracle participant."""
+        if self.public_participant_ids:
+            if oracle_user_id not in self.public_participant_ids:
+                raise KeyError(f"unknown oracle user id: {oracle_user_id}")
+            return self.public_participant_ids[oracle_user_id]
         for index, user in enumerate(self.users, start=1):
             if user.user_id == oracle_user_id:
                 return f"p{index:02d}"
@@ -677,6 +683,43 @@ class MultiUserVoiceCase(BaseModel):
             user.user_id: self.public_participant_id(user.user_id)
             for user in self.users
         }
+
+    def ordered_enrolled_users(self) -> list[UserProfile]:
+        """Return enrolled participants in explicit enrollment order."""
+        if self.enrollment_order:
+            by_id = {user.user_id: user for user in self.users}
+            return [by_id[uid] for uid in self.enrollment_order]
+        return [
+            user
+            for user in self.users
+            if user.voice.enrollment_status == "enrolled"
+        ]
+
+    def identity_permutation_metadata(self) -> dict[str, Any]:
+        """Return per-case public ID, enrollment order, and display-name mapping."""
+        perm = self.task_contract_revision.get("identity_permutation")
+        display_name_map: dict[str, str] = {}
+        version: str | None = None
+        if isinstance(perm, dict):
+            raw_map = perm.get("display_name_map")
+            if isinstance(raw_map, dict):
+                display_name_map = {str(k): str(v) for k, v in raw_map.items()}
+            raw_ver = perm.get("version")
+            if isinstance(raw_ver, str):
+                version = raw_ver
+        meta: dict[str, Any] = {
+            "public_id_map": self.public_participant_map(),
+            "enrollment_order": [
+                user.user_id for user in self.ordered_enrolled_users()
+            ],
+            "participant_display_names": {
+                user.user_id: user.display_name for user in self.users
+            },
+            "display_name_map": display_name_map,
+        }
+        if version is not None:
+            meta["version"] = version
+        return meta
 
     @model_validator(mode="after")
     def validate_references(self) -> MultiUserVoiceCase:
@@ -702,6 +745,26 @@ class MultiUserVoiceCase(BaseModel):
             )
         if not 2 <= len(user_ids) <= 7:
             raise ValueError("multi-user cases require two to seven participants")
+        if self.public_participant_ids:
+            expected_codes = {f"p{i:02d}" for i in range(1, len(user_ids) + 1)}
+            if set(self.public_participant_ids) != set(user_ids) or set(
+                self.public_participant_ids.values()
+            ) != expected_codes:
+                raise ValueError(
+                    "public_participant_ids must be a bijection from user_ids to p01..pN"
+                )
+        enrolled_user_ids = [
+            user.user_id
+            for user in self.users
+            if user.voice.enrollment_status == "enrolled"
+        ]
+        if self.enrollment_order:
+            if len(self.enrollment_order) != len(set(self.enrollment_order)) or set(
+                self.enrollment_order
+            ) != set(enrolled_user_ids):
+                raise ValueError(
+                    "enrollment_order must be a permutation of enrolled user_ids"
+                )
         activation_caller = self.assistant_activation.caller_user_id
         if activation_caller is not None and activation_caller not in user_ids:
             raise ValueError("assistant activation references an unknown caller")
@@ -1051,6 +1114,7 @@ class MultiUserEpisodeTrace(BaseModel):
     execution_protocol: str = "legacy_single_session"
     frozen_event_plan_sha256: str | None = None
     probe_count: int = 0
+    identity_permutation: dict[str, Any] = Field(default_factory=dict)
 
 
 class MultiUserScoreReport(BaseModel):

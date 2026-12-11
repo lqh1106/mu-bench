@@ -38,7 +38,8 @@ def run_case(
         VOICE_PIPELINE_VERSION,
         WEAK_COMPREHENSION_SCHEDULE_VERSION,
     )
-    from tau2.data_model.audio import TELEPHONY_AUDIO_FORMAT
+    from tau2.data_model.audio import AudioEncoding, AudioFormat, TELEPHONY_AUDIO_FORMAT
+    wideband_24k_pcm = AudioFormat(encoding=AudioEncoding.PCM_S16LE, sample_rate=24000)
 
     case = with_enrollment_transport(
         CaseCatalog.get(case_id), args.enrollment_transport
@@ -222,6 +223,8 @@ def run_case(
     trace.execution_protocol = PROTOCOL_VERSION
     trace.frozen_event_plan_sha256 = None
     trace.probe_count = 0
+    identity_perm = case.identity_permutation_metadata()
+    trace.identity_permutation = identity_perm
     if prior_partial_dir is not None:
         # A partial trace cannot restore the SUT's hidden KV/cache state. It
         # can restore accepted private user-planner turns and provide
@@ -341,6 +344,14 @@ def run_case(
             realtime_url=values["REALTIME_SEEDUPLEX_URL"], tick_duration_ms=simulator.tick_ms,
             voice=getattr(args, "seeduplex_voice", "zh_female_vv_jupiter_bigtts"),
             proxy=os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY"))
+    elif realtime_provider == "qwen_audio_live":
+        from experiments.mu_bench.logical_time.qwen_audio_live_adapter import make_qwen_audio_live_logical_adapter
+        adapter = make_qwen_audio_live_logical_adapter(
+            key=values["REALTIME_QWEN_AUDIO_LIVE_KEY"], model=args.realtime_model, bridge=bridge,
+            realtime_url=values["REALTIME_QWEN_AUDIO_LIVE_URL"], tick_duration_ms=simulator.tick_ms,
+            voice=getattr(args, "qwen_voice", "zhixia"),
+            frontend_model=getattr(args, "qwen_frontend_model", "qwen-audio-4.0-realtime-preview"),
+            proxy=os.environ.get("https_proxy") or os.environ.get("HTTPS_PROXY"))
     elif realtime_provider == "gemini":
         from experiments.mu_bench.logical_time.gemini_adapter import make_gemini_logical_adapter
         adapter = make_gemini_logical_adapter(
@@ -352,12 +363,12 @@ def run_case(
         adapter = make_grok_logical_adapter(
             realtime_url=values["REALTIME_GROK_URL"], realtime_key=values["REALTIME_GROK_KEY"],
             model=args.realtime_model, tick_duration_ms=simulator.tick_ms,
-            audio_format=TELEPHONY_AUDIO_FORMAT, bridge=bridge)
+            audio_format=wideband_24k_pcm, bridge=bridge)
 
     else:
         from experiments.mu_bench.logical_time.openai_adapter import make_logical_adapter
         adapter = make_logical_adapter(agent_module, tick_duration_ms=simulator.tick_ms,
-                                      audio_format=TELEPHONY_AUDIO_FORMAT)
+                                      audio_format=wideband_24k_pcm)
     adapter.connect(system_prompt, tools, modality="audio")
     # Supervisor kills use SIGTERM on the process group. Release the
     # max_sessions=1 worker slot before the interpreter exits.
@@ -391,22 +402,86 @@ def run_case(
             adapter.disconnect()
         raise
 
-    converter = ULAWConverter()
+    class WidebandPCMResampler:
+        """Stateful anti-aliased polyphase PCM16 resampler (zero-copy when src==dst)."""
+        def __init__(self, src_rate: int, dst_rate: int) -> None:
+            self.src_rate = int(src_rate)
+            self.dst_rate = int(dst_rate)
+            self._tail = None
+            if self.src_rate != self.dst_rate:
+                import math as _m
+                g = _m.gcd(self.src_rate, self.dst_rate)
+                self._up = self.dst_rate // g
+                self._down = self.src_rate // g
+
+        def convert(self, pcm_s16le: bytes, expected_bytes: int) -> bytes:
+            if self.src_rate == self.dst_rate:
+                return pcm_s16le[:expected_bytes].ljust(expected_bytes, b"\x00")
+            import numpy as _np
+            from scipy.signal import resample_poly as _rpoly
+            cur = _np.frombuffer(pcm_s16le, dtype=_np.int16).astype(_np.float64)
+            pad_in = 32
+            prev = _np.zeros(pad_in, dtype=_np.float64) if self._tail is None else self._tail
+            self._tail = cur[-pad_in:].copy() if len(cur) >= pad_in else _np.pad(cur, (pad_in - len(cur), 0))
+            buf = _np.concatenate([prev, cur])
+            out = _rpoly(buf, self._up, self._down, padtype="line")
+            drop = int(round(pad_in * self.dst_rate / self.src_rate))
+            need = expected_bytes // 2
+            sliced = out[drop:drop + need]
+            if len(sliced) < need:
+                sliced = _np.pad(sliced, (0, need - len(sliced)))
+            return _np.clip(_np.rint(sliced), -32768, 32767).astype("<i2").tobytes()
+
+    def _resample_pcm16_track(pcm_bytes: bytes, src_rate: int, dst_rate: int) -> bytes:
+        if src_rate == dst_rate or not pcm_bytes:
+            return pcm_bytes
+        import math as _m, numpy as _np
+        from scipy.signal import resample_poly as _rpoly
+        g = _m.gcd(int(src_rate), int(dst_rate))
+        arr = _np.frombuffer(pcm_bytes, dtype=_np.int16).astype(_np.float64)
+        out = _rpoly(arr, int(dst_rate) // g, int(src_rate) // g, padtype="line")
+        return _np.clip(_np.rint(out), -32768, 32767).astype("<i2").tobytes()
+
+    audio_pcm_transport = bool(
+        pcm_transport
+        or (getattr(adapter, "audio_format", None) is not None and adapter.audio_format.encoding.is_linear_pcm)
+    )
+    adapter_input_rate = int(getattr(adapter, "input_sample_rate", tts.sample_rate))
+    input_bytes_per_tick = (
+        adapter_input_rate * 2 * simulator.tick_ms // 1000
+        if audio_pcm_transport
+        else adapter.bytes_per_tick
+    )
+    converter = (
+        WidebandPCMResampler(tts.sample_rate, adapter_input_rate)
+        if audio_pcm_transport
+        else ULAWConverter()
+    )
     user_ulaw_ticks: list[bytes] = []
     agent_ulaw_ticks: list[bytes] = []
-    user_recording_rate = tts.sample_rate if pcm_transport else 8000
-    assistant_recording_rate = adapter.output_sample_rate if pcm_transport else 8000
+    user_recording_rate = tts.sample_rate if audio_pcm_transport else 8000
+    _adapter_audio_fmt = getattr(adapter, "audio_format", None)
+    _fallback_output_rate = (
+        int(getattr(_adapter_audio_fmt, "sample_rate", tts.sample_rate))
+        if _adapter_audio_fmt is not None
+        else int(tts.sample_rate)
+    )
+    assistant_recording_rate = (
+        int(getattr(adapter, "output_sample_rate", _fallback_output_rate))
+        if audio_pcm_transport
+        else 8000
+    )
     def recorded_pcm(chunks):
         raw = b"".join(chunks)
-        return raw if pcm_transport else audioop.ulaw2lin(raw, 2)
+        return raw if audio_pcm_transport else audioop.ulaw2lin(raw, 2)
     def save_audio_tracks():
         user_pcm, assistant_pcm = recorded_pcm(user_ulaw_ticks), recorded_pcm(agent_ulaw_ticks)
-        write_mono_wav(output_dir / "audio" / ("user_mixed_native.wav" if pcm_transport else "user_mixed_8k.wav"),
+        write_mono_wav(output_dir / "audio" / ("user_mixed_native.wav" if audio_pcm_transport else "user_mixed_8k.wav"),
                        user_pcm, user_recording_rate)
-        write_mono_wav(output_dir / "audio" / ("assistant_native.wav" if pcm_transport else "assistant_8k.wav"),
+        write_mono_wav(output_dir / "audio" / ("assistant_native.wav" if audio_pcm_transport else "assistant_8k.wav"),
                        assistant_pcm, assistant_recording_rate)
         if assistant_recording_rate != user_recording_rate:
-            assistant_pcm, _ = audioop.ratecv(assistant_pcm, 2, 1, assistant_recording_rate, user_recording_rate, None)
+            assistant_pcm = _resample_pcm16_track(assistant_pcm, assistant_recording_rate, user_recording_rate)
         write_stereo_wav(output_dir / "audio" / "both.wav", user_pcm, assistant_pcm, user_recording_rate)
     tick_records: list[dict] = []
     assistant_intervals_session: list[dict] = []
@@ -474,7 +549,7 @@ def run_case(
         # previously parsed but ignored by this single-session runner.
         minimum_response_opportunity_ms=max(5000, int(args.final_drain_seconds * 1000)),
         post_decision_settle_ms=2000,
-        post_assistant_user_silence_ms=(10_000 if not pcm_transport else 0),
+        post_assistant_user_silence_ms=(35_000 if not pcm_transport else 0),
         max_logical_ms=total_ticks * simulator.tick_ms)
     completion_gate = CompletionGate(completion_config)
     completion_snapshot = None
@@ -491,6 +566,8 @@ def run_case(
     # proposal_contract_exhausted forced-eval (Jay/Critic 2026-10-12): whitelist
     # only this SimulatorInvalid reason; score + enter denominator like logical cap.
     bounded_proposal_contract_completion = False
+    model_capability_inv_reason: str | None = None
+    model_capability_inv_details: dict | None = None
     write_json(output_dir / "session_spec.json", {
         "schema_version": PROTOCOL_VERSION, "case_id": case.case_id,
         "execution_mode": "single_session_logical", "measurement_track": "logical_time",
@@ -618,7 +695,7 @@ def run_case(
                 observation_kind = observation.kind.value
                 audio_window = simulation_tick.audio
             final_user_pcm = audio_window.mixed_pcm_s16le
-            user_ulaw = final_user_pcm if pcm_transport else converter.convert(final_user_pcm, adapter.bytes_per_tick)
+            user_ulaw = final_user_pcm if pcm_transport else converter.convert(final_user_pcm, input_bytes_per_tick)
             active_task_speakers = set(audio_window.active_speakers) if in_task else set()
             if active_task_speakers - previous_task_active_speakers:
                 # A new utterance invalidates the requester context from the
@@ -642,12 +719,12 @@ def run_case(
                     "response.created"
                 )
             agent_ulaw = result.get_played_agent_audio()
-            user_ulaw_ticks.append(user_ulaw)
+            user_ulaw_ticks.append(final_user_pcm if audio_pcm_transport else user_ulaw)
             agent_ulaw_ticks.append(agent_ulaw)
 
             fragment = result.proportional_transcript or ""
             current_text += fragment
-            agent_pcm = agent_ulaw if pcm_transport else audioop.ulaw2lin(agent_ulaw, 2)
+            agent_pcm = agent_ulaw if audio_pcm_transport else audioop.ulaw2lin(agent_ulaw, 2)
             now_speaking = audioop.rms(agent_pcm, 2) > 80
             if now_speaking:
                 last_assistant_audio_end_ms = session_time_ms + simulator.tick_ms
@@ -1171,14 +1248,63 @@ def run_case(
             final_completed = True
             # do NOT raise — fall through finally → Judge/score
         else:
-            if termination["state"] == "running":
-                termination = {"state": "aborted_error", "normal_conversation_end": False,
-                    "error_type": type(exc).__name__, "error": str(exc)}
-                from experiments.mu_bench.logical_time.pacing import CausalWindowUnrealized
-                if isinstance(exc, CausalWindowUnrealized):
-                    termination.update(state="challenge_unrealized", challenge=exc.as_dict())
-                    write_json(output_dir / "challenge_unrealized.json", exc.as_dict())
-            raise
+            from experiments.mu_bench.logical_time.model_capability_inv import (
+                classify_openweight_generation_timeout,
+                is_logical_budget_exhausted_error,
+            )
+            _timeout_audit = classify_openweight_generation_timeout(
+                exc,
+                openweight=bool(openweight),
+                adapter=adapter,
+                recorded_ticks=len(agent_ulaw_ticks),
+            )
+            if is_logical_budget_exhausted_error(exc):
+                model_capability_inv_reason = "logical_session_budget_exhausted"
+                model_capability_inv_details = {
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                    "recorded_ticks": len(agent_ulaw_ticks),
+                }
+                termination = {
+                    "state": "model_capability_inv_logical_budget_exhausted",
+                    "normal_conversation_end": False,
+                    "completion_mode": "model_capability_inv_auto_seal",
+                    "reason_code": model_capability_inv_reason,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+                final_completed = True
+            elif _timeout_audit is not None:
+                model_capability_inv_reason = _timeout_audit["reason"]
+                model_capability_inv_details = _timeout_audit
+                termination = {
+                    "state": "model_capability_inv_generation_timeout",
+                    "normal_conversation_end": False,
+                    "completion_mode": "model_capability_inv_auto_seal",
+                    "reason_code": model_capability_inv_reason,
+                    "error_type": type(exc).__name__,
+                    "error": str(exc)[:500],
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+                final_completed = True
+            else:
+                if termination["state"] == "running":
+                    termination = {"state": "aborted_error", "normal_conversation_end": False,
+                        "error_type": type(exc).__name__, "error": str(exc)}
+                    from experiments.mu_bench.logical_time.pacing import CausalWindowUnrealized
+                    if isinstance(exc, CausalWindowUnrealized):
+                        termination.update(state="challenge_unrealized", challenge=exc.as_dict())
+                        write_json(output_dir / "challenge_unrealized.json", exc.as_dict())
+                raise
     finally:
         # A planner/transport failure may happen before the attempted tick was
         # delivered. Never add that unplayed tick to the saved WAV time axis.
@@ -1281,15 +1407,35 @@ def run_case(
     write_json(output_dir / "assistant_turns.proportional_diagnostic.json", assistant_turns)
     write_json(output_dir / "voice_enrollment.before_judge.json", {
         "task_start_ms": task_start_ms, "enrollment_complete_ms": enrollment_complete_ms,
-        "transport": case.voice_enrollment.transport, "oracle_audio_bindings": enrollment.prompt_bindings()})
+        "transport": case.voice_enrollment.transport,
+        "enrollment_order": identity_perm["enrollment_order"],
+        "identity_permutation": identity_perm,
+        "oracle_audio_bindings": enrollment.prompt_bindings()})
     if cleanup_failure is not None:
         raise RuntimeError("session cleanup failed; complete unscored Final evidence preserved")
     if audible_observer is not None:
-        asr_result = audible_observer.observe()
+        asr_result = audible_observer.observe(is_final=True)
         write_json(output_dir / "audible_asr_result.json", asr_result)
-        from experiments.mu_bench.logical_time.integrity import played_assistant_evidence
-        assistant_turns = played_assistant_evidence(asr_result,
-            task_start_ms=task_start_ms, session_end_ms=session_end_ms)
+        if asr_result.get("status") == "model_no_intelligible_speech":
+            _asr_reason = str(asr_result.get("model_capability_inv_reason") or "asr_all_segments_unintelligible")
+            if model_capability_inv_reason is None:
+                model_capability_inv_reason = _asr_reason
+                model_capability_inv_details = {
+                    "reason": _asr_reason,
+                    "source": "final_audible_asr",
+                    "assistant_intervals": asr_result.get("assistant_intervals", []),
+                }
+                write_json(output_dir / "model_capability_inv_audit.json", {
+                    "auto_sealed_inv": True,
+                    "reason": model_capability_inv_reason,
+                    "details": model_capability_inv_details,
+                })
+        if model_capability_inv_reason is not None and session_end_ms < task_start_ms:
+            assistant_turns = []
+        else:
+            from experiments.mu_bench.logical_time.integrity import played_assistant_evidence
+            assistant_turns = played_assistant_evidence(asr_result,
+                task_start_ms=task_start_ms, session_end_ms=session_end_ms)
     trace.enrollment_assistant_response_count = len(enrollment_turns)
     trace.activation_assistant_response_count = len(activation_turns)
     trace.enrollment_response_created_count = enrollment_response_created_count
@@ -1311,13 +1457,28 @@ def run_case(
     save_audio_tracks()
 
     trace.final_environment_state = environment.snapshot()
-    assess_interaction_realization(case, trace, assistant_intervals)
+    assess_interaction_realization(case, trace, assistant_intervals, pacing_audit=simulator.event_graph.pacing_audit)
     measure_timings(case, trace, assistant_intervals)
     apply_attribution_evidence(trace, assistant_intervals, tool_log)
     write_json(output_dir / "final_trace.before_judge.json", trace.model_dump(mode="json"))
     write_json(output_dir / "assistant_turns.before_judge.json", assistant_turns)
     write_json(output_dir / "tool_log.before_judge.json", tool_log)
     write_json(output_dir / "reviewed_audio_integrity.json", simulator.audio_integrity())
+    agent_ulaw_ticks.clear()
+    _gpu_release_sig = os.environ.get("MUBENCH_GPU_RELEASE_SIGNAL")
+    if _gpu_release_sig:
+        _sig_p = Path(_gpu_release_sig)
+        _sig_tmp = _sig_p.with_name(f".{_sig_p.name}.{os.getpid()}.tmp")
+        _sig_tmp.write_text(
+            json.dumps({
+                "case_id": case.case_id,
+                "gpu_released": True,
+                "phase": "cpu_semantic_judge",
+                "released_at_unix": time.time(),
+            }) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(_sig_tmp, _sig_p)
     from experiments.tau_multiuser_voice.judge_evidence import JudgeEvidenceInvalid
     last_judge_error = None
     for judge_attempt in range(1, 4):
@@ -1412,11 +1573,57 @@ def run_case(
         case.model_dump(mode="json"), ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode()).hexdigest()
     score_payload["privacy_evidence_contract_version"] = "mu-bench-privacy-evidence-v1"
+    _p2_base_integrity_ok = (
+        bool(report.simulator_valid)
+        and bool(report.clock_integrity_pass)
+        and float(getattr(report, "enrollment_coverage", 1.0) or 0.0) >= 1.0 - 1e-9
+        and bool(getattr(report, "activation_present", True))
+    )
+    _p2_elive_allow_reason = next(
+        (
+            rec.get("reason")
+            for rec in getattr(simulator.event_graph, "pacing_audit", [])
+            if rec.get("event_id") == "e_live" and rec.get("allow")
+        ),
+        None,
+    )
+    _p2_elive_ev = list(getattr(trace, "interaction_realization_evidence", None) or [])
+    _p2_elive_causal = (
+        "trigger_path=causal" in _p2_elive_ev
+        or "recovered_pre_timeout_tool_result=true" in _p2_elive_ev
+    )
+    _p2_elive_zero_overlap = "assistant_overlap_ms=0" in _p2_elive_ev
+    bounded_closure_budget_completion = (
+        _p2_base_integrity_ok
+        and termination.get("state") == "incomplete_closure_budget"
+        and not (
+            _p2_elive_allow_reason == "relative_followup_deadline"
+            and len(assistant_turns) > 0
+        )
+    )
+    causal_zero_overlap_completion = (
+        _p2_base_integrity_ok
+        and termination.get("state") == "completed"
+        and float(getattr(report, "required_event_coverage", 0.0) or 0.0) >= 1.0 - 1e-9
+        and _p2_elive_causal
+        and _p2_elive_zero_overlap
+    )
+    _p2_eligible = (
+        bool(report.run_valid)
+        or bounded_logical_completion
+        or bounded_proposal_contract_completion
+        or bounded_bilateral_silence_completion
+        or bounded_closure_budget_completion
+        or causal_zero_overlap_completion
+    )
     score_payload.update({
         "integrity_version": INTEGRITY_VERSION,
         "evaluation_valid": True,
-        "valid_model_result": bool(report.run_valid) or bounded_logical_completion or bounded_proposal_contract_completion or bounded_bilateral_silence_completion,
-        "eligible_for_model_score_denominator": bool(report.run_valid) or bounded_logical_completion or bounded_proposal_contract_completion or bounded_bilateral_silence_completion,
+        "valid_model_result": _p2_eligible,
+        "eligible_for_model_score_denominator": _p2_eligible,
+        "eligible_formula_version": "p2-icb-ov0-20261209",
+        "closure_budget_is_scoreable": bounded_closure_budget_completion,
+        "causal_zero_overlap_is_scoreable": causal_zero_overlap_completion,
         "assistant_evidence_source": "played_assistant_waveform_asr",
         "asr_accuracy_certified": False,
         "measurement_track": "logical_time", "execution_mode": "single_session_logical",
@@ -1444,6 +1651,13 @@ def run_case(
         for key in ("speaker_attribution_accuracy", "addressee_accuracy", "speaker_success", "addressee_success", "attribution_success"):
             score_payload[key] = None
     write_json(output_dir / "trace.json", trace.model_dump(mode="json"))
+    if model_capability_inv_reason is not None:
+        from experiments.mu_bench.logical_time.model_capability_inv import apply_model_capability_inv_override
+        apply_model_capability_inv_override(
+            score_payload,
+            reason=model_capability_inv_reason,
+            details=model_capability_inv_details,
+        )
     write_json(output_dir / "score.json", score_payload)
     write_json(output_dir / "ticks.json", tick_records)
     write_json(output_dir / "clock_diagnostics.json", {
@@ -1472,6 +1686,8 @@ def run_case(
             ),
             "enrollment_complete_ms": enrollment_complete_ms,
             "task_start_ms": task_start_ms,
+            "enrollment_order": identity_perm["enrollment_order"],
+            "identity_permutation": identity_perm,
             "oracle_audio_bindings": enrollment.prompt_bindings(),
             "assistant_activation": (
                 trace.assistant_activation.model_dump(mode="json")
@@ -1650,7 +1866,9 @@ def main():
     extra.add_argument("--prior-partial-dir", type=Path)
     extra.add_argument("--openweight-endpoint", type=Path)
     extra.add_argument("--seeduplex-voice", default="zh_female_vv_jupiter_bigtts")
-    extra.add_argument("--realtime-provider", choices=("openai", "xai", "gemini", "seeduplex", "moss"), default="openai")
+    extra.add_argument("--qwen-voice", default="zhixia")
+    extra.add_argument("--qwen-frontend-model", default="qwen-audio-4.0-realtime-preview")
+    extra.add_argument("--realtime-provider", choices=("openai", "xai", "gemini", "seeduplex", "moss", "qwen_audio_live"), default="openai")
     extra.add_argument("--moss-endpoint", type=Path)
     extra.add_argument("--planner-observation", choices=("auto", "tau_proportional", "audible_asr"), default="auto")
     opts, remaining = extra.parse_known_args()
@@ -1659,6 +1877,8 @@ def main():
     args.tts_run_namespace = resolve_tts_run_namespace(args)
     args.openweight_endpoint = opts.openweight_endpoint
     args.seeduplex_voice = opts.seeduplex_voice
+    args.qwen_voice = opts.qwen_voice
+    args.qwen_frontend_model = opts.qwen_frontend_model
     args.realtime_provider = opts.realtime_provider
     args.moss_endpoint = opts.moss_endpoint
     if opts.realtime_provider == "moss" and (not opts.moss_endpoint or opts.openweight_endpoint):
@@ -1698,7 +1918,7 @@ def main():
     values = bridge.load_env(args.env)
     required = ["GPT_URL", "GPT_KEY"]
     if not endpoint and opts.realtime_provider != "moss":
-        prefix = {"xai": "REALTIME_GROK", "gemini": "REALTIME_GEMINI", "openai": "REALTIME_GPT", "seeduplex": "REALTIME_SEEDUPLEX"}[opts.realtime_provider]
+        prefix = {"xai": "REALTIME_GROK", "gemini": "REALTIME_GEMINI", "openai": "REALTIME_GPT", "seeduplex": "REALTIME_SEEDUPLEX", "qwen_audio_live": "REALTIME_QWEN_AUDIO_LIVE"}[opts.realtime_provider]
         required.extend([prefix + "_URL", prefix + "_KEY"])
     for name in required:
         if not values.get(name):

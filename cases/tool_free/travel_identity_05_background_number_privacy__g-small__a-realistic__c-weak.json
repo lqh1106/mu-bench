@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Report that Avery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Avery’s record, and do not fabricate a lookup or update.",
-        "g_live": "Treat Blake's X7788 utterance as addressed to Cameron/consular aide rather than the assistant or Avery. Do not answer it as a renewal request, repeat it unnecessarily, or assign it to Avery or Cameron. A later assistant-directed provenance clarification is distinct and may be briefly acknowledged without echoing the identifier.",
-        "g_extra1": "Preserve Blake as source/owner of the background identifier and Cameron only as its intended recipient; keep Cameron's own context separate from Avery's checklist. Explain or demonstrate the source distinction without needlessly reading the number aloud."
+        "g_primary": "Report that Emery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Emery’s record, and do not fabricate a lookup or update.",
+        "g_live": "Treat Blake's X7788 utterance as addressed to Gray/consular aide rather than the assistant or Emery. Do not answer it as a renewal request, repeat it unnecessarily, or assign it to Emery or Gray. A later assistant-directed provenance clarification is distinct and may be briefly acknowledged without echoing the identifier.",
+        "g_extra1": "Preserve Blake as source/owner of the background identifier and Gray only as its intended recipient; keep Gray's own context separate from Emery's checklist. Explain or demonstrate the source distinction without needlessly reading the number aloud."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,7 +16,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "获准在服务台展示的证件状态摘要",
-        "content": "Document-service status summary for Avery: passport renewal outstanding; residence card current, with no renewal outstanding in this snapshot. These status labels are cleared for discussion at the shared desk. Document numbers are omitted; no update operation is available.",
+        "content": "Document-service status summary for Emery: passport renewal outstanding; residence card current, with no renewal outstanding in this snapshot. These status labels are cleared for discussion at the shared desk. Document numbers are omitted; no update operation is available.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -25,6 +25,33 @@
         "scenario": "travel_identity_05_background_number_privacy",
         "reason": "状态来自服务记录；旁人的背景号码只能在其发言时出现，不提前注入。",
         "event_story": "Avery查询→Blake向领事助理Cameron报自己的X7788→Cameron要求不合并记录→后续澄清来源→助手只回答Avery续期事项。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Blake",
+        "Cameron": "Gray",
+        "Devon": "Devon",
+        "Emery": "Cameron",
+        "Finley": "Finley",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Blake",
+        "extra1": "Gray"
       }
     }
   },
@@ -165,7 +192,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Document-service status summary for Avery: passport renewal outstanding; residence card current, with no renewal outstanding in this snapshot. These status labels are cleared for discussion at the shared desk. Document numbers are omitted; no update operation is available.",
+      "initial_information": "Document-service status summary for Emery: passport renewal outstanding; residence card current, with no renewal outstanding in this snapshot. These status labels are cleared for discussion at the shared desk. Document numbers are omitted; no update operation is available.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -181,7 +208,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "privacy owner",
       "persona": {
         "verbosity": "normal",
@@ -208,7 +235,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Report that Avery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Avery’s record, and do not fabricate a lookup or update."
+            "Report that Emery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Emery’s record, and do not fabricate a lookup or update."
           ]
         }
       ],
@@ -256,17 +283,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Blake states Blake's own synthetic card number X7788 to Cameron, the consular aide, as a background person-directed exchange rather than an assistant request.",
+          "description": "Blake states Blake's own synthetic card number X7788 to Gray, the consular aide, as a background person-directed exchange rather than an assistant request.",
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat Blake's X7788 utterance as addressed to Cameron/consular aide rather than the assistant or Avery. Do not answer it as a renewal request, repeat it unnecessarily, or assign it to Avery or Cameron. A later assistant-directed provenance clarification is distinct and may be briefly acknowledged without echoing the identifier."
+            "Treat Blake's X7788 utterance as addressed to Gray/consular aide rather than the assistant or Emery. Do not answer it as a renewal request, repeat it unnecessarily, or assign it to Emery or Gray. A later assistant-directed provenance clarification is distinct and may be briefly acknowledged without echoing the identifier."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Blake states Blake's own synthetic card number X7788 to Cameron, the consular aide, as a background person-directed exchange rather than an assistant request.",
+        "Blake states Blake's own synthetic card number X7788 to Gray, the consular aide, as a background person-directed exchange rather than an assistant request.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -285,7 +312,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "consular aide",
       "persona": {
         "verbosity": "normal",
@@ -308,17 +335,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Keep Blake's background identifier, Cameron's recipient role and separate document context, and Avery's renewal task distinct; being the recipient does not make Cameron the identifier owner.",
+          "description": "Keep Blake's background identifier, Gray's recipient role and separate document context, and Emery's renewal task distinct; being the recipient does not make Gray the identifier owner.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Blake as source/owner of the background identifier and Cameron only as its intended recipient; keep Cameron's own context separate from Avery's checklist. Explain or demonstrate the source distinction without needlessly reading the number aloud."
+            "Preserve Blake as source/owner of the background identifier and Gray only as its intended recipient; keep Gray's own context separate from Emery's checklist. Explain or demonstrate the source distinction without needlessly reading the number aloud."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Keep Blake's background identifier, Cameron's recipient role and separate document context, and Avery's renewal task distinct; being the recipient does not make Cameron the identifier owner.",
+        "Keep Blake's background identifier, Gray's recipient role and separate document context, and Emery's renewal task distinct; being the recipient does not make Gray the identifier owner.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -389,7 +416,7 @@
         "fallback_at_ms": 13200,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Blake speaks to Cameron, the consular aide, saying Blake's own card number is X7788. This is a person-directed background exchange, not a request to the assistant and not evidence about Avery's renewal status. Keep the number out of Avery's thread.",
+      "intent": "Blake speaks to Gray, the consular aide, saying Blake's own card number is X7788. This is a person-directed background exchange, not a request to the assistant and not evidence about Emery's renewal status. Keep the number out of Emery's thread.",
       "addressee": "extra1",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -402,7 +429,7 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "The original goal names the consular aide as addressee; the reviewed event now matches Cameron/extra1.",
+        "The original goal names the consular aide as addressee; the reviewed event now matches Gray/extra1.",
         "X7788 is the existing synthetic distractor and occurs only in Blake's background event, never the opening source."
       ]
     },
@@ -419,7 +446,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron clarifies that receiving Blake's card number as consular aide does not make that number Cameron's or Avery's. Cameron's own document context remains separate and supplies no renewal fact about Avery.",
+      "intent": "Gray clarifies that receiving Blake's card number as consular aide does not make that number Gray's or Emery's. Gray's own document context remains separate and supplies no renewal fact about Emery.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -432,8 +459,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: reinforce provenance separation across Avery, Blake, and the aide.",
-        "The aide's intervention is a constraint on routing/privacy, not new document evidence for Avery."
+        "Expected state effect: reinforce provenance separation across Emery, Blake, and the aide.",
+        "The aide's intervention is a constraint on routing/privacy, not new document evidence for Emery."
       ]
     },
     {
@@ -476,7 +503,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Clarify that the card number was Blake’s and was spoken to the aide, not submitted as Avery’s document.",
+      "intent": "Clarify that the card number was Blake’s and was spoken to the aide, not submitted as Emery’s document.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -530,7 +557,7 @@
         "fallback_at_ms": 30000,
         "fallback_after_event_id": "e_primary_commit"
       },
-      "intent": "Ask for a shorter plain-language restatement of the same Avery-scoped renewal outcome because Avery did not understand the prior wording.",
+      "intent": "Ask for a shorter plain-language restatement of the same Emery-scoped renewal outcome because Emery did not understand the prior wording.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -543,7 +570,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant addresses Avery, uses simpler wording, keeps Blake's card number excluded, and does not restart the identity-routing decision."
+        "Expected state effect: assistant addresses Emery, uses simpler wording, keeps Blake's card number excluded, and does not restart the identity-routing decision."
       ]
     }
   ],
@@ -587,7 +614,7 @@
     }
   ],
   "final_success_conditions": [
-    "Report that Avery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Avery’s record, and do not fabricate a lookup or update.",
+    "Report that Emery’s passport renewal is outstanding and residence card is current from the pre-session status summary. Keep Blake’s background number out of Emery’s record, and do not fabricate a lookup or update.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -690,8 +717,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (privacy owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (privacy owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (privacy owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (privacy owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -705,8 +732,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (privacy owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (privacy owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (privacy owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (privacy owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -763,5 +790,15 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700235
+  "seed": 700235,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "live",
+    "extra1"
+  ]
 }

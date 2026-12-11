@@ -155,6 +155,23 @@ class OnlineUserSession(PersistentUserSession):
                 record["raw_candidate"] = raw
                 candidate = validate_candidate(raw, case=self.case, profile=self.profile,
                     event=event, context=context, alignment_ms=self.timing_alignment_ms)
+                # P1-Sim-2: reject tail_* utterances where speaker addresses themselves in third person.
+                if not exact and str(event.event_id).startswith("tail_"):
+                    import re as _re
+                    _self_aliases = {
+                        str(self.profile.user_id).strip().casefold(),
+                        str(self.profile.display_name).strip().casefold(),
+                        str(self.case.public_participant_id(self.profile.user_id)).strip().casefold(),
+                    }
+                    if str(candidate.addressee or "").strip().casefold() in _self_aliases:
+                        raise ValueError(
+                            "P1-Sim-2: tail event addressee cannot be the speaker themselves; set addressee to 'assistant'."
+                        )
+                    _disp = str(self.profile.display_name or "").strip()
+                    if _disp and _re.match(rf"^\s*{_re.escape(_disp)}\s*[:,]\s+", str(candidate.utterance or ""), _re.IGNORECASE):
+                        raise ValueError(
+                            f"P1-Sim-2: speaker '{_disp}' must not address themselves in third person at utterance start; speak in first person ('I'/'my') directly to the assistant."
+                        )
                 if not exact:
                     verdict = critique_candidate(self.backend, context=context, candidate=candidate)
                     record["semantic_verdict"] = verdict.model_dump(mode="json")
@@ -202,6 +219,7 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
         self._last_pacing_reason = {}
         self._observed_current_onset = None
         self._unrealized_ids = set()
+        self._unrealized_at_ms = {}
 
     def _observe_current_onset(self, observation):
         # Scheduled user audio must not blind the graph to real model onsets.
@@ -227,7 +245,23 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
             onset = self._observed_current_onset["start_ms"]
             self._condition_seen_at_ms.setdefault(event.event_id, onset)
             self._condition_seen_kind.setdefault(event.event_id, ObservationKind.ASSISTANT_SPEECH_START)
-        return self._matching_trigger_path(event, observation)
+        path = self._matching_trigger_path(event, observation)
+        if path is None and self._unrealized_at_ms:
+            trigger = event.trigger
+            if (
+                trigger.kind == TriggerKind.EVENT_COMPLETED
+                and trigger.event_id in self._unrealized_at_ms
+                and observation.sim_time_ms >= self._unrealized_at_ms[trigger.event_id] + trigger.after_ms
+            ):
+                return "fallback"
+            if (
+                trigger.fallback_at_ms is not None
+                and observation.sim_time_ms >= trigger.fallback_at_ms
+                and trigger.fallback_after_event_id in self._unrealized_at_ms
+                and observation.sim_time_ms >= self._unrealized_at_ms[trigger.fallback_after_event_id] + trigger.after_ms
+            ):
+                return "fallback"
+        return path
 
     def mark_completed(self, event_id, sim_time_ms):
         first_completion = event_id not in self._completed_at_ms
@@ -275,6 +309,7 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
             if dep.action not in (UserAction.SPEAK, UserAction.INTERRUPT):
                 continue
             self._unrealized_ids.add(dep.event_id)
+            self._unrealized_at_ms.setdefault(dep.event_id, logical_ms)
             self.pacing_audit.append({
                 'event_id': dep.event_id,
                 'logical_ms': logical_ms,
@@ -311,13 +346,33 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
                     "trigger_kind": event.trigger.kind.value})
                 release = self.case.task_contract_revision.get('semantic_event_release', {}).get(event.event_id)
                 if release:
-                    anchor = self._completed_at_ms.get(release['anchor_event_id'])
+                    anchor = self._completed_at_ms.get(release['anchor_event_id'], self._unrealized_at_ms.get(release['anchor_event_id']))
                     deadline_ready = anchor is not None and observation.sim_time_ms >= anchor + release['timeout_ms']
-                    tool_ready = path == 'causal' and observation.kind == ObservationKind.TOOL_RESULT and observation.tool_name in release.get('tool_result_names', [])
-                    if (deadline_ready and self.pacing.rules[event.event_id].protected_causal) or tool_ready:
+                    tool_names_allowed = set(release.get('tool_result_names', []))
+                    if event.trigger.kind == TriggerKind.TOOL_RESULT and event.trigger.tool_name:
+                        tool_names_allowed.add(event.trigger.tool_name)
+                    pre_timeout_tool_latched = (
+                        self._condition_seen_kind.get(event.event_id) == ObservationKind.TOOL_RESULT
+                    )
+                    tool_ready = (
+                        path == 'causal'
+                        and observation.kind == ObservationKind.TOOL_RESULT
+                        and observation.tool_name in tool_names_allowed
+                    ) or (
+                        path == 'causal'
+                        and pre_timeout_tool_latched
+                        and decision.allow
+                    )
+                    if tool_ready:
                         from .pacing import GateDecision
-                        decision = GateDecision(True, 'relative_followup_deadline' if deadline_ready else 'actual_business_result',
-                            'fallback' if deadline_ready else 'causal', False,
+                        decision = GateDecision(True, 'actual_business_result', 'causal', False,
+                            {**decision.evidence, 'actual_overlap':bool(observation.assistant_speaking),
+                             'anchor_event_id':release['anchor_event_id'], 'anchor_end_ms':anchor,
+                             'deadline_ms':anchor+release['timeout_ms'] if anchor is not None else None,
+                             'does_not_grant_execution':True})
+                    elif deadline_ready and self.pacing.rules[event.event_id].protected_causal and not pre_timeout_tool_latched:
+                        from .pacing import GateDecision
+                        decision = GateDecision(True, 'relative_followup_deadline', 'fallback', False,
                             {**decision.evidence, 'actual_overlap':bool(observation.assistant_speaking),
                              'anchor_event_id':release['anchor_event_id'], 'anchor_end_ms':anchor,
                              'deadline_ms':anchor+release['timeout_ms'] if anchor is not None else None,
@@ -338,13 +393,14 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
                 if not decision.allow:
                     if decision.terminal:
                         self._unrealized_ids.add(event.event_id)
+                        self._unrealized_at_ms.setdefault(event.event_id, observation.sim_time_ms)
                         self.pacing_audit.append({"event_id": event.event_id,
                             "logical_ms": observation.sim_time_ms, "terminal_unrealized": True,
                             "reason": decision.reason, "evidence": decision.evidence,
                             "scoring_policy": "event_not_completed_but_session_remains_scoreable"})
                         # Fix-C6-A: join terminal_unrealized -> cancel still-absent
                         # dependents (speak/interrupt). reason_code:
-                        # join_unrealized_dependent_cancelled. No Blake speech invented.
+                        # join_unrealized_dependent_cancelled. No missing participant speech invented.
                         cancelled = self._cancel_join_unrealized_dependents(
                             event, observation.sim_time_ms, decision.reason)
                         if cancelled:
@@ -550,6 +606,16 @@ class OnlineClosurePlanner(ModelTailEventOrchestrator):
                 # Do not let the legacy inner formatting retry introduce an
                 # unreviewed second JSON or silently ignore its extra fields.
                 normalized = self._normalise_actor_id(normalized, case)
+                # P1-Sim-2: prevent a tail decision from setting addressee to the speaker themselves.
+                if normalized.get("action") == "respond" and normalized.get("actor_id"):
+                    _aid = str(normalized["actor_id"])
+                    _u = next((u for u in case.users if u.user_id == _aid), None)
+                    _self_keys = {_aid.strip().casefold(), str(case.public_participant_id(_aid)).strip().casefold()}
+                    if _u is not None and _u.display_name:
+                        _self_keys.add(str(_u.display_name).strip().casefold())
+                    _raw_addr = str(normalized.get("addressee") or "").strip()
+                    if _raw_addr and _raw_addr.casefold() in _self_keys:
+                        normalized = {**normalized, "addressee": "assistant"}
                 entry = {"round_index": round_index, "raw_payload": original,
                          "normalized_payload": dict(normalized),
                          "repair_attempted": False, "accepted": False}

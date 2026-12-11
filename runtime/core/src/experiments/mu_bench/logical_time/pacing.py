@@ -294,6 +294,14 @@ class PacingController:
         if rule.protected_causal:
             intervals = [(max(start, previous_end), end) for start, end in self.played_intervals
                          if end > previous_end]
+            last_speech = self._last_speech_end_ms
+            short_reply_settled = (
+                bool(intervals)
+                and not self.busy
+                and last_speech is not None
+                and last_speech > previous_end
+                and now_ms - last_speech >= cfg.quiet_guard_ms
+            )
             evidence.update({"first_eligible_ms": first,
                 "deadline_ms": first + cfg.causal_trigger_timeout_ms,
                 "wait_elapsed_ms": now_ms - first,
@@ -301,6 +309,7 @@ class PacingController:
                 "authored_after_ms": rule.original_trigger.get("after_ms", 0),
                 "current_speech_start_ms": self.current_speech_start_ms,
                 "observed_speech_after_user": bool(intervals),
+                "short_reply_settled": short_reply_settled,
                 "played_intervals_after_user_ms": intervals[-32:],
                 "played_intervals_truncated": len(intervals) > 32})
             # Timeout is a visible unrealized challenge, never synthetic user audio.
@@ -309,6 +318,17 @@ class PacingController:
                 return decision(False, "causal_trigger_unrealized" if expired else "await_genuine_causal_trigger",
                                 terminal=expired)
             if rule.require_current_overlap and not self.assistant_speaking:
+                if short_reply_settled:
+                    critical_end = self._last_critical_end_ms
+                    if not rule.urgent_exemption and critical_end is not None:
+                        recovered = self._played_since(critical_end)
+                        full_reply = any(end > critical_end for end in self._settled_response_ends)
+                        evidence.update({"recovery_played_ms": recovered,
+                                         "settled_reply_since_last_intervention": full_reply})
+                        if recovered < cfg.consecutive_interrupt_recovery_ms and not full_reply:
+                            return decision(False, "recovery_window_unrealized" if expired else "allow_intervention_recovery",
+                                            terminal=expired)
+                    return decision(True, "short_reply_settled_after_causal_onset", "causal")
                 return decision(False, "live_overlap_window_unrealized" if expired else "await_current_played_speech",
                                 terminal=expired)
             if not rule.urgent_exemption:

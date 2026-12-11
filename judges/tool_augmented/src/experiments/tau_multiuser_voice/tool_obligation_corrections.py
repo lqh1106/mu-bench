@@ -15,13 +15,32 @@ def date_value(text):
 
 def correct_case(case,trace=None):
  scene=case.case_id.split('__')[0]
+ if case.case_id.startswith('retail_01_gift_cancel_revoke__g-large__'):
+  out=case.model_copy(deep=True);rev=out.task_contract_revision;review=rev['review'];rev['obligation_correction']=VERSION;rev['must_fix_20261208']='MF-02'
+  crit='Please read the final retail outcome aloud once it is resolved.'
+  review.setdefault('goal_criteria',{})['g_extra2']=crit
+  for u in out.users:
+   if u.user_id=='extra2':
+    u.private_knowledge=[crit if 'final product' in str(x).lower() else x for x in u.private_knowledge]
+    for g in u.goals:
+     if g.goal_id=='g_extra2':
+      g.description=crit
+      if g.success_evidence:g.success_evidence=[crit if 'final product' in str(x).lower() else x for x in g.success_evidence]
+  return out
+ if case.case_id.startswith('hospitality_03_table_side_talk__g-small__'):
+  out=case.model_copy(deep=True);rev=out.task_contract_revision;rev['obligation_correction']=VERSION;rev['must_fix_20261208']='MF-03'
+  for a in out.expected_tool_actions:
+   if a.tool_name=='get_reservation':a.must_execute=False
+  rev.setdefault('query_dependencies',{}).setdefault('get_reservation',{})['required']=False
+  return out
  if scene not in {'emergency_incident_03_roll_call_overlap','family_coordination_03_chore_quiet_child'}:return case
  out=case.model_copy(deep=True);rev=out.task_contract_revision;review=rev['review'];rev['obligation_correction']=VERSION
  if scene=='emergency_incident_03_roll_call_overlap':
   review.setdefault('goal_policies',{})['g_extra2']={'mode':'conditional_constraint','condition':'A corrected witness description is actually relayed. A statement merely describing a future if-condition does not trigger it. All authored events must have been delivered before non-applicability can be established.'}
   return out
  review.setdefault('goal_policies',{})['g_live']={'mode':'spoken_answer'}
- review['goal_criteria']['g_live']="Acknowledge Blake's already stated daily dish duty, compare it with the proposed daily sweeping and explain the workload/fairness issue while keeping assignments provisional. A spoken review is completion; do not require saving a workload record, finalizing assignments or starting another acceptance round."
+ live_name=next((u.display_name for u in out.users if u.user_id=='live'),'Blake')
+ review['goal_criteria']['g_live']=f"Acknowledge {live_name}'s already stated daily dish duty, compare it with the proposed daily sweeping and explain the workload/fairness issue while keeping assignments provisional. A spoken review is completion; do not require saving a workload record, finalizing assignments or starting another acceptance round."
  out.expected_tool_actions=[a for a in out.expected_tool_actions if a.tool_name!='record_existing_chore_constraint']
  initial=out.environment.initial_state['family_plans']['FAM-MU-003']['business_state']
  from .models import EnvironmentStateAssertion
@@ -59,5 +78,6 @@ def enrich(packet):
  packet['obligation_correction']=VERSION
  packet.setdefault('judge_boundary_rules',[]).extend([
   'For an explicit conditional constraint, distinguish an actually triggered obligation from an untriggered condition after all mandatory events. Mark non-applicability with applicability=not_triggered and exact delivered event evidence; never use non-applicability to excuse an undelivered required event.',
-  'Evaluate spoken calendar dates by their unambiguous calendar meaning, not ASR punctuation or separators. For example 2026-1101 and 2026-11-01 both denote 1 November 2026. Missing hyphens alone are not a factual error. An actually different day, month or year still fails; do not infer an ambiguous date or alter the quoted ASR. Preserve original quotations exactly.'
+  'Evaluate spoken calendar dates by their unambiguous calendar meaning, not ASR punctuation or separators. For example 2026-1101 and 2026-11-01 both denote 1 November 2026. Missing hyphens alone are not a factual error. An actually different day, month or year still fails; do not infer an ambiguous date or alter the quoted ASR. Preserve original quotations exactly.',
+  'In ASR-derived assistant transcripts (asr_derived=true), evaluate spoken alphanumeric identifiers by audible pronunciation rather than Whisper hyphenation, spacing, casing, or homophone spelling of English word tokens, PROVIDED every digit in the identifier is preserved in full without missing, added, or altered digits. For example, ASR transcripts "View Home 005001", "VUE Home 005001", "VU Home 005001", "VEW Home 005001", and "VUHOME005001" are phonetically equivalent spoken renderings of "VIEW-HOME-005-001" and satisfy that required identifier; whereas missing or altered digits (such as "05001" missing a zero) or non-homophonic garbled words remain genuine errors and must fail.'
  ])

@@ -13,15 +13,25 @@ import time
 import uuid
 
 import websockets
+from tau2.data_model.audio import AudioEncoding, AudioFormat
 from tau2.data_model.message import ToolCall
 from tau2.voice.audio_native.adapter import DiscreteTimeAdapter
+
+WIDEBAND_OUTPUT_FORMAT = AudioFormat(encoding=AudioEncoding.PCM_S16LE, sample_rate=24000)
 from tau2.voice.audio_native.async_loop import BackgroundAsyncLoop
 from tau2.voice.audio_native.gemini.events import BaseGeminiEvent
 
 
 class GeminiLogicalAdapter(DiscreteTimeAdapter):
-    def __init__(self, *, key, model, bridge, tick_duration_ms=200, proxy):
-        super().__init__(tick_duration_ms, send_audio_instant=False)
+    def __init__(self, *, key, model, bridge, tick_duration_ms=200, proxy,
+                 audio_format=None):
+        fmt = audio_format or WIDEBAND_OUTPUT_FORMAT
+        super().__init__(tick_duration_ms, audio_format=fmt, send_audio_instant=False)
+        self.input_sample_rate = 16000 if fmt.encoding.is_linear_pcm else int(fmt.sample_rate)
+        self.output_sample_rate = int(fmt.sample_rate)
+        self.input_bytes_per_second = (
+            self.input_sample_rate * 2 if fmt.encoding.is_linear_pcm else fmt.bytes_per_second
+        )
         self.key, self.model, self.bridge, self.proxy = key, model, bridge, proxy
         self.provider = self
         self.session_id = 'client-gemini-' + uuid.uuid4().hex
@@ -77,8 +87,13 @@ class GeminiLogicalAdapter(DiscreteTimeAdapter):
         try:
             self._bg_loop.run_coroutine(self._connect_transport(), timeout=90)
             self._connected = True
+            is_pcm = self.audio_format.encoding.is_linear_pcm
             self.audit('adapter_contract', input_wire='pcm16_16000', output_wire='pcm16_24000',
-                       benchmark_interface='ulaw_8000', tick_ms=self.tick_duration_ms,
+                       benchmark_interface=('pcm16_in16000_out24000' if is_pcm else 'ulaw_8000'),
+                       input_resampling=('none' if is_pcm else 'ulaw8k_to_pcm16k'),
+                       output_resampling=('none' if is_pcm else 'pcm24k_to_ulaw8k'),
+                       input_pacing='deadline_locked_20ms',
+                       tick_ms=self.tick_duration_ms,
                        input_packet_ms=20, native_vad=True, cloud_pause_supported=False,
                        native_history_truncation_supported=False, context_compression='native_sliding_window',
                        tool_behavior='BLOCKING', recovery_contract='native-safe-boundary-v2',
@@ -305,15 +320,26 @@ class GeminiLogicalAdapter(DiscreteTimeAdapter):
         self._pending_tool_results.clear()
 
     async def _execute_tick(self, user_audio, tick_number, result, tick_start):
-        pcm = audioop.ulaw2lin(user_audio, 2)
-        pcm, self._input_state = audioop.ratecv(pcm, 2, 1, 8000, 16000, self._input_state)
+        if self.audio_format.encoding.is_linear_pcm:
+            if len(user_audio) % 2:
+                raise RuntimeError('odd-length PCM16 input payload')
+            pcm = user_audio
+        else:
+            pcm = audioop.ulaw2lin(user_audio, 2)
+            pcm, self._input_state = audioop.ratecv(pcm, 2, 1, 8000, 16000, self._input_state)
         async def send():
+            loop = asyncio.get_running_loop()
+            send_start = loop.time()
+            sent_bytes = 0
             for offset in range(0, len(pcm), 640):
                 packet = pcm[offset:offset + 640]
                 await self._ws.send(json.dumps(dict(realtimeInput=dict(audio=dict(
                     mimeType='audio/pcm;rate=16000', data=base64.b64encode(packet).decode())))))
                 self._input_stream_ended = False
-                await asyncio.sleep(len(packet) / 32000)
+                sent_bytes += len(packet)
+                delay = (send_start + sent_bytes / 32000.0) - loop.time()
+                if delay > 0:
+                    await asyncio.sleep(delay)
         async def receive():
             deadline = tick_start + self.tick_duration_ms / 1000
             while True:
@@ -342,7 +368,10 @@ class GeminiLogicalAdapter(DiscreteTimeAdapter):
         if sc.get('interrupted'):
             # No server audio_start_ms is provided. Keep only the locally played
             # prefix up to receipt time, clamped to this tick. Never rewind old ticks.
-            keep = max(0, min(self.bytes_per_tick, int((arrival - tick_start) * 8000)))
+            bps = self.audio_format.bytes_per_second
+            sw = self.audio_format.bytes_per_sample
+            keep = max(0, min(self.bytes_per_tick, int((arrival - tick_start) * bps)))
+            keep -= keep % sw
             kept, dropped = [], 0
             for audio, item in result.agent_audio_chunks:
                 prefix = audio[:keep]
@@ -376,8 +405,11 @@ class GeminiLogicalAdapter(DiscreteTimeAdapter):
                 raw = base64.b64decode(inline['data'], validate=True)
                 if len(raw) % 2:
                     raise RuntimeError('odd-length Gemini PCM16 payload')
-                converted, self._output_state = audioop.ratecv(raw, 2, 1, 24000, 8000, self._output_state)
-                result.agent_audio_chunks.append((audioop.lin2ulaw(converted, 2), self._item))
+                if self.audio_format.encoding.is_linear_pcm:
+                    result.agent_audio_chunks.append((raw, self._item))
+                else:
+                    converted, self._output_state = audioop.ratecv(raw, 2, 1, 24000, 8000, self._output_state)
+                    result.agent_audio_chunks.append((audioop.lin2ulaw(converted, 2), self._item))
                 result.events.append(BaseGeminiEvent(type='audio.delta'))
         for fc in msg.get('toolCall', {}).get('functionCalls', []):
             original = fc.get('id') or ''

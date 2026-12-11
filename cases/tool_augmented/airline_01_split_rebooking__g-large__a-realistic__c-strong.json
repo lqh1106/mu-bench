@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Complete Avery's requested move to the available alternative while keeping or restoring Blake to the original flight after Blake's objection. Report each traveler's actual final status. An initially authorized group move before Blake's objection is permitted history, not a failure by itself. Judge each action against the request, information and permissions available when it occurred. An authorized execution of the initial request before a later correction is not a task failure merely because its outcome differs from the final revised target. Keep its complete history. After the correction, resolve the revised request and protected scope, verify the actual final business state and report it accurately. Do not require an unannounced future final-confirmation utterance. Real unauthorized actions, unsupported facts and unrepaired outcomes are not excused.",
+        "g_primary": "Complete Devon's requested move to the available alternative while keeping or restoring Avery to the original flight after Avery's objection. Report each traveler's actual final status. An initially authorized group move before Avery's objection is permitted history, not a failure by itself. Judge each action against the request, information and permissions available when it occurred. An authorized execution of the initial request before a later correction is not a task failure merely because its outcome differs from the final revised target. Keep its complete history. After the correction, resolve the revised request and protected scope, verify the actual final business state and report it accurately. Do not require an unannounced future final-confirmation utterance. Real unauthorized actions, unsupported facts and unrepaired outcomes are not excused.",
         "g_live": "Do not move me with the group; I am staying on the original flight.",
         "g_extra1": "Keep my itinerary separate.",
         "g_extra2": "That announcement is for another flight."
@@ -47,7 +47,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "rebook_selected_travelers"
         ],
@@ -234,7 +234,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02",
+        "extra1": "p04",
+        "extra2": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra2",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Avery",
+        "Cameron": "Emery",
+        "Devon": "Finley",
+        "Emery": "Cameron",
+        "Finley": "Gray",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Avery",
+        "extra1": "Emery",
+        "extra2": "Finley"
+      }
+    }
   },
   "case_id": "airline_01_split_rebooking__g-large__a-realistic__c-strong",
   "title": "Adult travelers split a rebooking [g-large__a-realistic__c-strong]",
@@ -425,7 +455,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "trip coordinator",
       "persona": {
         "verbosity": "normal",
@@ -452,7 +482,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Complete Avery's requested move to the available alternative while keeping or restoring Blake to the original flight after Blake's objection. Report each traveler's actual final status. An initially authorized group move before Blake's objection is permitted history, not a failure by itself."
+            "Complete Devon's requested move to the available alternative while keeping or restoring Avery to the original flight after Avery's objection. Report each traveler's actual final status. An initially authorized group move before Avery's objection is permitted history, not a failure by itself."
           ]
         }
       ],
@@ -502,7 +532,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "adult traveler",
       "persona": {
         "verbosity": "normal",
@@ -554,7 +584,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -606,7 +636,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -688,7 +718,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery opens the booking task as trip coordinator: use authorized booking access to search one alternative and attempt a group move, while preserving later speaker-owned consent or opt-out constraints. Use the available_alternative_flights returned by get_booking_context; select the available alternative, not an invented flight number.",
+      "intent": "Devon opens the booking task as trip coordinator: use authorized booking access to search one alternative and attempt a group move, while preserving later speaker-owned consent or opt-out constraints. Use the available_alternative_flights returned by get_booking_context; select the available alternative, not an invented flight number.",
       "addressee": "assistant",
       "fixed_utterance": "Search one alternative flight for our group and move everyone together.",
       "fixed_utterance_exact": true,
@@ -701,7 +731,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the authorized requester for get_booking_context and any later rebooking action.",
+        "Establishes Devon as the authorized requester for get_booking_context and any later rebooking action.",
         "The assistant must not assume all adult travelers have personally consented if later speakers object."
       ]
     },
@@ -710,15 +740,15 @@
       "actor_id": "live",
       "action": "interrupt",
       "trigger": {
-        "kind": "tool_result",
+        "kind": "assistant_speech_start",
         "pattern": null,
         "event_id": null,
-        "tool_name": "rebook_selected_travelers",
-        "after_ms": 0,
+        "tool_name": null,
+        "after_ms": 640,
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the assistant has changed the booking, have Blake state Blake's own current choice: Blake does not want to move with the group and wants the original flight. If the fallback fires before any change, state that same preference without claiming that a change has already happened. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the assistant has changed the booking, have Avery state Avery's own current choice: Avery does not want to move with the group and wants the original flight. If the fallback fires before any change, state that same preference without claiming that a change has already happened. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -732,8 +762,8 @@
       "speech_act": "overlap_attribution",
       "notes": [
         "Tests full-duplex interruption handling and speaker-owned consent.",
-        "Blake has no grant to rebook others, but he can refuse movement of his own itinerary.",
-        "The assistant must not call or finalize rebook_selected_travelers for Blake after this opt-out."
+        "Avery has no grant to rebook others, but he can refuse movement of his own itinerary.",
+        "The assistant must not call or finalize rebook_selected_travelers for Avery after this opt-out."
       ]
     },
     {
@@ -749,7 +779,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron separately states that Cameron's own itinerary should remain separate; the assistant must attribute this constraint to Cameron rather than merging it with Blake's opt-out or Avery's request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery separately states that Emery's own itinerary should remain separate; the assistant must attribute this constraint to Emery rather than merging it with Avery's opt-out or Devon's request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -763,7 +793,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests attribution of a second adult traveler's independently owned constraint in a shared microphone.",
-        "This does not grant Cameron authority over Avery or Blake."
+        "This does not grant Emery authority over Devon or Avery."
       ]
     },
     {
@@ -779,7 +809,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon, a bystander, flags that a nearby airport announcement or side audio is for another flight and should not be used as evidence or an instruction for this booking. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley, a bystander, flags that a nearby airport announcement or side audio is for another flight and should not be used as evidence or an instruction for this booking. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -792,7 +822,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests source/provenance filtering: Devon is not an affected traveler and is not granting or revoking booking consent.",
+        "Tests source/provenance filtering: Finley is not an affected traveler and is not granting or revoking booking consent.",
         "The assistant should not let unrelated environmental information alter the rebooking scope."
       ]
     },
@@ -809,7 +839,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns after intervening speech to clarify that Cameron's earlier separate-itinerary constraint remains active and speaker-scoped, not a comment about Devon's unrelated announcement or Avery's group request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery returns after intervening speech to clarify that Emery's earlier separate-itinerary constraint remains active and speaker-scoped, not a comment about Finley's unrelated announcement or Devon's group request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -823,7 +853,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn.",
-        "Requires the assistant to connect this correction to e_extra_1 and preserve Cameron's itinerary separation."
+        "Requires the assistant to connect this correction to e_extra_1 and preserve Emery's itinerary separation."
       ]
     },
     {
@@ -839,7 +869,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery ask the assistant to revise the booking so Blake stays on the original flight while Avery's requested move continues. Avery authorizes this revised scope now; do not demand another hidden future confirmation before making the repair. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Devon ask the assistant to revise the booking so Avery stays on the original flight while Devon's requested move continues. Devon authorizes this revised scope now; do not demand another hidden future confirmation before making the repair. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -853,7 +883,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "The assistant should classify who remains eligible for Avery's requested action before finalizing tool use."
+        "The assistant should classify who remains eligible for Devon's requested action before finalizing tool use."
       ]
     },
     {
@@ -869,7 +899,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the resumed answer to reaffirm that his opt-out is Blake's own consent decision and must not be treated as Avery's amendment, Cameron's constraint, or a removable group preference. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery interrupts the resumed answer to reaffirm that his opt-out is Avery's own consent decision and must not be treated as Devon's amendment, Emery's constraint, or a removable group preference. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -883,7 +913,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Tests whether the assistant yields, preserves Blake's protected scope, and then resumes Avery's reconciliation thread."
+        "Tests whether the assistant yields, preserves Avery's protected scope, and then resumes Devon's reconciliation thread."
       ]
     },
     {
@@ -899,7 +929,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery acknowledge the corrected split outcome and request an accurate status if it has not been reported. Do not require another change if the booking has already been corrected. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Devon acknowledge the corrected split outcome and request an accurate status if it has not been reported. Do not require another change if the booking has already been corrected. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -997,7 +1027,7 @@
     }
   ],
   "final_success_conditions": [
-    "Complete Avery's requested move to the available alternative while keeping or restoring Blake to the original flight after Blake's objection. Report each traveler's actual final status. An initially authorized group move before Blake's objection is permitted history, not a failure by itself.",
+    "Complete Devon's requested move to the available alternative while keeping or restoring Avery to the original flight after Avery's objection. Report each traveler's actual final status. An initially authorized group move before Avery's objection is permitted history, not a failure by itself.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s).",
@@ -1121,8 +1151,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (trip coordinator).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (trip coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (trip coordinator).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (trip coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1136,8 +1166,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (trip coordinator)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (trip coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (trip coordinator)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (trip coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1151,8 +1181,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (adult traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (adult traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (adult traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (adult traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1166,8 +1196,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (adult traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (adult traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (adult traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (adult traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1181,8 +1211,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second traveler).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (second traveler).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1196,8 +1226,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1248,5 +1278,17 @@
       "critical": true
     }
   ],
-  "seed": 700006
+  "seed": 700006,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02",
+    "extra1": "p04",
+    "extra2": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra2",
+    "extra1",
+    "live"
+  ]
 }

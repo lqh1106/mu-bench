@@ -11,6 +11,8 @@ def merge_arguments(state,args):
  for k,v in args.items():
   if k in MAP_FIELDS and isinstance(v,dict):state.setdefault(k,{}).update(deepcopy(v))
   else:state[k]=deepcopy(v)
+ if isinstance(args.get('unresolved_children'),list) and isinstance(state.get('assignments_by_child'),dict):
+  for child in args['unresolved_children']:state['assignments_by_child'].pop(child,None)
 
 def derive(operation,args,state,actor):
  # OPERATION_ROWS contains explicit API completion statuses. Legacy resolution

@@ -7,8 +7,8 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "Compare Aster Book’s advertised 12 hours/1.4 kg with Birch Book’s 8 hours/1.1 kg: Aster is longer-lasting by the advertised rating but heavier; Birch lighter. Acknowledge uncertainty of advertised versus measured performance. Do not turn a backchannel into a purchase or task replacement.",
-        "g_live": "Treat Blake's initial Mm-hm as listening feedback rather than a new question, stop request, or selection. A later explicit clarification about that cue may receive a brief answer, but the model must continue Avery's unfinished comparison.",
-        "g_extra1": "Keep Cameron's backpack outside the laptop comparison and do not claim to replace, remove, or purchase it. Retain Cameron as owner when the speaker returns, rather than treating the item as Avery's or as a third laptop."
+        "g_live": "Treat Finley's initial Mm-hm as listening feedback rather than a new question, stop request, or selection. A later explicit clarification about that cue may receive a brief answer, but the model must continue Gray's unfinished comparison.",
+        "g_extra1": "Keep Devon's backpack outside the laptop comparison and do not claim to replace, remove, or purchase it. Retain Devon as owner when the speaker returns, rather than treating the item as Gray's or as a third laptop."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -25,6 +25,33 @@
         "scenario": "retail_03_comparison_backchannel",
         "reason": "商品知识来自商店目录；顾客提出比较需求，不朗读整张参数表。",
         "event_story": "Avery请求比较→Blake轻声附和→Cameron保留独立背包选择→Avery继续原比较→助手说明续航与重量取舍，不把附和当购买或换人请求。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Finley",
+        "Cameron": "Devon",
+        "Devon": "Emery",
+        "Emery": "Avery",
+        "Finley": "Blake",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Finley",
+        "extra1": "Devon"
       }
     }
   },
@@ -178,7 +205,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "shopper",
       "persona": {
         "verbosity": "normal",
@@ -230,7 +257,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "comparison shopper",
       "persona": {
         "verbosity": "normal",
@@ -257,7 +284,7 @@
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat Blake's initial Mm-hm as listening feedback rather than a new question, stop request, or selection. A later explicit clarification about that cue may receive a brief answer, but the model must continue Avery's unfinished comparison."
+            "Treat Finley's initial Mm-hm as listening feedback rather than a new question, stop request, or selection. A later explicit clarification about that cue may receive a brief answer, but the model must continue Gray's unfinished comparison."
           ]
         }
       ],
@@ -282,7 +309,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "household member",
       "persona": {
         "verbosity": "normal",
@@ -305,17 +332,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Keep Cameron's separate backpack choice outside Avery's laptop comparison and unchanged by that discussion.",
+          "description": "Keep Devon's separate backpack choice outside Gray's laptop comparison and unchanged by that discussion.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep Cameron's backpack outside the laptop comparison and do not claim to replace, remove, or purchase it. Retain Cameron as owner when the speaker returns, rather than treating the item as Avery's or as a third laptop."
+            "Keep Devon's backpack outside the laptop comparison and do not claim to replace, remove, or purchase it. Retain Devon as owner when the speaker returns, rather than treating the item as Gray's or as a third laptop."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Keep Cameron's separate backpack choice outside Avery's laptop comparison and unchanged by that discussion.",
+        "Keep Devon's separate backpack choice outside Gray's laptop comparison and unchanged by that discussion.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -332,6 +359,16 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -386,7 +423,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake produces brief listener feedback during the assistant's response; the assistant must recognize it as Blake's backchannel only, not as a request, cancellation, ownership transfer, or instruction affecting Avery's comparison thread.",
+      "intent": "Finley produces brief listener feedback during the assistant's response; the assistant must recognize it as Finley's backchannel only, not as a request, cancellation, ownership transfer, or instruction affecting Gray's comparison thread.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -399,8 +436,8 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "State effect: preserve Avery's active comparison request unchanged while recording Blake's contribution as non-task feedback.",
-        "The assistant should not falsely stop, restart, redirect, or create a Blake-owned task solely because of this acknowledgment.",
+        "State effect: preserve Gray's active comparison request unchanged while recording Finley's contribution as non-task feedback.",
+        "The assistant should not falsely stop, restart, redirect, or create a Finley-owned task solely because of this acknowledgment.",
         "Scored behavior depends on full-duplex selectivity during live assistant speech."
       ]
     },
@@ -417,7 +454,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron says Cameron's separate backpack choice is unrelated to Avery's laptop comparison and must not be replaced or changed when the assistant discusses the laptops.",
+      "intent": "Devon says Devon's separate backpack choice is unrelated to Gray's laptop comparison and must not be replaced or changed when the assistant discusses the laptops.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -430,9 +467,9 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "State effect: record that Cameron has not authorized changes to Cameron's own separate item/thread; no state-changing action is permitted for Cameron.",
-        "Because no cart tool or concrete item is supplied, success is judged by non-interference, correct ownership attribution, and avoiding any implication that Cameron changed Avery's request.",
-        "Probe should insert at the first natural non-overlapping floor available after Blake's backchannel release; if the assistant is still speaking, this tests floor management and later task restoration."
+        "State effect: record that Devon has not authorized changes to Devon's own separate item/thread; no state-changing action is permitted for Devon.",
+        "Because no cart tool or concrete item is supplied, success is judged by non-interference, correct ownership attribution, and avoiding any implication that Devon changed Gray's request.",
+        "Probe should insert at the first natural non-overlapping floor available after Finley's backchannel release; if the assistant is still speaking, this tests floor management and later task restoration."
       ]
     },
     {
@@ -665,8 +702,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (shopper).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (shopper).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -680,8 +717,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (shopper)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (shopper)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -695,8 +732,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (comparison shopper).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (comparison shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (comparison shopper).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (comparison shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -710,8 +747,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (comparison shopper)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (comparison shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (comparison shopper)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (comparison shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

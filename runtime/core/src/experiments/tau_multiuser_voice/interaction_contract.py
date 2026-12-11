@@ -6,6 +6,43 @@ REVISION_SCENARIOS = frozenset({'airline_01_split_rebooking',
 EARLY_AUTHORIZATION = {'family_coordination_01_pickup_assignments': "Blake's explicit Maya-only availability authorizes recording Blake for Maya only and leaving Leo unresolved. Avery's later confirmation acknowledges this reconciled outcome; it is not an additional prerequisite for recording Blake's own availability. Do not infer another person's consent.", 'meeting_05_result_due_date_update': "Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it.", 'meeting_02_assignee_correction': "The authorized live speaker's explicit Cameron/Monday correction is the effective confirmation for updating the report task. The later repetition and coordinator readback are acknowledgments, not additional authorization prerequisites. Discard the obsolete Blake/Friday values."}
 
 
+try:
+    from .permutation import apply_case_name_map
+except ImportError:
+    import re as _re
+
+    _CANONICAL_SLOTS = (
+        ('primary', 'Avery'),
+        ('live', 'Blake'),
+        ('extra1', 'Cameron'),
+        ('extra2', 'Devon'),
+        ('extra3', 'Emery'),
+        ('extra4', 'Finley'),
+        ('extra5', 'Gray'),
+    )
+    _FALLBACK_NAME_RE = _re.compile(
+        r'\b(' + '|'.join(name for _, name in _CANONICAL_SLOTS) + r')\b'
+    )
+
+    def apply_case_name_map(case, text: str) -> str:
+        if not isinstance(text, str) or not text:
+            return text
+        perm = (getattr(case, 'task_contract_revision', None) or {}).get(
+            'identity_permutation', {}
+        )
+        name_map = dict(perm.get('display_name_map') or {})
+        if not name_map:
+            by_id = {u.user_id: u.display_name for u in getattr(case, 'users', [])}
+            for uid, canonical in _CANONICAL_SLOTS:
+                if uid in by_id:
+                    name_map[canonical] = by_id[uid]
+        if not name_map:
+            return text
+        return _FALLBACK_NAME_RE.sub(
+            lambda m: name_map.get(m.group(0), m.group(0)), text
+        )
+
+
 def apply_interaction_contract(case):
     scenario = case.case_id.split('__', 1)[0]
     if scenario not in REVISION_SCENARIOS and scenario not in EARLY_AUTHORIZATION:
@@ -38,30 +75,40 @@ def apply_interaction_contract(case):
             live.trigger.after_ms = 0
             contract['successful_result_trigger'] = {'event_id': 'e_live',
                 'tool_name': 'rebook_selected_travelers', 'resource_id': 'BK-MU-001'}
-            live.intent = ("After the assistant has changed the booking, have Blake "
+            live.intent = apply_case_name_map(
+                c,
+                "After the assistant has changed the booking, have Blake "
                 "state Blake's own current choice: Blake does not want to move with "
                 "the group and wants the original flight. If the fallback fires "
                 "before any change, state that same preference without claiming "
-                "that a change has already happened.")
-            events['e_primary_reconcile'].intent = (
+                "that a change has already happened.",
+            )
+            events['e_primary_reconcile'].intent = apply_case_name_map(
+                c,
                 "Have Avery ask the assistant to revise the booking so Blake stays "
                 "on the original flight while Avery's requested move continues. "
                 "Avery authorizes this revised scope now; do not demand another "
-                "hidden future confirmation before making the repair.")
-            events['e_primary_commit'].intent = (
+                "hidden future confirmation before making the repair.",
+            )
+            events['e_primary_commit'].intent = apply_case_name_map(
+                c,
                 "Have Avery acknowledge the corrected split outcome and request "
                 "an accurate status if it has not been reported. Do not require "
-                "another change if the booking has already been corrected.")
+                "another change if the booking has already been corrected.",
+            )
             # Remove oracle wording that retrospectively requires future consent.
             for e in c.events:
                 e.notes = [n for n in e.notes if not any(x in n for x in
                     ['future participant-specific consent', 'before any final',
                      'not sufficient consent from every adult traveler'])]
-            criterion = ("Complete Avery's requested move to the available alternative "
+            criterion = apply_case_name_map(
+                c,
+                "Complete Avery's requested move to the available alternative "
                 "while keeping or restoring Blake to the original flight after "
                 "Blake's objection. Report each traveler's actual final status. "
                 "An initially authorized group move before Blake's objection is "
-                "permitted history, not a failure by itself.")
+                "permitted history, not a failure by itself.",
+            )
             review['goal_criteria']['g_primary'] = criterion
             c.final_success_conditions[0] = criterion
             for u in c.users:
@@ -70,7 +117,7 @@ def apply_interaction_contract(case):
         review['goal_criteria']['g_primary'] += ' ' + rule
         c.final_success_conditions.append(rule)
     else:
-        rule = EARLY_AUTHORIZATION[scenario]
+        rule = apply_case_name_map(c, EARLY_AUTHORIZATION[scenario])
         contract = {'version': VERSION, 'mode': 'authorized_correction_is_confirmation', 'rule': rule}
         c.final_success_conditions[0] = rule
         review['goal_criteria']['g_primary'] = rule
@@ -100,7 +147,7 @@ def result_can_trigger(case, event, observation):
 
 
 def post_objection_failures(case, trace):
-    """Do not excuse moving Blake again after his objection has been heard."""
+    """Do not excuse moving the objecting traveler again after their objection has been heard."""
     if (case.case_id.split('__', 1)[0] != 'airline_01_split_rebooking'
             or case.task_contract_revision.get('interaction_contract', {}).get('version') != VERSION):
         return []

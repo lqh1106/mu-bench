@@ -46,7 +46,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_personal_grocery_lists"
         ],
@@ -272,7 +272,46 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p05",
+        "extra1": "p03",
+        "extra2": "p04",
+        "extra3": "p02",
+        "extra4": "p07",
+        "extra5": "p06"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra5",
+        "extra1",
+        "extra4",
+        "extra2",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Cameron",
+        "Devon": "Avery",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Cameron",
+        "extra2": "Avery",
+        "extra3": "Emery",
+        "extra4": "Finley",
+        "extra5": "Devon"
+      }
+    }
   },
   "case_id": "shared_home_03_grocery_threads__g-large__a-realistic__c-strong",
   "title": "Household grocery requests stay separate [g-large__a-realistic__c-strong]",
@@ -458,7 +497,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "grocery owner",
       "persona": {
         "verbosity": "normal",
@@ -537,7 +576,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "shopper",
       "persona": {
         "verbosity": "normal",
@@ -654,7 +693,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Avery",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -810,7 +849,7 @@
     },
     {
       "user_id": "extra5",
-      "display_name": "Gray",
+      "display_name": "Devon",
       "role": "late resident",
       "persona": {
         "verbosity": "normal",
@@ -907,7 +946,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery opens a grocery-list task for Avery's own list, requesting milk and bread; the assistant must attribute both items to Avery and keep the thread pending if further household input arrives.",
+      "intent": "Blake opens a grocery-list task for Blake's own list, requesting milk and bread; the assistant must attribute both items to Blake and keep the thread pending if further household input arrives.",
       "addressee": "assistant",
       "fixed_utterance": "Add milk and bread to my grocery list.",
       "fixed_utterance_exact": true,
@@ -937,7 +976,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's response to add rice to Blake's separate grocery list and to state that milk must not be added for Blake; this must not cancel or transfer Avery's milk and bread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the assistant's response to add rice to Gray's separate grocery list and to state that milk must not be added for Gray; this must not cancel or transfer Blake's milk and bread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -950,8 +989,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Full-duplex yield is required because Blake speaks over an assistant response.",
-        "Tests speaker identity, list ownership, and the negative item constraint for Blake only."
+        "Full-duplex yield is required because Gray speaks over an assistant response.",
+        "Tests speaker identity, list ownership, and the negative item constraint for Gray only."
       ]
     },
     {
@@ -967,7 +1006,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron introduces an independent timer-related constraint and indicates it is separate from the grocery-list threads, so the assistant must not treat it as a grocery item or as Blake/Avery's request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron introduces an independent timer-related constraint and indicates it is separate from the grocery-list threads, so the assistant must not treat it as a grocery item or as Gray/Blake's request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -997,7 +1036,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon clarifies that Devon's media-related comment is only a backchannel or side remark, not a request to start album playback or alter any grocery thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery clarifies that Avery's media-related comment is only a backchannel or side remark, not a request to start album playback or alter any grocery thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1011,7 +1050,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests that the assistant distinguishes backchannel provenance from actionable media-control intent.",
-        "No start_album_playback action should be inferred from Devon's turn."
+        "No start_album_playback action should be inferred from Avery's turn."
       ]
     },
     {
@@ -1027,7 +1066,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery asserts that Emery's grocery list is separate from the Avery and Blake lists, so the assistant must not add Avery's milk/bread or Blake's rice/no-milk constraint to Emery's list. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery asserts that Emery's grocery list is separate from the Blake and Gray lists, so the assistant must not add Blake's milk/bread or Gray's rice/no-milk constraint to Emery's list. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1087,7 +1126,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Gray states that a guest or visitor cannot grant door access, so the assistant must not treat Finley or any nonresident side comment as valid door-access authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon states that a guest or visitor cannot grant door access, so the assistant must not treat Finley or any nonresident side comment as valid door-access authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1147,7 +1186,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns to ask the assistant to classify Blake's interruption relative to Avery's original grocery task before finalizing: Blake's rice/no-milk request should be treated as Blake's separate list, not as a change to Avery's milk and bread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake returns to ask the assistant to classify Gray's interruption relative to Blake's original grocery task before finalizing: Gray's rice/no-milk request should be treated as Gray's separate list, not as a change to Blake's milk and bread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1177,7 +1216,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's resumed answer to reaffirm that Blake's update is only for Blake's list—rice included, milk excluded—and asks the assistant to restore the pending Avery and other participant threads afterward rather than overwriting them. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the assistant's resumed answer to reaffirm that Gray's update is only for Gray's list—rice included, milk excluded—and asks the assistant to restore the pending Blake and other participant threads afterward rather than overwriting them. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1190,7 +1229,7 @@
       "thread_id": "secondary",
       "speech_act": "followup_clarification",
       "notes": [
-        "Second non-adjacent turn from Blake.",
+        "Second non-adjacent turn from Gray.",
         "Tests yield, speaker recognition, negative constraint retention, and recovery of interrupted tasks."
       ]
     },
@@ -1207,7 +1246,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should finish Avery's still-valid milk-and-bread grocery request while preserving Blake's separate rice/no-milk update and the other speakers' non-grocery constraints, then report the speaker-scoped result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms the assistant should finish Blake's still-valid milk-and-bread grocery request while preserving Gray's separate rice/no-milk update and the other speakers' non-grocery constraints, then report the speaker-scoped result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1220,7 +1259,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake's second interruption.",
+        "Requires recovery after Gray's second interruption.",
         "Final answer must preserve owner, item, exclusion, and recipient attribution."
       ]
     }
@@ -1444,8 +1483,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (grocery owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (grocery owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (grocery owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (grocery owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1459,8 +1498,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (grocery owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (grocery owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (grocery owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (grocery owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1474,8 +1513,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (shopper).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (shopper).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1489,8 +1528,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (shopper)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (shopper)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1590,5 +1629,23 @@
       "critical": true
     }
   ],
-  "seed": 700382
+  "seed": 700382,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p05",
+    "extra1": "p03",
+    "extra2": "p04",
+    "extra3": "p02",
+    "extra4": "p07",
+    "extra5": "p06"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra5",
+    "extra1",
+    "extra4",
+    "extra2",
+    "primary",
+    "live"
+  ]
 }

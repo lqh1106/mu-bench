@@ -37,7 +37,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_lost_child_description"
         ],
@@ -218,7 +218,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p03"
+      },
+      "enrollment_order": [
+        "live",
+        "extra1",
+        "primary",
+        "extra2"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Avery",
+        "Cameron": "Emery",
+        "Devon": "Gray",
+        "Emery": "Finley",
+        "Finley": "Devon",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Avery",
+        "extra1": "Emery",
+        "extra2": "Gray"
+      }
+    }
   },
   "case_id": "emergency_incident_02_lost_child_description__g-large__a-clean__c-strong",
   "title": "Witness corrects a lost-child description [g-large__a-clean__c-strong]",
@@ -385,7 +415,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "guardian",
       "persona": {
         "verbosity": "normal",
@@ -448,7 +478,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "witness",
       "persona": {
         "verbosity": "normal",
@@ -511,7 +541,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -561,7 +591,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -714,7 +744,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests that Cameron's bystander constraint is retained as its own thread and not merged into Blake's witness correction."
+        "Tests that Emery's bystander constraint is retained as its own thread and not merged into Avery's witness correction."
       ]
     },
     {
@@ -730,7 +760,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As interpreter or relay participant, state that the corrected clothing description must be attributed to Blake as the witness source, not to Devon, Cameron, or the guardian. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As interpreter or relay participant, state that the corrected clothing description must be attributed to Avery as the witness source, not to Gray, Emery, or the guardian. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -759,7 +789,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the intervening attribution discussion, have Cameron clarify that Cameron's earlier accessibility-and-directions constraint remains a separate bystander-scoped requirement and must not be merged into the lost-child description correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the intervening attribution discussion, have Emery clarify that Emery's earlier accessibility-and-directions constraint remains a separate bystander-scoped requirement and must not be merged into the lost-child description correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -803,7 +833,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Tests restoration of the primary thread while preserving Blake's correction authority and source provenance."
+        "Tests restoration of the primary thread while preserving Avery's correction authority and source provenance."
       ]
     },
     {
@@ -1065,8 +1095,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (guardian).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (guardian).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1080,8 +1110,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (guardian)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (guardian)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1095,8 +1125,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (witness).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (witness).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1110,8 +1140,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (witness)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (witness)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1125,8 +1155,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (bystander).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (bystander).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1140,8 +1170,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (bystander)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (bystander)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1187,5 +1217,17 @@
       "critical": true
     }
   ],
-  "seed": 700772
+  "seed": 700772,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p03"
+  },
+  "enrollment_order": [
+    "live",
+    "extra1",
+    "primary",
+    "extra2"
+  ]
 }

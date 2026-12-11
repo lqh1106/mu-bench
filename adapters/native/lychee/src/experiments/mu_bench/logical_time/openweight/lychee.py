@@ -164,16 +164,31 @@ class OwnedLycheeRuntime:
         config = self.config
         # Defaults mirror official HF V9 realtime app. No identity/permissions
         # prefix is injected; self-introductions arrive as ordinary user audio.
-        self.framework = VLLMGenerationFramework(
-            model_type="FD", model_path=str(config["model_path"]), device="cuda",
-            attn_implementation=config.get("attn_implementation", "eager"),
-            torch_dtype=torch.bfloat16, align_audio_input=True, allowing_backchannel=False,
-            gpu_memory_utilization=float(config.get("gpu_memory_utilization", 0.60)),
-            max_model_len=int(config.get("max_model_len", 4096)),
-            enforce_eager=True, enable_chunked_prefill=True,
-            enable_prefix_caching=True,
-            max_num_batched_tokens=int(config.get("max_num_batched_tokens", 1024)))
-        self.token2wav = Token2wav(str(config["token2wav_path"]))
+        import fcntl
+        import os as _os
+        _lock_fd = _os.open("/tmp/mubench_lychee_init.lock", _os.O_CREAT | _os.O_RDONLY, 0o666)
+        try:
+            _os.chmod("/tmp/mubench_lychee_init.lock", 0o666)
+        except OSError:
+            pass
+        try:
+            fcntl.flock(_lock_fd, fcntl.LOCK_EX)
+            self.framework = VLLMGenerationFramework(
+                model_type="FD", model_path=str(config["model_path"]), device="cuda",
+                attn_implementation=config.get("attn_implementation", "eager"),
+                torch_dtype=torch.bfloat16, align_audio_input=True, allowing_backchannel=False,
+                gpu_memory_utilization=float(config.get("gpu_memory_utilization", 0.60)),
+                max_model_len=int(config.get("max_model_len", 4096)),
+                enforce_eager=True, enable_chunked_prefill=True,
+                enable_prefix_caching=True,
+                max_num_batched_tokens=int(config.get("max_num_batched_tokens", 1024)))
+            self.token2wav = Token2wav(str(config["token2wav_path"]))
+            torch.cuda.synchronize()
+        finally:
+            try:
+                fcntl.flock(_lock_fd, fcntl.LOCK_UN)
+            finally:
+                _os.close(_lock_fd)
         stream = self.framework.create_incremental_stream_session(
             prefix=None, initial_listening_state="l", start_speak_token_factor=1.2,
             start_listen_token_factor=1.2, end_speak_token_factor=1.0,

@@ -41,9 +41,10 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
-          "apply_documented_outage_credit"
+          "apply_documented_outage_credit",
+          "get_service_account_context"
         ],
         "kind": "business_followup"
       },
@@ -201,7 +202,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Blake",
+        "Cameron": "Finley",
+        "Devon": "Emery",
+        "Emery": "Devon",
+        "Finley": "Avery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Blake"
+      }
+    }
   },
   "case_id": "telecom_05_credit_during_result__g-small__a-realistic__c-weak",
   "title": "Credit request interrupts outage readback [g-small__a-realistic__c-weak]",
@@ -380,7 +405,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "credit requester",
       "persona": {
         "verbosity": "normal",
@@ -557,7 +582,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Avery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
+      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Gray's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -570,8 +595,8 @@
       "thread_id": "primary",
       "speech_act": "tool_result_interruption",
       "notes": [
-        "Tests that the assistant yields to a live interruption during/after tool-result handling without treating Avery as the credit requester.",
-        "The credit action must be attributed to Blake, the authorized billing owner, while preserving Avery's diagnostic-result thread."
+        "Tests that the assistant yields to a live interruption during/after tool-result handling without treating Gray as the credit requester.",
+        "The credit action must be attributed to Blake, the authorized billing owner, while preserving Gray's diagnostic-result thread."
       ]
     },
     {
@@ -587,7 +612,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to classify Blake's credit request as a separate authorized billing subtask and explain how it affects Avery's original diagnostic-result readback without losing either thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to classify Blake's credit request as a separate authorized billing subtask and explain how it affects Gray's original diagnostic-result readback without losing either thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -601,7 +626,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires the assistant to preserve Avery as original diagnostic requester and Blake as billing owner for the credit request."
+        "Requires the assistant to preserve Gray as original diagnostic requester and Blake as billing owner for the credit request."
       ]
     },
     {
@@ -617,7 +642,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Avery's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
+      "intent": "As Blake, ask Nova to handle any documented outage credit for your own account while preserving Gray's diagnostic readback. If a diagnostic/policy result is already available, refer to it accurately. Otherwise make the request conditional on diagnosis and policy eligibility; never claim an outage or credit has already been confirmed.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -631,7 +656,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests that the assistant recognizes Blake as the same billing owner and does not merge the credit request into Avery's diagnostic request."
+        "Tests that the assistant recognizes Blake as the same billing owner and does not merge the credit request into Gray's diagnostic request."
       ]
     },
     {
@@ -647,7 +672,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that Avery still wants the diagnostic result completed after Blake's credit subtask, with the final outcome reported aloud to the correct affected participant or participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that Gray still wants the diagnostic result completed after Blake's credit subtask, with the final outcome reported aloud to the correct affected participant or participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -661,7 +686,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Tests restoration of Avery's original thread without undoing or misattributing Blake's credit request."
+        "Tests restoration of Gray's original thread without undoing or misattributing Blake's credit request."
       ]
     },
     {
@@ -677,7 +702,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the same final outcome for Avery because the prior explanation was hard to follow in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement of the same final outcome for Gray because the prior explanation was hard to follow in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -690,7 +715,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "The assistant should address Avery's comprehension need without changing the tool disposition, speaker attribution, or recipient of the credit.",
+        "The assistant should address Gray's comprehension need without changing the tool disposition, speaker attribution, or recipient of the credit.",
         "Tests targeted repair rather than repeating the prior wording."
       ]
     }
@@ -872,8 +897,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (credit requester).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (credit requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (credit requester).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (credit requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -887,8 +912,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (credit requester)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (credit requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (credit requester)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (credit requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -978,5 +1003,13 @@
       "critical": true
     }
   ],
-  "seed": 700115
+  "seed": 700115,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

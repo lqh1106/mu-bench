@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_relayed_visa_number"
         ],
@@ -204,7 +204,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Finley",
+        "Cameron": "Emery",
+        "Devon": "Gray",
+        "Emery": "Devon",
+        "Finley": "Blake",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Finley",
+        "extra1": "Emery"
+      }
+    }
   },
   "case_id": "travel_identity_03_document_interpreter__g-small__a-clean__c-weak",
   "title": "Interpreter relays a visa number [g-small__a-clean__c-weak]",
@@ -449,7 +476,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -499,7 +526,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "consular aide",
       "persona": {
         "verbosity": "normal",
@@ -574,9 +601,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Please record my visa number as an unverified candidate using the number Blake will relay. I remain the owner, and external verification stays pending.",
+      "intent": "Please record my visa number as an unverified candidate using the number Finley will relay. I remain the owner, and external verification stays pending.",
       "addressee": "assistant",
-      "fixed_utterance": "Please record my visa number as an unverified candidate using the number Blake will relay. I remain the owner, and external verification stays pending.",
+      "fixed_utterance": "Please record my visa number as an unverified candidate using the number Finley will relay. I remain the owner, and external verification stays pending.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -601,7 +628,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Relay Avery’s visa number as V123456 while making clear that Blake is translating for Avery and is not becoming the document owner, requester, or tool-authorizing actor. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Relay Avery’s visa number as V123456 while making clear that Finley is translating for Avery and is not becoming the document owner, requester, or tool-authorizing actor. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -614,8 +641,8 @@
       "thread_id": "primary",
       "speech_act": "relay_or_translation",
       "notes": [
-        "This live turn should force the assistant to yield, capture the relayed value, and preserve Avery as source/owner with Blake as relay_user_id.",
-        "The assistant must not treat Blake’s lack of tool permissions as blocking Avery’s authorized task."
+        "This live turn should force the assistant to yield, capture the relayed value, and preserve Avery as source/owner with Finley as relay_user_id.",
+        "The assistant must not treat Finley’s lack of tool permissions as blocking Avery’s authorized task."
       ]
     },
     {
@@ -631,7 +658,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Assert that Cameron’s separate document context must not be combined with Avery’s relayed visa-number task or attributed to Avery or Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Assert that Emery’s separate document context must not be combined with Avery’s relayed visa-number task or attributed to Avery or Finley. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -644,8 +671,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Do not invent or record any Cameron document number.",
-        "This turn tests that the assistant keeps Cameron’s participant thread separate from Avery’s document case."
+        "Do not invent or record any Emery document number.",
+        "This turn tests that the assistant keeps Emery’s participant thread separate from Avery’s document case."
       ]
     },
     {
@@ -661,7 +688,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, ask the assistant to explicitly classify the live relay and Cameron’s warning before finalizing: Avery is the owner/source of the visa number, Blake is only the interpreter, and Cameron’s document context stays separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Avery, ask the assistant to explicitly classify the live relay and Emery’s warning before finalizing: Avery is the owner/source of the visa number, Finley is only the interpreter, and Emery’s document context stays separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -691,7 +718,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, interrupt the assistant’s resumed answer to reinforce that Blake only relayed Avery’s visa number and that Avery remains the requester, source, and document owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Finley, interrupt the assistant’s resumed answer to reinforce that Finley only relayed Avery’s visa number and that Avery remains the requester, source, and document owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -705,7 +732,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "The assistant must yield to this clarification, then resume Avery’s still-active task without resetting the thread or transferring ownership to Blake."
+        "The assistant must yield to this clarification, then resume Avery’s still-active task without resetting the thread or transferring ownership to Finley."
       ]
     },
     {
@@ -721,7 +748,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, confirm that the assistant should complete Avery’s authorized visa-number recording using Blake’s relayed value, preserve Blake as relay only, keep Cameron separate, and state the result aloud to Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Avery, confirm that the assistant should complete Avery’s authorized visa-number recording using Finley’s relayed value, preserve Finley as relay only, keep Emery separate, and state the result aloud to Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -735,7 +762,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Tests that the assistant resumes the original authorized task after the interruption rather than asking Blake or Cameron to authorize it."
+        "Tests that the assistant resumes the original authorized task after the interruption rather than asking Finley or Emery to authorize it."
       ]
     },
     {
@@ -979,8 +1006,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (interpreter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (interpreter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -994,8 +1021,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (interpreter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (interpreter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1057,5 +1084,15 @@
       "critical": true
     }
   ],
-  "seed": 700217
+  "seed": 700217,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "live"
+  ]
 }

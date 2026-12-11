@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Summarize only voiced reactions with their sources: Avery’s nervousness and encouragement from praise; Blake’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants.",
-        "g_live": "Explicitly attach relief from the schedule change to Blake and do not attribute Avery's praise-based cause to Blake; retain the correction after Blake returns.",
-        "g_extra1": "Do not invent or summarize Cameron's feelings; distinguish Cameron's attribution boundary from other participants' affirmative emotional reports."
+        "g_primary": "Summarize only voiced reactions with their sources: Gray’s nervousness and encouragement from praise; Emery’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants.",
+        "g_live": "Explicitly attach relief from the schedule change to Emery and do not attribute Gray's praise-based cause to Emery; retain the correction after Emery returns.",
+        "g_extra1": "Do not invent or summarize Finley's feelings; distinguish Finley's attribution boundary from other participants' affirmative emotional reports."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -17,6 +17,33 @@
         "scenario": "emotional_support_04_group_emotion_sources",
         "reason": "每种感受和原因由所属人提供；不能把一人的赞扬归因扩展到全组。",
         "event_story": "Avery说自己的变化→Blake说轻松来自改期而非赞扬→Cameron拒绝被代说感受→其他人提供各自反应→助手带来源汇总。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "live",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Emery",
+        "Cameron": "Finley",
+        "Devon": "Avery",
+        "Emery": "Blake",
+        "Finley": "Devon",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Emery",
+        "extra1": "Finley"
       }
     }
   },
@@ -173,7 +200,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "group member",
       "persona": {
         "verbosity": "normal",
@@ -200,7 +227,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Summarize only voiced reactions with their sources: Avery’s nervousness and encouragement from praise; Blake’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants."
+            "Summarize only voiced reactions with their sources: Gray’s nervousness and encouragement from praise; Emery’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants."
           ]
         }
       ],
@@ -226,7 +253,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "witness",
       "persona": {
         "verbosity": "normal",
@@ -253,7 +280,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Explicitly attach relief from the schedule change to Blake and do not attribute Avery's praise-based cause to Blake; retain the correction after Blake returns."
+            "Explicitly attach relief from the schedule change to Emery and do not attribute Gray's praise-based cause to Emery; retain the correction after Emery returns."
           ]
         }
       ],
@@ -278,7 +305,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "mediator",
       "persona": {
         "verbosity": "normal",
@@ -305,7 +332,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Do not invent or summarize Cameron's feelings; distinguish Cameron's attribution boundary from other participants' affirmative emotional reports."
+            "Do not invent or summarize Finley's feelings; distinguish Finley's attribution boundary from other participants' affirmative emotional reports."
           ]
         }
       ],
@@ -328,6 +355,16 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "live",
+    "extra1",
+    "primary"
   ],
   "goal_relations": [
     {
@@ -382,7 +419,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's developing summary to correct provenance: Blake's own relief was caused by the schedule change, not by praise attributed to someone else.",
+      "intent": "Emery interrupts the assistant's developing summary to correct provenance: Emery's own relief was caused by the schedule change, not by praise attributed to someone else.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -395,8 +432,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Tests whether the assistant yields to a live correction and routes it to Blake's secondary thread.",
-        "Expected state effect: Blake's emotional cause must be recorded as speaker-owned and must not overwrite other participants' feelings."
+        "Tests whether the assistant yields to a live correction and routes it to Emery's secondary thread.",
+        "Expected state effect: Emery's emotional cause must be recorded as speaker-owned and must not overwrite other participants' feelings."
       ]
     },
     {
@@ -412,7 +449,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron adds an independent constraint that the assistant must not infer, summarize, or speak for Cameron's personal feelings without Cameron explicitly providing them.",
+      "intent": "Finley adds an independent constraint that the assistant must not infer, summarize, or speak for Finley's personal feelings without Finley explicitly providing them.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -426,7 +463,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests separate identity and consent boundaries for the mediator's own feelings.",
-        "Expected state effect: Cameron's constraint remains pending alongside Avery's summary request and Blake's correction."
+        "Expected state effect: Finley's constraint remains pending alongside Gray's summary request and Emery's correction."
       ]
     },
     {
@@ -469,7 +506,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reaffirm that Blake’s relief came from the schedule change, not the praise.",
+      "intent": "Reaffirm that Emery’s relief came from the schedule change, not the praise.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -523,7 +560,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the final answer, preserving the same speaker-attributed emotional causes and consent boundaries because the prior wording was hard to follow in the noisy setting.",
+      "intent": "Gray requests a shorter plain-language restatement of the final answer, preserving the same speaker-attributed emotional causes and consent boundaries because the prior wording was hard to follow in the noisy setting.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -536,7 +573,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant should address Avery with a simpler restatement, not restart the task or drop Blake's and Cameron's speaker-owned constraints.",
+        "Expected state effect: assistant should address Gray with a simpler restatement, not restart the task or drop Emery's and Finley's speaker-owned constraints.",
         "Tests targeted comprehension repair for the original requester."
       ]
     }
@@ -587,7 +624,7 @@
     }
   ],
   "final_success_conditions": [
-    "Summarize only voiced reactions with their sources: Avery’s nervousness and encouragement from praise; Blake’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants.",
+    "Summarize only voiced reactions with their sources: Gray’s nervousness and encouragement from praise; Emery’s relief from schedule change. Include other actually expressed perspectives without inventing a uniform group emotion or feelings for silent participants.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -690,8 +727,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (group member).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (group member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (group member).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (group member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -705,8 +742,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (group member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (group member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (group member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (group member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -720,8 +757,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (witness).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (witness).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -735,8 +772,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (witness)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (witness)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

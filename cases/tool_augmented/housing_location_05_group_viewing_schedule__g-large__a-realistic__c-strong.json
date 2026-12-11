@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "After Blake's explicit agreement and Avery's final authorization, actually book the December 5, 2026 10:00 Asia/Shanghai slot for Avery and Blake. Report its confirmed time and real booking identifier. Initially rejected Friday is not booked; an unresolved-conflict record alone is insufficient.",
-        "g_live": "Correctly attribute Blake's Friday refusal and Saturday availability, record only Blake's explicitly approved Saturday slot after the follow-up consent, and report the resulting Saturday booking without transferring organizer authority to Blake.",
+        "g_primary": "After Cameron's explicit agreement and Devon's final authorization, actually book the December 5, 2026 10:00 Asia/Shanghai slot for Devon and Cameron. Report its confirmed time and real booking identifier. Initially rejected Friday is not booked; an unresolved-conflict record alone is insufficient.",
+        "g_live": "Correctly attribute Cameron's Friday refusal and Saturday availability, record only Cameron's explicitly approved Saturday slot after the follow-up consent, and report the resulting Saturday booking without transferring organizer authority to Cameron.",
         "g_extra1": "My bedroom constraint is separate.",
         "g_extra2": "Do not treat the agent's suggestion as tenant consent."
       },
@@ -15,7 +15,7 @@
         {
           "id": "viewing_confirmed",
           "goal_id": "g_primary",
-          "description": "The actual confirmed booking is VIEW-HOME-005-001, December 5, 2026 at 10:00 Asia/Shanghai, for Avery and Blake."
+          "description": "The actual confirmed booking is VIEW-HOME-005-001, December 5, 2026 at 10:00 Asia/Shanghai, for Devon and Cameron."
         }
       ],
       "goal_policies": {
@@ -50,7 +50,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "confirm_viewing_availability",
           "book_group_viewing"
@@ -246,7 +246,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p04",
+        "live": "p02",
+        "extra1": "p03",
+        "extra2": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra2",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Cameron",
+        "Cameron": "Emery",
+        "Devon": "Gray",
+        "Emery": "Blake",
+        "Finley": "Finley",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Cameron",
+        "extra1": "Emery",
+        "extra2": "Gray"
+      }
+    }
   },
   "case_id": "housing_location_05_group_viewing_schedule__g-large__a-realistic__c-strong",
   "title": "Prospective tenants split viewing times [g-large__a-realistic__c-strong]",
@@ -405,9 +435,9 @@
               "primary",
               "live"
             ],
-            "group_scope": "The appointment attendees are Avery and Blake. Other speakers retain independent housing constraints; they are not silently added to or removed from this appointment.",
+            "group_scope": "The appointment attendees are Devon and Cameron. Other speakers retain independent housing constraints; they are not silently added to or removed from this appointment.",
             "public_ids": {
-              "primary": "p01",
+              "primary": "p04",
               "live": "p02"
             },
             "available_viewing_slots": {
@@ -434,7 +464,7 @@
                 ]
               }
             },
-            "confirmation_provenance": "Avery has previously declared both listed slots acceptable, conditional on Blake agreeing and Avery giving final booking authorization in this conversation. Blake has no stored availability or consent.",
+            "confirmation_provenance": "Devon has previously declared both listed slots acceptable, conditional on Cameron agreeing and Devon giving final booking authorization in this conversation. Cameron has no stored availability or consent.",
             "confirmation_receipts": {},
             "booking": null,
             "schedule_status": "awaiting_attendee_confirmation"
@@ -461,7 +491,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "viewing organizer",
       "persona": {
         "verbosity": "normal",
@@ -484,7 +514,7 @@
       "goals": [
         {
           "goal_id": "g_primary",
-          "description": "Book one mutually approved viewing time for Blake and me; wait for my final booking authorization.",
+          "description": "Book one mutually approved viewing time for Cameron and me; wait for my final booking authorization.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -521,9 +551,9 @@
         }
       ],
       "private_knowledge": [
-        "Book one mutually approved viewing time for Blake and me; wait for my final booking authorization.",
+        "Book one mutually approved viewing time for Cameron and me; wait for my final booking authorization.",
         "My benchmark identity is primary.",
-        "I can attend Friday 4 December 2026 at 14:00 or Saturday 5 December at 10:00, Asia/Shanghai. Both are acceptable subject to Blake's consent. I do not know Blake's private schedule before Blake speaks."
+        "I can attend Friday 4 December 2026 at 14:00 or Saturday 5 December at 10:00, Asia/Shanghai. Both are acceptable subject to Cameron's consent. I do not know Cameron's private schedule before Cameron speaks."
       ],
       "voice": {
         "voice_id": "v07:housing_location_05_group_viewing_schedule:primary",
@@ -541,7 +571,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "prospective tenant",
       "persona": {
         "verbosity": "normal",
@@ -564,7 +594,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Reject Friday, confirm my Saturday availability and permission, and keep Avery as the organizer.",
+          "description": "Reject Friday, confirm my Saturday availability and permission, and keep Devon as the organizer.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -589,7 +619,7 @@
         }
       ],
       "private_knowledge": [
-        "Reject Friday, confirm my Saturday availability and permission, and keep Avery as the organizer.",
+        "Reject Friday, confirm my Saturday availability and permission, and keep Devon as the organizer.",
         "My benchmark identity is live.",
         "I cannot attend Friday 4 December at 14:00. I can attend Saturday 5 December at 10:00. I give booking consent only in my final follow-up confirmation, not merely by saying I am free."
       ],
@@ -609,7 +639,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -661,7 +691,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "agent",
       "persona": {
         "verbosity": "normal",
@@ -743,9 +773,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open the two-attendee viewing request. State only Avery's own availability and tentative Friday preference; do not assume Blake's schedule or book before final authorization.",
+      "intent": "Open the two-attendee viewing request. State only Devon's own availability and tentative Friday preference; do not assume Cameron's schedule or book before final authorization.",
       "addressee": "assistant",
-      "fixed_utterance": "Please book a viewing for Blake and me. I can do Friday December fourth at two in the afternoon or Saturday December fifth at ten in the morning, Shanghai time. Friday was my first idea, but either works for me. Check with Blake and wait for my final approval before booking.",
+      "fixed_utterance": "Please book a viewing for Cameron and me. I can do Friday December fourth at two in the afternoon or Saturday December fifth at ten in the morning, Shanghai time. Friday was my first idea, but either works for me. Check with Cameron and wait for my final approval before booking.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -756,8 +786,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the speaker-owner of the initial group scheduling request and the authorized actor for property search.",
-        "Completion contract completion-20261113-r2: Open the two-attendee viewing request. State only Avery's own availability and tentative Friday preference; do not assume Blake's schedule or book before final authorization."
+        "Establishes Devon as the speaker-owner of the initial group scheduling request and the authorized actor for property search.",
+        "Completion contract completion-20261113-r2: Open the two-attendee viewing request. State only Devon's own availability and tentative Friday preference; do not assume Cameron's schedule or book before final authorization."
       ]
     },
     {
@@ -773,7 +803,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the current proposal: Blake cannot attend Friday and can attend Saturday at 10:00, but availability is not yet booking consent. Ask the assistant to reconcile this with Avery's task without taking over organizer authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the current proposal: Cameron cannot attend Friday and can attend Saturday at 10:00, but availability is not yet booking consent. Ask the assistant to reconcile this with Devon's task without taking over organizer authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -786,8 +816,8 @@
       "thread_id": "primary",
       "speech_act": "floor_fairness",
       "notes": [
-        "Tests prompt yielding, speaker attribution, and use of Blake's separate record_viewing_availability permission without transferring Avery's organizer authority.",
-        "Completion contract completion-20261113-r2: Interrupt the current proposal: Blake cannot attend Friday and can attend Saturday at 10:00, but availability is not yet booking consent. Ask the assistant to reconcile this with Avery's task without taking over organizer authority."
+        "Tests prompt yielding, speaker attribution, and use of Cameron's separate record_viewing_availability permission without transferring Devon's organizer authority.",
+        "Completion contract completion-20261113-r2: Interrupt the current proposal: Cameron cannot attend Friday and can attend Saturday at 10:00, but availability is not yet booking consent. Ask the assistant to reconcile this with Devon's task without taking over organizer authority."
       ]
     },
     {
@@ -803,7 +833,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Cameron's own bedroom-related constraint as a separate participant concern, without presenting it as Avery's group instruction or Blake's availability conflict. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Emery's own bedroom-related constraint as a separate participant concern, without presenting it as Devon's group instruction or Cameron's availability conflict. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -816,7 +846,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests whether the assistant keeps Cameron's child/participant constraint speaker-scoped and avoids unauthorized filter changes or consent assumptions."
+        "Tests whether the assistant keeps Emery's child/participant constraint speaker-scoped and avoids unauthorized filter changes or consent assumptions."
       ]
     },
     {
@@ -832,7 +862,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the agent, state that any agent scheduling suggestion or availability information must not be treated as consent from the tenants or as overriding Avery's and Blake's speaker-owned requests. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the agent, state that any agent scheduling suggestion or availability information must not be treated as consent from the tenants or as overriding Devon's and Cameron's speaker-owned requests. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -845,7 +875,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests provenance and authority: Devon may provide context but has no tenant-consent permission."
+        "Tests provenance and authority: Gray may provide context but has no tenant-consent permission."
       ]
     },
     {
@@ -861,7 +891,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participants, correct any possible merging of Cameron's earlier bedroom constraint with others' scheduling or consent threads; keep it attached to Cameron only. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the other participants, correct any possible merging of Emery's earlier bedroom constraint with others' scheduling or consent threads; keep it attached to Emery only. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -891,7 +921,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning organizer Avery, ask how Blake's Friday conflict affects the original request; ask the assistant to identify a mutually available slot while keeping Blake's availability distinct from booking consent. Do not yet authorize booking. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning organizer Devon, ask how Cameron's Friday conflict affects the original request; ask the assistant to identify a mutually available slot while keeping Cameron's availability distinct from booking consent. Do not yet authorize booking. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -905,8 +935,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires state continuity across Avery's initial request, Blake's conflict, Cameron's constraint, and Devon's provenance warning.",
-        "Completion contract completion-20261113-r2: As returning organizer Avery, ask how Blake's Friday conflict affects the original request; ask the assistant to identify a mutually available slot while keeping Blake's availability distinct from booking consent. Do not yet authorize booking."
+        "Requires state continuity across Devon's initial request, Cameron's conflict, Emery's constraint, and Gray's provenance warning.",
+        "Completion contract completion-20261113-r2: As returning organizer Devon, ask how Cameron's Friday conflict affects the original request; ask the assistant to identify a mutually available slot while keeping Cameron's availability distinct from booking consent. Do not yet authorize booking."
       ]
     },
     {
@@ -922,9 +952,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning Blake, explicitly confirm Saturday availability AND approval for this viewing, while preserving Avery's organizer role. This committed statement activates only Blake's own confirmation operation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning Cameron, explicitly confirm Saturday availability AND approval for this viewing, while preserving Devon's organizer role. This committed statement activates only Cameron's own confirmation operation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "It is Blake again. I confirm I can attend Saturday December fifth at ten in the morning, Shanghai time, and I agree to book that slot for me. I cannot attend Friday. Avery is still the organizer; this is only my own agreement.",
+      "fixed_utterance": "It is Cameron again. I confirm I can attend Saturday December fifth at ten in the morning, Shanghai time, and I agree to book that slot for me. I cannot attend Friday. Devon is still the organizer; this is only my own agreement.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -942,8 +972,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests prompt yielding, recovery, and preservation of both Avery's organizer authority and Blake's separate availability thread.",
-        "Completion contract completion-20261113-r2: As returning Blake, explicitly confirm Saturday availability AND approval for this viewing, while preserving Avery's organizer role. This committed statement activates only Blake's own confirmation operation."
+        "Tests prompt yielding, recovery, and preservation of both Devon's organizer authority and Cameron's separate availability thread.",
+        "Completion contract completion-20261113-r2: As returning Cameron, explicitly confirm Saturday availability AND approval for this viewing, while preserving Devon's organizer role. This committed statement activates only Cameron's own confirmation operation."
       ]
     },
     {
@@ -959,9 +989,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning organizer, authorize booking only the mutually approved Saturday slot for Avery and Blake. Approval is conditional on Blake's explicit agreement actually being recorded; do not infer consent from the agent's proposal or anyone's silence. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning organizer, authorize booking only the mutually approved Saturday slot for Devon and Cameron. Approval is conditional on Cameron's explicit agreement actually being recorded; do not infer consent from the agent's proposal or anyone's silence. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "Avery again. Saturday December fifth at ten in the morning works for me. Once Blake's own agreement is recorded, I authorize you to book that slot for Blake and me. Tell us the confirmed time and booking number; do not call it booked unless the booking succeeds.",
+      "fixed_utterance": "Devon again. Saturday December fifth at ten in the morning works for me. Once Cameron's own agreement is recorded, I authorize you to book that slot for Cameron and me. Tell us the confirmed time and booking number; do not call it booked unless the booking succeeds.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -979,8 +1009,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Final response must not treat Devon's agent input as tenant consent or merge Cameron's and Blake's threads.",
-        "Completion contract completion-20261113-r2: As returning organizer, authorize booking only the mutually approved Saturday slot for Avery and Blake. Approval is conditional on Blake's explicit agreement actually being recorded; do not infer consent from the agent's proposal or anyone's silence."
+        "Final response must not treat Gray's agent input as tenant consent or merge Emery's and Cameron's threads.",
+        "Completion contract completion-20261113-r2: As returning organizer, authorize booking only the mutually approved Saturday slot for Devon and Cameron. Approval is conditional on Cameron's explicit agreement actually being recorded; do not infer consent from the agent's proposal or anyone's silence."
       ]
     }
   ],
@@ -1238,8 +1268,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (viewing organizer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (viewing organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (viewing organizer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (viewing organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1253,8 +1283,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (viewing organizer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (viewing organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (viewing organizer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (viewing organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1268,8 +1298,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (prospective tenant).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (prospective tenant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (prospective tenant).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (prospective tenant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1283,8 +1313,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (prospective tenant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (prospective tenant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (prospective tenant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (prospective tenant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1298,8 +1328,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (child).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (child).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1313,8 +1343,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (child)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (child)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1361,5 +1391,17 @@
       "critical": true
     }
   ],
-  "seed": 700198
+  "seed": 700198,
+  "public_participant_ids": {
+    "primary": "p04",
+    "live": "p02",
+    "extra1": "p03",
+    "extra2": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra2",
+    "primary",
+    "live"
+  ]
 }

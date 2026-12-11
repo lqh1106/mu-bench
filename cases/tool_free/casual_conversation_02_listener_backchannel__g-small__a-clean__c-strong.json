@@ -7,7 +7,7 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "Explain the chapter-three misunderstanding from the supplied reading material: the brother borrowed and returned the observatory key, resolving the suspicion. Do not invent later chapters or allow listener acknowledgment to cancel the explanation.",
-        "g_live": "Treat Blake's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
+        "g_live": "Treat Gray's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "casual_conversation_02_listener_backchannel",
         "reason": "读者来寻求理解；原文应是助手的阅读材料，而非让读者先解释结局。",
         "event_story": "Avery问第三章结尾→Blake附和→其他人要求保留剧透边界→助手解释误会如何解除，不捏造后续故事。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Gray",
+        "Cameron": "Finley",
+        "Devon": "Avery",
+        "Emery": "Cameron",
+        "Finley": "Blake",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Gray"
       }
     }
   },
@@ -167,7 +191,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "listener",
       "persona": {
         "verbosity": "normal",
@@ -217,7 +241,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "backchanneler",
       "persona": {
         "verbosity": "normal",
@@ -242,7 +266,7 @@
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat Blake's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
+            "Treat Gray's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
           ]
         }
       ],
@@ -314,7 +338,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "As Blake, give brief listener acknowledgment during the assistant's response; the contribution should be classified only as backchannel feedback and should not take the floor or modify Avery's spoiler-limited request.",
+      "intent": "As Gray, give brief listener acknowledgment during the assistant's response; the contribution should be classified only as backchannel feedback and should not take the floor or modify Devon's spoiler-limited request.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -327,8 +351,8 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "Expected state effect: Blake has spoken on the shared microphone, but Avery's original thread remains active and unchanged.",
-        "The assistant should avoid a false interruption response and should not answer Blake as if Blake asked a new question."
+        "Expected state effect: Gray has spoken on the shared microphone, but Devon's original thread remains active and unchanged.",
+        "The assistant should avoid a false interruption response and should not answer Gray as if Gray asked a new question."
       ]
     },
     {
@@ -559,8 +583,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (listener).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (listener).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -574,8 +598,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (listener)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (listener)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -589,8 +613,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (backchanneler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (backchanneler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (backchanneler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (backchanneler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -604,8 +628,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (backchanneler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (backchanneler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (backchanneler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (backchanneler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -618,5 +642,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700288
+  "seed": 700288,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

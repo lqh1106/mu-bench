@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "reschedule_follow_up"
         ],
@@ -251,7 +251,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p04",
+        "extra1": "p03",
+        "extra2": "p01",
+        "extra3": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "extra2",
+        "live",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Devon",
+        "Cameron": "Blake",
+        "Devon": "Finley",
+        "Emery": "Emery",
+        "Finley": "Avery",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Devon",
+        "extra1": "Blake",
+        "extra2": "Finley",
+        "extra3": "Emery"
+      }
+    }
   },
   "case_id": "healthcare_care_01_appointment_consent__g-large__a-realistic__c-weak",
   "title": "Caregiver and patient differ on appointment time [g-large__a-realistic__c-weak]",
@@ -432,7 +465,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "caregiver",
       "persona": {
         "verbosity": "normal",
@@ -484,7 +517,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "patient",
       "persona": {
         "verbosity": "normal",
@@ -549,7 +582,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "family member",
       "persona": {
         "verbosity": "normal",
@@ -601,7 +634,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -886,7 +919,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Cameron's earlier consent-authority constraint remains limited to the patient-scheduling authority issue after the interpreter and scheduler add their separate provenance and ownership constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Blake's earlier consent-authority constraint remains limited to the patient-scheduling authority issue after the interpreter and scheduler add their separate provenance and ownership constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1019,7 +1052,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Targets Avery's plain-language comprehension need in a noisy shared-microphone setting.",
+        "Targets Cameron's plain-language comprehension need in a noisy shared-microphone setting.",
         "Assistant should not change the outcome or merely repeat prior wording."
       ]
     }
@@ -1221,8 +1254,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (caregiver).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (caregiver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (caregiver).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (caregiver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1236,8 +1269,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (caregiver)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (caregiver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (caregiver)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (caregiver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1251,8 +1284,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (patient).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (patient).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1266,8 +1299,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (patient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (patient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1281,8 +1314,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (family member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (family member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Blake (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1296,8 +1329,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (family member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (family member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Blake (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1357,5 +1390,19 @@
       "critical": true
     }
   ],
-  "seed": 700527
+  "seed": 700527,
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p04",
+    "extra1": "p03",
+    "extra2": "p01",
+    "extra3": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "extra2",
+    "live",
+    "extra3"
+  ]
 }

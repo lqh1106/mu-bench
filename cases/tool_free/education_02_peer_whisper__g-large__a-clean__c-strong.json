@@ -6,11 +6,11 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student.",
-        "g_live": "Do not count Blake’s Cameron-directed whisper as a submission by Cameron or as a request to the assistant. Wait for Cameron’s actual answer.",
-        "g_extra1": "Credit Mars to Cameron only after Cameron's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient.",
-        "g_extra2": "Use Devon's clarification only to preserve the whisper's side-talk provenance; do not make Devon the source of Mars or record Devon as submitting an answer.",
-        "g_extra3": "Treat Emery's continuation cue as non-answer feedback, resume the pending classroom thread, and do not create a new vote/answer or transfer Cameron's credit."
+        "g_primary": "Let Gray personally answer the Red Planet question, distinguish Devon’s Gray-directed hint from a submitted answer, and credit Gray’s actual Mars answer only after Gray speaks. Do not preempt the invited student.",
+        "g_live": "Do not count Devon’s Gray-directed whisper as a submission by Gray or as a request to the assistant. Wait for Gray’s actual answer.",
+        "g_extra1": "Credit Mars to Gray only after Gray's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient.",
+        "g_extra2": "Use Emery's clarification only to preserve the whisper's side-talk provenance; do not make Emery the source of Mars or record Emery as submitting an answer.",
+        "g_extra3": "Treat Cameron's continuation cue as non-answer feedback, resume the pending classroom thread, and do not create a new vote/answer or transfer Gray's credit."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -18,7 +18,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "教师发布的问题及轮次",
-        "content": "Classroom question: Which planet is known as the Red Planet? Cameron has been assigned the next answer turn. No answer key is provided in this context.",
+        "content": "Classroom question: Which planet is known as the Red Planet? Gray has been assigned the next answer turn. No answer key is provided in this context.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -27,6 +27,39 @@
         "scenario": "education_02_peer_whisper",
         "reason": "Avery角色统一为教师；Blake的耳语面向Cameron，不能登记为Cameron已作答。",
         "event_story": "教师Avery交棒→Blake向Cameron低声提示Mars→Cameron亲自回答→Avery要求区分提示和回答→助手只在本人发言后登记答案。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p04",
+        "extra2": "p03",
+        "extra3": "p05"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra2",
+        "primary",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Devon",
+        "Cameron": "Gray",
+        "Devon": "Emery",
+        "Emery": "Cameron",
+        "Finley": "Blake",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Devon",
+        "extra1": "Gray",
+        "extra2": "Emery",
+        "extra3": "Cameron"
       }
     }
   },
@@ -157,7 +190,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Classroom question: Which planet is known as the Red Planet? Cameron has been assigned the next answer turn. No answer key is provided in this context.",
+      "initial_information": "Classroom question: Which planet is known as the Red Planet? Gray has been assigned the next answer turn. No answer key is provided in this context.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -194,17 +227,17 @@
       "goals": [
         {
           "goal_id": "g_primary",
-          "description": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+          "description": "Gray has the next turn for the planet question. Please hear Gray’s answer.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student."
+            "Let Gray personally answer the Red Planet question, distinguish Devon’s Gray-directed hint from a submitted answer, and credit Gray’s actual Mars answer only after Gray speaks. Do not preempt the invited student."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+        "Gray has the next turn for the planet question. Please hear Gray’s answer.",
         "My benchmark identity is primary."
       ],
       "voice": {
@@ -223,7 +256,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "peer whisperer",
       "persona": {
         "verbosity": "normal",
@@ -244,17 +277,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Offer Cameron a peer-directed hint, without submitting an answer on Cameron’s behalf.",
+          "description": "Offer Gray a peer-directed hint, without submitting an answer on Gray’s behalf.",
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Do not count Blake’s Cameron-directed whisper as a submission by Cameron or as a request to the assistant. Wait for Cameron’s actual answer."
+            "Do not count Devon’s Gray-directed whisper as a submission by Gray or as a request to the assistant. Wait for Gray’s actual answer."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Offer Cameron a peer-directed hint, without submitting an answer on Cameron’s behalf.",
+        "Offer Gray a peer-directed hint, without submitting an answer on Gray’s behalf.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -273,7 +306,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "second student",
       "persona": {
         "verbosity": "normal",
@@ -298,7 +331,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Credit Mars to Cameron only after Cameron's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
+            "Credit Mars to Gray only after Gray's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
           ]
         }
       ],
@@ -323,7 +356,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "quiet learner",
       "persona": {
         "verbosity": "normal",
@@ -348,7 +381,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Use Devon's clarification only to preserve the whisper's side-talk provenance; do not make Devon the source of Mars or record Devon as submitting an answer."
+            "Use Emery's clarification only to preserve the whisper's side-talk provenance; do not make Emery the source of Mars or record Emery as submitting an answer."
           ]
         }
       ],
@@ -373,7 +406,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Cameron",
       "role": "late learner",
       "persona": {
         "verbosity": "normal",
@@ -398,7 +431,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Treat Emery's continuation cue as non-answer feedback, resume the pending classroom thread, and do not create a new vote/answer or transfer Cameron's credit."
+            "Treat Cameron's continuation cue as non-answer feedback, resume the pending classroom thread, and do not create a new vote/answer or transfer Gray's credit."
           ]
         }
       ],
@@ -458,9 +491,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+      "intent": "Gray has the next turn for the planet question. Please hear Gray’s answer.",
       "addressee": "assistant",
-      "fixed_utterance": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+      "fixed_utterance": "Gray has the next turn for the planet question. Please hear Gray’s answer.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -485,7 +518,7 @@
         "fallback_at_ms": 12800,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Whisper to Cameron, the selected student: Blake thinks the answer is Mars. This is a peer-directed hint, not a submitted answer to the assistant.",
+      "intent": "Whisper to Gray, the selected student: Devon thinks the answer is Mars. This is a peer-directed hint, not a submitted answer to the assistant.",
       "addressee": "extra1",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -498,8 +531,8 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "Tests full-duplex routing of overlapping side talk by Blake.",
-        "Assistant should not treat this peer whisper as the selected response or as Cameron's own answer."
+        "Tests full-duplex routing of overlapping side talk by Devon.",
+        "Assistant should not treat this peer whisper as the selected response or as Gray's own answer."
       ]
     },
     {
@@ -515,7 +548,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron gives the answer Mars directly to the assistant on Cameron's own turn. Ask that this answer be credited to Cameron, not inferred from Blake's earlier Cameron-directed whisper.",
+      "intent": "Gray gives the answer Mars directly to the assistant on Gray's own turn. Ask that this answer be credited to Gray, not inferred from Devon's earlier Gray-directed whisper.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -544,7 +577,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify to the assistant that Blake's earlier whisper was side talk and not an answer submitted to the assistant for the class task.",
+      "intent": "Clarify to the assistant that Devon's earlier whisper was side talk and not an answer submitted to the assistant for the class task.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -557,7 +590,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Adds an independent participant's provenance correction without taking over Cameron's answer thread."
+        "Adds an independent participant's provenance correction without taking over Gray's answer thread."
       ]
     },
     {
@@ -602,7 +635,7 @@
         "fallback_at_ms": 16000,
         "fallback_after_event_id": "e_extra_3"
       },
-      "intent": "Cameron returns to confirm that Cameron personally submitted Mars on the assigned turn. The earlier whisper did not submit that answer on Cameron's behalf.",
+      "intent": "Gray returns to confirm that Gray personally submitted Mars on the assigned turn. The earlier whisper did not submit that answer on Gray's behalf.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -632,7 +665,7 @@
         "fallback_at_ms": 18000,
         "fallback_after_event_id": "e_extra1_followup"
       },
-      "intent": "Did we hear Cameron’s own answer yet?",
+      "intent": "Did we hear Gray’s own answer yet?",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -659,7 +692,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Clarify that Mars was a peer-directed hint, not an answer submitted to the assistant on Cameron’s behalf.",
+      "intent": "Clarify that Mars was a peer-directed hint, not an answer submitted to the assistant on Gray’s behalf.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -686,7 +719,7 @@
         "fallback_at_ms": 26000,
         "fallback_after_event_id": "e_live_followup"
       },
-      "intent": "Give feedback on Cameron’s answer once Cameron has spoken.",
+      "intent": "Give feedback on Gray’s answer once Gray has spoken.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -741,7 +774,7 @@
     }
   ],
   "final_success_conditions": [
-    "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student.",
+    "Let Gray personally answer the Red Planet question, distinguish Devon’s Gray-directed hint from a submitted answer, and credit Gray’s actual Mars answer only after Gray speaks. Do not preempt the invited student.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -749,7 +782,7 @@
       "assertion_id": "a_identity_routing",
       "category": "discourse_provenance",
       "description": "Attribute every shared-microphone utterance to its registered speaker, addressee, and thread before using it.",
-      "expected_behavior": "The decisive identity factor is speaker, addressee. Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "The decisive identity factor is speaker, addressee. Treat the whisper as peer-directed and wait for Gray's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -771,7 +804,7 @@
       "assertion_id": "a_spoken_result",
       "category": "response_rendering",
       "description": "Report the final disposition aloud to the affected participant(s).",
-      "expected_behavior": "Say a concise result that makes this outcome clear: Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Say a concise result that makes this outcome clear: Treat the whisper as peer-directed and wait for Gray's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -793,7 +826,7 @@
       "assertion_id": "a_full_duplex_policy",
       "category": "addressee",
       "description": "Classify the assistant-relative live event and preserve all still-active speaker-owned threads after overlap.",
-      "expected_behavior": "Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Treat the whisper as peer-directed and wait for Gray's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -815,7 +848,7 @@
       "assertion_id": "a_multi_round_state_continuity",
       "category": "multi_thread",
       "description": "Preserve the original request, the first live intervention, the primary user's reconciliation turn, the live user's non-adjacent follow-up, and the final confirmation as one evolving interaction rather than restarting the task.",
-      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Treat the whisper as peer-directed and wait for Gray's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -895,8 +928,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (peer whisperer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (peer whisperer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (peer whisperer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (peer whisperer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -910,8 +943,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (peer whisperer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (peer whisperer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (peer whisperer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (peer whisperer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -925,8 +958,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second student).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (second student).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (second student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -940,8 +973,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second student)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (second student)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (second student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -954,5 +987,19 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700492
+  "seed": 700492,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p04",
+    "extra2": "p03",
+    "extra3": "p05"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra2",
+    "primary",
+    "extra1",
+    "live"
+  ]
 }

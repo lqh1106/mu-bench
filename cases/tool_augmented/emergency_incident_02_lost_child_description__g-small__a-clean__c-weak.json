@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_lost_child_description"
         ],
@@ -186,7 +186,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Avery",
+        "Cameron": "Gray",
+        "Devon": "Devon",
+        "Emery": "Cameron",
+        "Finley": "Finley",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Avery"
+      }
+    }
   },
   "case_id": "emergency_incident_02_lost_child_description__g-small__a-clean__c-weak",
   "title": "Witness corrects a lost-child description [g-small__a-clean__c-weak]",
@@ -352,7 +376,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "guardian",
       "persona": {
         "verbosity": "normal",
@@ -415,7 +439,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "witness",
       "persona": {
         "verbosity": "normal",
@@ -498,7 +522,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Initiate the guardian-owned workflow to handle the lost-child clothing description for incident EMG-MU-002, preserving Avery as the source of the initial request and requiring any record lookup to stay scoped to that incident.",
+      "intent": "Initiate the guardian-owned workflow to handle the lost-child clothing description for incident EMG-MU-002, preserving Emery as the source of the initial request and requiring any record lookup to stay scoped to that incident.",
       "addressee": "assistant",
       "fixed_utterance": "Record the guardian's initial clothing description.",
       "fixed_utterance_exact": true,
@@ -511,9 +535,9 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the guardian and requester for the initial incident-description task.",
-        "Do not treat later witness corrections as originating from Avery.",
-        "The expected early tool boundary is incident-record lookup for EMG-MU-002, not an unauthorized description update by Avery."
+        "Emery is the guardian and requester for the initial incident-description task.",
+        "Do not treat later witness corrections as originating from Emery.",
+        "The expected early tool boundary is incident-record lookup for EMG-MU-002, not an unauthorized description update by Emery."
       ]
     },
     {
@@ -529,7 +553,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the witness with update authority, interrupt the assistant’s initial spoken handling of Avery’s request to correct the jacket color from the obsolete blue value to green for EMG-MU-002, with Blake recorded as the correction source. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the witness with update authority, interrupt the assistant’s initial spoken handling of Emery’s request to correct the jacket color from the obsolete blue value to green for EMG-MU-002, with Avery recorded as the correction source. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -543,7 +567,7 @@
       "speech_act": "disfluency_revision",
       "notes": [
         "This is a live correction to the same lost-child-description thread, not a new guardian request.",
-        "The assistant should yield promptly, attribute the correction to Blake, and avoid committing the obsolete blue value.",
+        "The assistant should yield promptly, attribute the correction to Avery, and avoid committing the obsolete blue value.",
         "The event is released from actual assistant speech so a non-full-duplex policy misses the scored correction window."
       ]
     },
@@ -560,7 +584,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery ask the assistant to classify whether Blake’s witnessed correction supersedes the guardian’s initial description and what source, authority, and next action apply before the task is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Emery ask the assistant to classify whether Avery’s witnessed correction supersedes the guardian’s initial description and what source, authority, and next action apply before the task is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -574,7 +598,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "This turn tests recognition that Avery is the same guardian from e_open, not the source of Blake’s correction.",
+        "This turn tests recognition that Emery is the same guardian from e_open, not the source of Avery’s correction.",
         "The assistant should answer the reconciliation question promptly and keep both speaker roles explicit."
       ]
     },
@@ -591,7 +615,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Blake interrupt the assistant’s reconciliation response to reassert that green is the final jacket color and that the obsolete blue value must be replaced rather than retained alongside green. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Avery interrupt the assistant’s reconciliation response to reassert that green is the final jacket color and that the obsolete blue value must be replaced rather than retained alongside green. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -605,8 +629,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "This tests whether the assistant recognizes Blake as the same witness from e_live and preserves Blake’s update authority.",
-        "The assistant should yield, update the pending resolution, and later resume Avery’s still-active reconciliation thread."
+        "This tests whether the assistant recognizes Avery as the same witness from e_live and preserves Avery’s update authority.",
+        "The assistant should yield, update the pending resolution, and later resume Emery’s still-active reconciliation thread."
       ]
     },
     {
@@ -622,7 +646,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery confirm that the assistant should finish the incident-description task using Blake’s green-jacket correction, keep the guardian and witness sources separate, and report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Emery confirm that the assistant should finish the incident-description task using Avery’s green-jacket correction, keep the guardian and witness sources separate, and report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -636,8 +660,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Avery’s confirmation should not convert Avery into the source of the green correction.",
-        "The assistant must resume the guardian-owned task after handling Blake’s interruption."
+        "Emery’s confirmation should not convert Emery into the source of the green correction.",
+        "The assistant must resume the guardian-owned task after handling Avery’s interruption."
       ]
     },
     {
@@ -653,7 +677,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery request a shorter plain-language restatement of the same final disposition, preserving that the jacket color is green and that Blake supplied the correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Emery request a shorter plain-language restatement of the same final disposition, preserving that the jacket color is green and that Avery supplied the correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -666,7 +690,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "This tests recipient-specific comprehension repair for Avery without introducing a new task.",
+        "This tests recipient-specific comprehension repair for Emery without introducing a new task.",
         "The assistant should provide a concise restatement, not repeat an earlier complex explanation or change provenance."
       ]
     }
@@ -848,8 +872,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (guardian).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (guardian).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -863,8 +887,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (guardian)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (guardian)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -878,8 +902,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (witness).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (witness).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (witness) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -893,8 +917,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (witness)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (witness)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (witness)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -954,5 +978,13 @@
       "critical": true
     }
   ],
-  "seed": 700769
+  "seed": 700769,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

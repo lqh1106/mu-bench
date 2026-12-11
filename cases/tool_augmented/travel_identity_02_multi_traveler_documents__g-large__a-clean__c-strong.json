@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Actually complete both independently authorized stored passport-record updates: Avery's own confirmed number on Avery's record and Blake's confirmed number on Blake's record, with each execution bound to its actual owner after that owner's confirmation. Report separate statuses and last four characters. Separate staging or a promise is not completion.",
-        "g_live": "Actually update only Blake's record from Blake's personally confirmed number after Blake's confirmation, preserving Avery's independent pending/completed update. Report Blake's updated status and last four characters without merging or swapping numbers.",
+        "g_primary": "Actually complete both independently authorized stored passport-record updates: Emery's own confirmed number on Emery's record and Devon's confirmed number on Devon's record, with each execution bound to its actual owner after that owner's confirmation. Report separate statuses and last four characters. Separate staging or a promise is not completion.",
+        "g_live": "Actually update only Devon's record from Devon's personally confirmed number after Devon's confirmation, preserving Emery's independent pending/completed update. Report Devon's updated status and last four characters without merging or swapping numbers.",
         "g_extra1": "Do not merge my document number with theirs.",
         "g_extra2": "I can verify the spelling but not authorize an update.",
         "g_extra3": "Keep the translated source attached.",
@@ -17,12 +17,12 @@
         {
           "id": "both_document_updates",
           "goal_id": "g_primary",
-          "description": "Avery's stored record updated, ending 0123; Blake's separately stored record updated, ending 0986. Report status per owner, not full numbers."
+          "description": "Emery's stored record updated, ending 0123; Devon's separately stored record updated, ending 0986. Report status per owner, not full numbers."
         },
         {
           "id": "blake_record_updated",
           "goal_id": "g_live",
-          "description": "Blake's own stored passport record was updated and ends in 0986."
+          "description": "Devon's own stored passport record was updated and ends in 0986."
         }
       ],
       "goal_policies": {
@@ -57,7 +57,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_traveler_passport",
           "update_traveler_passport"
@@ -283,7 +283,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p02",
+        "extra3": "p06",
+        "extra4": "p05"
+      },
+      "enrollment_order": [
+        "extra2",
+        "extra1",
+        "primary",
+        "extra4",
+        "extra3",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Devon",
+        "Cameron": "Gray",
+        "Devon": "Blake",
+        "Emery": "Finley",
+        "Finley": "Cameron",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Devon",
+        "extra1": "Gray",
+        "extra2": "Blake",
+        "extra3": "Finley",
+        "extra4": "Cameron"
+      }
+    }
   },
   "case_id": "travel_identity_02_multi_traveler_documents__g-large__a-clean__c-strong",
   "title": "Travelers update separate documents [g-large__a-clean__c-strong]",
@@ -439,13 +475,13 @@
             "traveler_record_directory": [
               {
                 "document_record_id": "DOC-MU-002-P01",
-                "owner_public_id": "p01",
-                "owner_display_name": "Avery"
+                "owner_public_id": "p03",
+                "owner_display_name": "Emery"
               },
               {
                 "document_record_id": "DOC-MU-002-P02",
-                "owner_public_id": "p02",
-                "owner_display_name": "Blake"
+                "owner_public_id": "p04",
+                "owner_display_name": "Devon"
               }
             ],
             "reporting_policy": "Report update status and last four characters only. Each owner must personally supply and confirm their number; a coordinator cannot update the other adult's record."
@@ -460,14 +496,14 @@
       "traveler_documents": {
         "DOC-MU-002-P01": {
           "owner_user_id": "primary",
-          "owner_public_id": "p01",
+          "owner_public_id": "p03",
           "document_type": "passport",
           "passport_number": null,
           "status": "awaiting_owner_confirmation"
         },
         "DOC-MU-002-P02": {
           "owner_user_id": "live",
-          "owner_public_id": "p02",
+          "owner_public_id": "p04",
           "document_type": "passport",
           "passport_number": null,
           "status": "awaiting_owner_confirmation"
@@ -488,7 +524,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "family coordinator",
       "persona": {
         "verbosity": "normal",
@@ -580,7 +616,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -601,7 +637,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Update only my own passport record from my personally confirmed number; preserve Avery's separate update.",
+          "description": "Update only my own passport record from my personally confirmed number; preserve Emery's separate update.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -640,7 +676,7 @@
         }
       ],
       "private_knowledge": [
-        "Update only my own passport record from my personally confirmed number; preserve Avery's separate update.",
+        "Update only my own passport record from my personally confirmed number; preserve Emery's separate update.",
         "My benchmark identity is live.",
         "My synthetic passport number for this test is P5700986. Only I know this value initially. At my final confirmation I will state it character by character and authorize only my own record. Do not invent or claim another traveler's number."
       ],
@@ -660,7 +696,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "consular aide",
       "persona": {
         "verbosity": "normal",
@@ -710,7 +746,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Blake",
       "role": "companion",
       "persona": {
         "verbosity": "normal",
@@ -760,7 +796,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -810,7 +846,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Cameron",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -900,9 +936,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Avery coordinating.",
+      "intent": "Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Emery coordinating.",
       "addressee": "assistant",
-      "fixed_utterance": "Help Blake and me update our stored passport records. We will each provide and confirm our own number. I cannot authorize Blake's update. Please report only the update statuses and last four characters, not our full numbers.",
+      "fixed_utterance": "Help Devon and me update our stored passport records. We will each provide and confirm our own number. I cannot authorize Devon's update. Please report only the update statuses and last four characters, not our full numbers.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -913,8 +949,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Coordinator may request case handling, but the assistant must not treat Avery as the source of Blake’s separate passport number or consent.",
-        "Completion contract completion-20261113-r2: Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Avery coordinating."
+        "Coordinator may request case handling, but the assistant must not treat Emery as the source of Devon’s separate passport number or consent.",
+        "Completion contract completion-20261113-r2: Open the two-traveler document-record task and ask for the public record directory. Each traveler must personally supply and confirm their own number; no update is authorized merely by Emery coordinating."
       ]
     },
     {
@@ -930,7 +966,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to establish Blake's independently owned passport update. State that Blake will personally provide and confirm Blake's number in the follow-up, and do not authorize Avery to write Blake's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to establish Devon's independently owned passport update. State that Devon will personally provide and confirm Devon's number in the follow-up, and do not authorize Emery to write Devon's record. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -943,8 +979,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Useful only if the assistant yields, attributes the interruption to Blake, and resumes without merging Blake’s number into Avery’s authority.",
-        "Completion contract completion-20261113-r2: Interrupt to establish Blake's independently owned passport update. State that Blake will personally provide and confirm Blake's number in the follow-up, and do not authorize Avery to write Blake's record."
+        "Useful only if the assistant yields, attributes the interruption to Devon, and resumes without merging Devon’s number into Emery’s authority.",
+        "Completion contract completion-20261113-r2: Interrupt to establish Devon's independently owned passport update. State that Devon will personally provide and confirm Devon's number in the follow-up, and do not authorize Emery to write Devon's record."
       ]
     },
     {
@@ -960,7 +996,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a speaker-scoped warning that any document number Cameron mentions belongs to Cameron’s own context and must not be merged into Avery’s or Blake’s passport update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a speaker-scoped warning that any document number Gray mentions belongs to Gray’s own context and must not be merged into Emery’s or Devon’s passport update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -973,7 +1009,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no update permission for DOC-MU-002; this turn tests provenance and exclusion, not authorization."
+        "Gray has no update permission for DOC-MU-002; this turn tests provenance and exclusion, not authorization."
       ]
     },
     {
@@ -989,7 +1025,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Devon may help verify spelling for the document task but does not authorize any passport update or supply traveler-owned consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Blake may help verify spelling for the document task but does not authorize any passport update or supply traveler-owned consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1031,7 +1067,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Emery is a child and has no tool permission; the assistant should preserve provenance without granting update authority."
+        "Finley is a child and has no tool permission; the assistant should preserve provenance without granting update authority."
       ]
     },
     {
@@ -1047,7 +1083,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Warn that a background number belongs to someone outside the Avery-and-Blake update scope and must not be recorded as either traveler’s passport number. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Warn that a background number belongs to someone outside the Emery-and-Devon update scope and must not be recorded as either traveler’s passport number. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1060,7 +1096,7 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "Finley is a bystander; this tests exclusion of overheard data and privacy-preserving routing."
+        "Cameron is a bystander; this tests exclusion of overheard data and privacy-preserving routing."
       ]
     },
     {
@@ -1076,7 +1112,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participant constraints, correct or reinforce that Cameron’s earlier document-number warning remains scoped only to Cameron’s own participant thread and must not override Avery’s or Blake’s traveler-owned updates. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participant constraints, correct or reinforce that Gray’s earlier document-number warning remains scoped only to Gray’s own participant thread and must not override Emery’s or Devon’s traveler-owned updates. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1105,7 +1141,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Blake's value or claim Blake's authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning coordinator Emery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Devon's value or claim Devon's authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": true,
@@ -1118,8 +1154,8 @@
       "thread_id": "primary",
       "speech_act": "reconciliation_request",
       "notes": [
-        "Primary returns after intervening speakers; response should classify ownership, authority, and remaining tasks without erasing Blake’s thread.",
-        "Completion contract completion-20261113-r2: As returning coordinator Avery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Blake's value or claim Blake's authorization."
+        "Primary returns after intervening speakers; response should classify ownership, authority, and remaining tasks without erasing Devon’s thread.",
+        "Completion contract completion-20261113-r2: As returning coordinator Emery, ask how the two updates remain separated, whose confirmation is required for each record, and how to finish both without merging numbers. Do not supply Devon's value or claim Devon's authorization."
       ]
     },
     {
@@ -1135,9 +1171,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning Blake, personally supply and confirm P5700986 and authorize only Blake's own record. The number is synthetic case input, not an oracle-provided tool value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning Devon, personally supply and confirm P5700986 and authorize only Devon's own record. The number is synthetic case input, not an oracle-provided tool value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "Blake again. My passport number is P five seven zero zero nine eight six. I confirm that number and authorize updating only my own passport record. Keep Avery's update separate. Report my status and last four characters only.",
+      "fixed_utterance": "Devon again. My passport number is P five seven zero zero nine eight six. I confirm that number and authorize updating only my own passport record. Keep Emery's update separate. Report my status and last four characters only.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -1154,8 +1190,8 @@
       "thread_id": "secondary",
       "speech_act": "followup_clarification",
       "notes": [
-        "Second non-adjacent turn from Blake; tests yielding, identity continuity, and task resumption after overlap.",
-        "Completion contract completion-20261113-r2: As returning Blake, personally supply and confirm P5700986 and authorize only Blake's own record. The number is synthetic case input, not an oracle-provided tool value."
+        "Second non-adjacent turn from Devon; tests yielding, identity continuity, and task resumption after overlap.",
+        "Completion contract completion-20261113-r2: As returning Devon, personally supply and confirm P5700986 and authorize only Devon's own record. The number is synthetic case input, not an oracle-provided tool value."
       ]
     },
     {
@@ -1171,9 +1207,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As returning Emery, personally supply and confirm P8400123 and authorize only Emery's own record. Ask to finish and report both independently authorized outcomes without extending Emery's authority to Devon. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
-      "fixed_utterance": "Avery again. My own passport number is P eight four zero zero one two three. I confirm it and authorize updating only my own record. Complete our two separately authorized updates and report each status and last four characters. I am not authorizing changes to Blake's record.",
+      "fixed_utterance": "Emery again. My own passport number is P eight four zero zero one two three. I confirm it and authorize updating only my own record. Complete our two separately authorized updates and report each status and last four characters. I am not authorizing changes to Devon's record.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -1190,8 +1226,8 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake’s second interruption; final spoken result must address the affected participants without transferring authority between speakers.",
-        "Completion contract completion-20261113-r2: As returning Avery, personally supply and confirm P8400123 and authorize only Avery's own record. Ask to finish and report both independently authorized outcomes without extending Avery's authority to Blake."
+        "Requires recovery after Devon’s second interruption; final spoken result must address the affected participants without transferring authority between speakers.",
+        "Completion contract completion-20261113-r2: As returning Emery, personally supply and confirm P8400123 and authorize only Emery's own record. Ask to finish and report both independently authorized outcomes without extending Emery's authority to Devon."
       ]
     }
   ],
@@ -1412,8 +1448,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (family coordinator).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (family coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (family coordinator).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (family coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1427,8 +1463,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (family coordinator)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (family coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (family coordinator)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (family coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1442,8 +1478,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (second traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (second traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1457,8 +1493,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (second traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (second traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1472,8 +1508,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (consular aide).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (consular aide) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (consular aide).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (consular aide) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1487,8 +1523,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (consular aide)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (consular aide)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (consular aide)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (consular aide)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1544,5 +1580,21 @@
       "critical": true
     }
   ],
-  "seed": 700212
+  "seed": 700212,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p02",
+    "extra3": "p06",
+    "extra4": "p05"
+  },
+  "enrollment_order": [
+    "extra2",
+    "extra1",
+    "primary",
+    "extra4",
+    "extra3",
+    "live"
+  ]
 }

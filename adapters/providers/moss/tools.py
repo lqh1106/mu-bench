@@ -54,7 +54,21 @@ class MossToolAdapter(MossLiveLogicalAdapter):
             raise MossProtocolError('Duplicate registered function name')
         self._configuration = dict(tools=declarations)
         if system_prompt:
-            self._configuration['instructions'] = system_prompt
+            inst = system_prompt
+            if len(inst) > 16000:
+                import re
+                m = re.search(r'(Tool protocol:\n[^\n]+\n)(\[\n.*?\n\])(\n)', inst, re.S)
+                if m:
+                    try:
+                        compact = json.dumps(json.loads(m.group(2)), separators=(',', ':'), ensure_ascii=False)
+                        candidate = inst[:m.start(2)] + compact + inst[m.end(2):]
+                        if len(candidate) < len(inst):
+                            self._audit('moss_instructions_json_whitespace_compacted',
+                                raw_chars=len(inst), compacted_chars=len(candidate), lossless=True)
+                            inst = candidate
+                    except Exception:
+                        pass
+            self._configuration['instructions'] = inst
         self._audit('moss_tools_configuration', tools=[d['name'] for d in declarations],
             native_custom_functions=True, delegation=False,
             asynchronous_wait_reason='simulator wall pauses must not time out a synchronous function',

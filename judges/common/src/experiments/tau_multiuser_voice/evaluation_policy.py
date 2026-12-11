@@ -98,7 +98,7 @@ def causal_query_check(case, query, matches, trace):
             'dependent_action_checks': checks,
             'legacy_timing_precision': any(result_available(a)[1] == 'legacy_invocation_tick_lower_bound' for a in successful),
             'dependency_contract': declared,
-            'passed': ((bool(successful) if query.must_execute else True) and all(c['supported'] for c in checks))}
+            'passed': ((bool(successful) if (bool(query.must_execute) and ((declared or {}).get('required', True) is not False)) else True) and all(c['supported'] for c in checks))}
 
 def cited_result_temporal_check(case, row, sources):
     """Reject future tool evidence used to support earlier spoken claims.

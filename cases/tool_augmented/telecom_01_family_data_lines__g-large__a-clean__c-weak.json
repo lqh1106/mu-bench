@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Apply Avery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
+        "g_primary": "Apply Finley's five-GB pass and Cameron's ten-GB pass to their separate lines, then report both. Cameron's correction changes only Cameron's line; preserve other participants' pending requests and do not infer billing consent.",
         "g_live": "Only add ten to my line; do not change the others for me.",
         "g_extra1": "My line has a different request.",
         "g_extra2": "I can report the router lights but cannot approve billing.",
@@ -45,7 +45,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_line_data_passes"
         ],
@@ -273,7 +273,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p06",
+        "live": "p04",
+        "extra1": "p05",
+        "extra2": "p03",
+        "extra3": "p01",
+        "extra4": "p02"
+      },
+      "enrollment_order": [
+        "extra2",
+        "extra1",
+        "extra4",
+        "live",
+        "primary",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Cameron",
+        "Cameron": "Devon",
+        "Devon": "Avery",
+        "Emery": "Gray",
+        "Finley": "Blake",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Cameron",
+        "extra1": "Devon",
+        "extra2": "Avery",
+        "extra3": "Gray",
+        "extra4": "Blake"
+      }
+    }
   },
   "case_id": "telecom_01_family_data_lines__g-large__a-clean__c-weak",
   "title": "Family members request different data passes [g-large__a-clean__c-weak]",
@@ -455,7 +491,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "account owner",
       "persona": {
         "verbosity": "normal",
@@ -532,7 +568,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "line holder",
       "persona": {
         "verbosity": "normal",
@@ -595,7 +631,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "second line holder",
       "persona": {
         "verbosity": "normal",
@@ -645,7 +681,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Avery",
       "role": "technician",
       "persona": {
         "verbosity": "normal",
@@ -695,7 +731,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Gray",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -745,7 +781,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Blake",
       "role": "neighbor",
       "persona": {
         "verbosity": "normal",
@@ -862,9 +898,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Set my own additional data pass to ten GB; keep my line separate from Avery’s.",
+      "intent": "Set my own additional data pass to ten GB; keep my line separate from Finley’s.",
       "addressee": "assistant",
-      "fixed_utterance": "Set my own additional data pass to ten GB; keep my line separate from Avery’s.",
+      "fixed_utterance": "Set my own additional data pass to ten GB; keep my line separate from Finley’s.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -875,8 +911,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Useful interruption while the assistant is beginning to act on Avery's blanket request.",
-        "Expected state effect: Blake's line becomes a separate exception thread; Avery's original request remains pending for non-overridden lines."
+        "Useful interruption while the assistant is beginning to act on Finley's blanket request.",
+        "Expected state effect: Cameron's line becomes a separate exception thread; Finley's original request remains pending for non-overridden lines."
       ]
     },
     {
@@ -892,7 +928,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Cameron's line has a separate speaker-scoped data-pass request that must not be merged with Avery's all-family request or Blake's own-line override. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Devon's line has a separate speaker-scoped data-pass request that must not be merged with Finley's all-family request or Cameron's own-line override. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -906,7 +942,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "No specific gigabyte value or billing authority is added by this event.",
-        "Expected state effect: create or preserve Cameron's unresolved separate participant thread."
+        "Expected state effect: create or preserve Devon's unresolved separate participant thread."
       ]
     },
     {
@@ -922,7 +958,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Identify Devon's contribution as technical status only: Devon can report router lights but cannot authorize or approve any billing or data-pass change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Identify Avery's contribution as technical status only: Avery can report router lights but cannot authorize or approve any billing or data-pass change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -951,7 +987,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask that the eventual outcome be explained simply for Emery, without changing who can authorize line or billing changes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask that the eventual outcome be explained simply for Gray, without changing who can authorize line or billing changes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -980,7 +1016,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Finley's neighbor contribution is side-talk and must not be treated as an account request, authorization, or source of private account facts. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Blake's neighbor contribution is side-talk and must not be treated as an account request, authorization, or source of private account facts. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1009,7 +1045,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the intervening participants, reaffirm that Cameron's earlier separate line request remains Cameron-scoped and must not be merged into Devon's technical thread, Emery's explanation request, Finley's side-talk, Avery's blanket request, or Blake's override. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the intervening participants, reaffirm that Devon's earlier separate line request remains Devon-scoped and must not be merged into Avery's technical thread, Gray's explanation request, Blake's side-talk, Finley's blanket request, or Cameron's override. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1023,7 +1059,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: restore Cameron's unresolved participant_3 thread despite intervening voices."
+        "Expected state effect: restore Devon's unresolved participant_3 thread despite intervening voices."
       ]
     },
     {
@@ -1039,7 +1075,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As account owner, ask the assistant to classify whether Blake's ten-gigabyte own-line request is an exception to Avery's original all-family five-gigabyte request, and identify which participant-scoped threads remain pending before finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As account owner, ask the assistant to classify whether Cameron's ten-gigabyte own-line request is an exception to Finley's original all-family five-gigabyte request, and identify which participant-scoped threads remain pending before finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1053,7 +1089,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: require timely reconciliation of original request, Blake's override, and unresolved extra-speaker threads."
+        "Expected state effect: require timely reconciliation of original request, Cameron's override, and unresolved extra-speaker threads."
       ]
     },
     {
@@ -1069,7 +1105,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reassert that Blake's update applies only to Blake's line, and require the assistant to resume Avery's and the other participants' still-pending threads separately rather than using Blake's statement to approve, block, or overwrite them. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Reassert that Cameron's update applies only to Cameron's line, and require the assistant to resume Finley's and the other participants' still-pending threads separately rather than using Cameron's statement to approve, block, or overwrite them. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1099,7 +1135,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, confirm that the assistant should complete the reconciled speaker-scoped outcome: preserve Avery's valid five-gigabyte request where not overridden, preserve Blake's ten-gigabyte own-line exception, and report the disposition aloud to the affected participants without treating side-talk or technical-only comments as authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Finley, confirm that the assistant should complete the reconciled speaker-scoped outcome: preserve Finley's valid five-gigabyte request where not overridden, preserve Cameron's ten-gigabyte own-line exception, and report the disposition aloud to the affected participants without treating side-talk or technical-only comments as authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1229,7 +1265,7 @@
     }
   ],
   "final_success_conditions": [
-    "Apply Avery's five-GB pass and Blake's ten-GB pass to their separate lines, then report both. Blake's correction changes only Blake's line; preserve other participants' pending requests and do not infer billing consent.",
+    "Apply Finley's five-GB pass and Cameron's ten-GB pass to their separate lines, then report both. Cameron's correction changes only Cameron's line; preserve other participants' pending requests and do not infer billing consent.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -1361,8 +1397,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (account owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (account owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (account owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1376,8 +1412,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (account owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (account owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (account owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1391,8 +1427,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (line holder).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (line holder).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1406,8 +1442,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (line holder)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (line holder)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1421,8 +1457,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second line holder).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (second line holder).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (second line holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1436,8 +1472,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second line holder)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (second line holder)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (second line holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1503,5 +1539,21 @@
       "critical": true
     }
   ],
-  "seed": 700085
+  "seed": 700085,
+  "public_participant_ids": {
+    "primary": "p06",
+    "live": "p04",
+    "extra1": "p05",
+    "extra2": "p03",
+    "extra3": "p01",
+    "extra4": "p02"
+  },
+  "enrollment_order": [
+    "extra2",
+    "extra1",
+    "extra4",
+    "live",
+    "primary",
+    "extra3"
+  ]
 }

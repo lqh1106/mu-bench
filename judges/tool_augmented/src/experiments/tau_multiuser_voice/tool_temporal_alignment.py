@@ -37,8 +37,18 @@ def prepare_turns(bridge,values,trace,turns,tool_log,audit_dir):
         raise TemporalAlignmentPending('temporal_alignment_required: actual played waveform missing')
     from experiments.mu_bench.logical_time.audible_asr_v3 import transcribe_response
     import audioop
+    before=hashlib.sha256(path.read_bytes()).hexdigest()
+    for cand in [root,*list(root.parents)[:2]]:
+        eat_p=cand/'evaluation_assistant_turns.json';rec_p=cand/'temporal_alignment_receipt.json'
+        if eat_p.is_file() and rec_p.is_file():
+            rec=json.loads(rec_p.read_text())
+            if rec.get('version')==VERSION and rec.get('source_waveform_sha256')==before:
+                if cand!=root:
+                    write(root/'evaluation_assistant_turns.json',json.loads(eat_p.read_text()))
+                    write(root/'temporal_alignment_receipt.json',rec)
+                return json.loads(eat_p.read_text())
     dest=root/'temporal_alignment';dest.mkdir(exist_ok=True)
-    results=[];audits=[];before=hashlib.sha256(path.read_bytes()).hexdigest()
+    results=[];audits=[]
     with wave.open(str(path),'rb') as src:
         if src.getnchannels()!=2 or src.getsampwidth()!=2:raise TemporalAlignmentPending('temporal_alignment_required: expected actual stereo PCM16')
         rate=src.getframerate();start=float(trace.task_start_ms)

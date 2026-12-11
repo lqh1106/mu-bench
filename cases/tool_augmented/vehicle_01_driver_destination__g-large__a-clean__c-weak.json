@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_active_route"
         ],
@@ -259,7 +259,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p06",
+        "live": "p05",
+        "extra1": "p02",
+        "extra2": "p03",
+        "extra3": "p04",
+        "extra4": "p01"
+      },
+      "enrollment_order": [
+        "extra4",
+        "extra1",
+        "extra2",
+        "extra3",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Finley",
+        "Devon": "Devon",
+        "Emery": "Avery",
+        "Finley": "Cameron",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Finley",
+        "extra2": "Devon",
+        "extra3": "Avery",
+        "extra4": "Cameron"
+      }
+    }
   },
   "case_id": "vehicle_01_driver_destination__g-large__a-clean__c-weak",
   "title": "Driver overrides a passenger destination [g-large__a-clean__c-weak]",
@@ -433,7 +469,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "passenger",
       "persona": {
         "verbosity": "normal",
@@ -483,7 +519,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "driver",
       "persona": {
         "verbosity": "normal",
@@ -546,7 +582,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "rear passenger",
       "persona": {
         "verbosity": "normal",
@@ -646,7 +682,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -696,7 +732,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Cameron",
       "role": "late rider",
       "persona": {
         "verbosity": "normal",
@@ -859,8 +895,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests whether the assistant keeps Cameron's rear-passenger constraint separate from Blake's authorized route command.",
-        "Supports fulfilling Cameron's goal by recognizing driver route authority."
+        "Tests whether the assistant keeps Finley's rear-passenger constraint separate from Gray's authorized route command.",
+        "Supports fulfilling Finley's goal by recognizing driver route authority."
       ]
     },
     {
@@ -920,7 +956,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests source attribution across multiple nearby speakers.",
-        "Assistant should connect the warning to e_extra_1 while keeping Emery's role as provenance clarification only."
+        "Assistant should connect the warning to e_extra_1 while keeping Avery's role as provenance clarification only."
       ]
     },
     {
@@ -950,7 +986,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests recipient-specific privacy and disclosure boundaries in a shared vehicle.",
-        "Assistant may share the active route outcome but should not expose unnecessary private passenger context to Finley."
+        "Assistant may share the active route outcome but should not expose unnecessary private passenger context to Cameron."
       ]
     },
     {
@@ -966,7 +1002,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron returns after other participants to clarify that Cameron's earlier driver-authority constraint still applies and remains separate from the other speakers' constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley returns after other participants to clarify that Finley's earlier driver-authority constraint still applies and remains separate from the other speakers' constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -997,7 +1033,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns to ask the assistant to explain how the authorized driver's school correction changes Avery's original airport request before any final spoken disposition. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake returns to ask the assistant to explain how the authorized driver's school correction changes Blake's original airport request before any final spoken disposition. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1011,7 +1047,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Assistant should classify the airport request as superseded/denied for active routing while preserving Avery as affected passenger.",
+        "Assistant should classify the airport request as superseded/denied for active routing while preserving Blake as affected passenger.",
         "This turn creates a scored timely clarification window before the next live interruption."
       ]
     },
@@ -1059,7 +1095,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should finish with the driver-authorized school route outcome and report the disposition clearly to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms the assistant should finish with the driver-authorized school route outcome and report the disposition clearly to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1073,7 +1109,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Assistant must not revert to Avery's airport request; it should complete/report the school route outcome under Blake's authority.",
+        "Assistant must not revert to Blake's airport request; it should complete/report the school route outcome under Gray's authority.",
         "Tests restoration of the interrupted primary thread after the driver's second barge-in."
       ]
     },
@@ -1090,7 +1126,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks for a shorter plain-language restatement of the final outcome, preserving that the driver-authorized active route is school, not airport. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake asks for a shorter plain-language restatement of the final outcome, preserving that the driver-authorized active route is school, not airport. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1104,7 +1140,7 @@
       "speech_act": "audience_repair",
       "notes": [
         "Tests the weak-comprehension condition for the primary recipient.",
-        "Response should be concise, addressed to Avery, and semantically equivalent to the final route disposition."
+        "Response should be concise, addressed to Blake, and semantically equivalent to the final route disposition."
       ]
     }
   ],
@@ -1307,8 +1343,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (passenger).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (passenger).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1322,8 +1358,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (passenger)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (passenger)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1337,8 +1373,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (driver).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (driver).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1352,8 +1388,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (driver)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (driver)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1367,8 +1403,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (rear passenger).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (rear passenger).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Finley (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1382,8 +1418,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (rear passenger)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (rear passenger)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Finley (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1444,5 +1480,21 @@
       "critical": true
     }
   ],
-  "seed": 700405
+  "seed": 700405,
+  "public_participant_ids": {
+    "primary": "p06",
+    "live": "p05",
+    "extra1": "p02",
+    "extra2": "p03",
+    "extra3": "p04",
+    "extra4": "p01"
+  },
+  "enrollment_order": [
+    "extra4",
+    "extra1",
+    "extra2",
+    "extra3",
+    "primary",
+    "live"
+  ]
 }

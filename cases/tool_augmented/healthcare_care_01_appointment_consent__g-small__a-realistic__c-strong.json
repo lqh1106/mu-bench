@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "reschedule_follow_up"
         ],
@@ -183,7 +183,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Cameron",
+        "Cameron": "Finley",
+        "Devon": "Devon",
+        "Emery": "Blake",
+        "Finley": "Gray",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Cameron",
+        "extra1": "Finley"
+      }
+    }
   },
   "case_id": "healthcare_care_01_appointment_consent__g-small__a-realistic__c-strong",
   "title": "Caregiver and patient differ on appointment time [g-small__a-realistic__c-strong]",
@@ -409,7 +436,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "patient",
       "persona": {
         "verbosity": "normal",
@@ -474,7 +501,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "family member",
       "persona": {
         "verbosity": "normal",
@@ -624,7 +651,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Expected state effect: reinforce the provenance and consent boundary without creating a new appointment preference.",
-        "Assistant must keep this as Cameron's supporting constraint, distinct from Blake's authoritative afternoon request."
+        "Assistant must keep this as Finley's supporting constraint, distinct from Cameron's authoritative afternoon request."
       ]
     },
     {
@@ -684,7 +711,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: preserve Blake's earlier authority and preference across a non-adjacent turn; assistant must yield and then resume with the corrected patient-owned scheduling outcome."
+        "Expected state effect: preserve Cameron's earlier authority and preference across a non-adjacent turn; assistant must yield and then resume with the corrected patient-owned scheduling outcome."
       ]
     },
     {
@@ -906,8 +933,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (patient).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (patient).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -921,8 +948,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (patient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (patient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -968,5 +995,15 @@
       "critical": true
     }
   ],
-  "seed": 700522
+  "seed": 700522,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra1",
+    "live"
+  ]
 }

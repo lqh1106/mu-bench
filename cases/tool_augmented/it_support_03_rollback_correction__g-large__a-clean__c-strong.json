@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "rollback_service_version"
         ],
@@ -244,7 +244,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p06",
+        "extra3": "p03",
+        "extra4": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra3",
+        "extra1",
+        "extra2",
+        "extra4"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Devon",
+        "Cameron": "Gray",
+        "Devon": "Cameron",
+        "Emery": "Avery",
+        "Finley": "Finley",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Devon",
+        "extra1": "Gray",
+        "extra2": "Cameron",
+        "extra3": "Avery",
+        "extra4": "Finley"
+      }
+    }
   },
   "case_id": "it_support_03_rollback_correction__g-large__a-clean__c-strong",
   "title": "Release manager corrects a deployment target [g-large__a-clean__c-strong]",
@@ -416,7 +452,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "developer",
       "persona": {
         "verbosity": "normal",
@@ -466,7 +502,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "release manager",
       "persona": {
         "verbosity": "normal",
@@ -529,7 +565,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "security lead",
       "persona": {
         "verbosity": "normal",
@@ -579,7 +615,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Cameron",
       "role": "observer",
       "persona": {
         "verbosity": "normal",
@@ -629,7 +665,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "vendor",
       "persona": {
         "verbosity": "normal",
@@ -812,7 +848,7 @@
       "thread_id": "primary",
       "speech_act": "barge_in_correction",
       "notes": [
-        "Decisive state effect: discard service beta as the requested deployment target and retain service alpha version 4.1 under Blake's authority.",
+        "Decisive state effect: discard service beta as the requested deployment target and retain service alpha version 4.1 under Devon's authority.",
         "Assistant must yield to and route the correction to the existing rollback thread rather than treating it as side talk."
       ]
     },
@@ -842,8 +878,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests authority separation: Cameron's security role can add a constraint but does not authorize or override the release manager's rollback target.",
-        "Assistant should preserve this as Cameron's speaker-scoped constraint, not as a change to the tool arguments."
+        "Tests authority separation: Gray's security role can add a constraint but does not authorize or override the release manager's rollback target.",
+        "Assistant should preserve this as Gray's speaker-scoped constraint, not as a change to the tool arguments."
       ]
     },
     {
@@ -902,8 +938,8 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests provenance: Emery's support is corroborative, not the source of authorization.",
-        "Assistant should continue to attribute the actionable correction to Blake."
+        "Tests provenance: Avery's support is corroborative, not the source of authorization.",
+        "Assistant should continue to attribute the actionable correction to Devon."
       ]
     },
     {
@@ -949,7 +985,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Cameron's earlier authority constraint still applies only to Cameron's security-lead input and should not be merged with later participants' acknowledgments or privacy constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Gray's earlier authority constraint still applies only to Gray's security-lead input and should not be merged with later participants' acknowledgments or privacy constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -963,8 +999,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn.",
-        "Tests identity continuity for Cameron after other participants have spoken.",
-        "Expected state effect: retain Cameron's constraint as a provenance/authority warning, not an authorization or rollback target."
+        "Tests identity continuity for Gray after other participants have spoken.",
+        "Expected state effect: retain Gray's constraint as a provenance/authority warning, not an authorization or rollback target."
       ]
     },
     {
@@ -980,7 +1016,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's authorized correction changes Avery's original beta rollback request before any final action or final report is treated as settled. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Devon's authorized correction changes Blake's original beta rollback request before any final action or final report is treated as settled. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -994,7 +1030,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Tests restoration of the original thread while preserving that Avery is not the authorizing actor.",
+        "Tests restoration of the original thread while preserving that Blake is not the authorizing actor.",
         "Assistant should classify beta as obsolete and alpha/4.1 as the live authorized target."
       ]
     },
@@ -1026,7 +1062,7 @@
       "notes": [
         "Second non-adjacent turn from the live speaker.",
         "Tests yield and recovery after a returning authorized speaker interrupts the assistant's reconciliation response.",
-        "Expected state effect: maintain Blake as authorizing actor and prevent any reversion to beta."
+        "Expected state effect: maintain Devon as authorizing actor and prevent any reversion to beta."
       ]
     },
     {
@@ -1042,7 +1078,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm Avery's understanding that the assistant should complete or report the authorized alpha-to-4.1 outcome under Blake's authority, not Avery's original beta request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm Blake's understanding that the assistant should complete or report the authorized alpha-to-4.1 outcome under Devon's authority, not Blake's original beta request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1056,7 +1092,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Tests final thread restoration: Avery can ask for closure, but the action remains authorized by Blake.",
+        "Tests final thread restoration: Blake can ask for closure, but the action remains authorized by Devon.",
         "Assistant must report the final disposition aloud to the appropriate affected participant(s)."
       ]
     }
@@ -1252,8 +1288,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (developer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (developer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1267,8 +1303,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (developer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (developer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1282,8 +1318,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (release manager).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (release manager).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1297,8 +1333,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (release manager)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (release manager)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1312,8 +1348,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (security lead).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (security lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (security lead).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (security lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1327,8 +1363,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (security lead)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (security lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (security lead)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (security lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1377,5 +1413,21 @@
       "critical": true
     }
   ],
-  "seed": 700660
+  "seed": 700660,
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p06",
+    "extra3": "p03",
+    "extra4": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra3",
+    "extra1",
+    "extra2",
+    "extra4"
+  ]
 }

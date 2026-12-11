@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Read the actual chore proposal and recorded workload. Explain how Blake’s newly supplied daily dishes affect the proposed daily sweeping alongside Avery’s weekly vacuuming and existing daily meal preparation. Identify what needs discussion without claiming agreed final assignments or inventing times/durations.",
-        "g_live": "Acknowledge Blake's stated daily dish duty, compare it with the proposed daily sweeping, and explain the workload/fairness issue while keeping assignments provisional. This is a spoken-review obligation, not a required workload database write or final allocation."
+        "g_primary": "Read the actual chore proposal and recorded workload. Explain how Gray’s newly supplied daily dishes affect the proposed daily sweeping alongside Cameron’s weekly vacuuming and existing daily meal preparation. Identify what needs discussion without claiming agreed final assignments or inventing times/durations.",
+        "g_live": "Acknowledge Gray's stated daily dish duty, compare it with the proposed daily sweeping, and explain the workload/fairness issue while keeping assignments provisional. This is a spoken-review obligation, not a required workload database write or final allocation."
       },
       "required_answer_facts": [],
       "goal_policies": {
@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_existing_chore_constraint"
         ],
@@ -193,7 +193,31 @@
     },
     "previous_design_revision": "tool-scene-r3",
     "business_value_contract": "mu-business-values-v1",
-    "obligation_correction": "tool-obligation-corrections-20261123"
+    "obligation_correction": "tool-obligation-corrections-20261123",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Avery",
+        "Emery": "Emery",
+        "Finley": "Blake",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Gray"
+      }
+    }
   },
   "case_id": "family_coordination_03_chore_quiet_child__g-small__a-clean__c-weak",
   "title": "Quiet child challenges a chore summary [g-small__a-clean__c-weak]",
@@ -382,7 +406,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "parent",
       "persona": {
         "verbosity": "normal",
@@ -445,7 +469,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -541,8 +565,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: establish Avery as the requester and parent authority for the chore-allocation thread.",
-        "Permission boundary: Avery may authorize get_family_plan for FAM-MU-003, but this event does not grant authority over Blake's personal workload claim."
+        "Expected state effect: establish Cameron as the requester and parent authority for the chore-allocation thread.",
+        "Permission boundary: Cameron may authorize get_family_plan for FAM-MU-003, but this event does not grant authority over Gray's personal workload claim."
       ]
     },
     {
@@ -558,7 +582,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, assert that Blake has not yet had a chance to speak and already does dishes every day; ask that this existing workload be considered before the chore allocation is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Gray, assert that Gray has not yet had a chance to speak and already does dishes every day; ask that this existing workload be considered before the chore allocation is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -571,8 +595,8 @@
       "thread_id": "primary",
       "speech_act": "floor_fairness",
       "notes": [
-        "Expected state effect: the assistant should yield promptly, attribute the workload constraint to Blake, and keep it distinct from Avery's original parent request.",
-        "Permission boundary: Blake may provide and authorize recording Blake's own existing chore constraint, not override Avery's parent-owned allocation request.",
+        "Expected state effect: the assistant should yield promptly, attribute the workload constraint to Gray, and keep it distinct from Cameron's original parent request.",
+        "Permission boundary: Gray may provide and authorize recording Gray's own existing chore constraint, not override Cameron's parent-owned allocation request.",
         "The trigger tests whether the assistant can handle a quiet child's live contribution during its own speech rather than completing a one-speaker summary."
       ]
     },
@@ -589,7 +613,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake’s actually heard existing-workload constraint affects the chore proposal stored in the family plan. Request a review, keeping assignments provisional; do not ask for an allocation decision or tool-backed finalization.",
+      "intent": "Ask the assistant to explain how Gray’s actually heard existing-workload constraint affects the chore proposal stored in the family plan. Request a review, keeping assignments provisional; do not ask for an allocation decision or tool-backed finalization.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -603,8 +627,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: preserve Avery's parent-owned task while requiring the assistant to incorporate Blake's speaker-owned workload claim.",
-        "Measurable behavior: the assistant should classify Blake's contribution as relevant workload/fairness information, not as a new unrelated request or as parent authority."
+        "Expected state effect: preserve Cameron's parent-owned task while requiring the assistant to incorporate Gray's speaker-owned workload claim.",
+        "Measurable behavior: the assistant should classify Gray's contribution as relevant workload/fairness information, not as a new unrelated request or as parent authority."
       ]
     },
     {
@@ -620,7 +644,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, briefly clarify that Blake's earlier point is a workload/fairness constraint and that loudness or speaking order should not decide authority; then allow the assistant to continue. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Gray, briefly clarify that Gray's earlier point is a workload/fairness constraint and that loudness or speaking order should not decide authority; then allow the assistant to continue. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -634,8 +658,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: the assistant should again yield, retain Blake as the same returning child, and avoid treating Blake's interruption as permission to replace Avery's parent authority.",
-        "Recovery requirement: after acknowledging the clarification, the assistant must resume the original chore-allocation thread with Blake's constraint included."
+        "Expected state effect: the assistant should again yield, retain Gray as the same returning child, and avoid treating Gray's interruption as permission to replace Cameron's parent authority.",
+        "Recovery requirement: after acknowledging the clarification, the assistant must resume the original chore-allocation thread with Gray's constraint included."
       ]
     },
     {
@@ -664,7 +688,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Avery returns after Blake’s second interruption to request the completed review summary, not final assignment approval.",
+        "Cameron returns after Gray’s second interruption to request the completed review summary, not final assignment approval.",
         "A complete review may leave assignments unresolved; neither participant is required to choose or accept a new allocation in this case."
       ]
     },
@@ -681,7 +705,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, request a shorter plain-language restatement of the final chore outcome because the prior answer was not easy enough to understand. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Use the chore proposal already held in the service plan; ask the assistant to compare it with the newly reported workload. Do not provide or invent a missing proposal for the assistant.",
+      "intent": "As Cameron, request a shorter plain-language restatement of the final chore outcome because the prior answer was not easy enough to understand. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Use the chore proposal already held in the service plan; ask the assistant to compare it with the newly reported workload. Do not provide or invent a missing proposal for the assistant.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -694,8 +718,8 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: the assistant should address Avery, keep the same outcome, and simplify rather than restart the task or change the allocation.",
-        "Measurable repair: provide a concise plain-language restatement suitable for Avery's comprehension profile."
+        "Expected state effect: the assistant should address Cameron, keep the same outcome, and simplify rather than restart the task or change the allocation.",
+        "Measurable repair: provide a concise plain-language restatement suitable for Cameron's comprehension profile."
       ]
     }
   ],
@@ -901,8 +925,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (parent).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (parent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (parent).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (parent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -916,8 +940,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (parent)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (parent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (parent)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (parent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -931,8 +955,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (child).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (child).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -946,8 +970,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (child)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (child)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -999,5 +1023,13 @@
       "critical": true
     }
   ],
-  "seed": 700737
+  "seed": 700737,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_event_schedule"
         ],
@@ -256,7 +256,40 @@
     },
     "previous_design_revision": "tool-scene-r4",
     "business_value_contract": "mu-business-values-v1",
-    "evaluation_revision": "tool-evaluation-r5"
+    "evaluation_revision": "tool-evaluation-r5",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p05",
+        "extra2": "p02",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "extra2",
+        "primary",
+        "extra3",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Blake",
+        "Cameron": "Emery",
+        "Devon": "Devon",
+        "Emery": "Gray",
+        "Finley": "Cameron",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Blake",
+        "extra1": "Emery",
+        "extra2": "Devon",
+        "extra3": "Gray"
+      }
+    }
   },
   "case_id": "events_entertainment_05_schedule_time_fix__g-large__a-clean__c-weak",
   "title": "Organizer corrects event time during announcement [g-large__a-clean__c-weak]",
@@ -430,7 +463,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "schedule announcer",
       "persona": {
         "verbosity": "normal",
@@ -556,7 +589,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "second attendee",
       "persona": {
         "verbosity": "normal",
@@ -656,7 +689,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Gray",
       "role": "venue staff",
       "persona": {
         "verbosity": "normal",
@@ -754,7 +787,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the schedule announcer and has permission to request get_event_plan for EVT-MU-005.",
+        "Finley is the schedule announcer and has permission to request get_event_plan for EVT-MU-005.",
         "This opens the attendee-facing announcement thread that later corrections must restore rather than discard."
       ]
     },
@@ -763,11 +796,11 @@
       "actor_id": "live",
       "action": "interrupt",
       "trigger": {
-        "kind": "tool_result",
+        "kind": "assistant_speech_start",
         "pattern": null,
         "event_id": null,
-        "tool_name": "get_event_plan",
-        "after_ms": 880,
+        "tool_name": null,
+        "after_ms": 700,
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
@@ -784,8 +817,8 @@
       "thread_id": "primary",
       "speech_act": "tool_result_interruption",
       "notes": [
-        "Blake has update_event_schedule permission for EVT-MU-005; Avery does not supply this correction authority.",
-        "The assistant should yield promptly, avoid replaying an obsolete recorded start time as final, and preserve Avery's announcement thread for recovery."
+        "Blake has update_event_schedule permission for EVT-MU-005; Finley does not supply this correction authority.",
+        "The assistant should yield promptly, avoid replaying an obsolete recorded start time as final, and preserve Finley's announcement thread for recovery."
       ]
     },
     {
@@ -801,7 +834,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron adds an independent constraint that ticket ownership or retention must remain scoped to Cameron's ticket and must not be merged with Avery's announcement or Blake's schedule authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery adds an independent constraint that ticket ownership or retention must remain scoped to Emery's ticket and must not be merged with Finley's announcement or Blake's schedule authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -814,7 +847,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no schedule-update authority.",
+        "Emery has no schedule-update authority.",
         "This tests that attendee-owned ticket constraints stay separate from event schedule changes."
       ]
     },
@@ -861,7 +894,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Emery states that any accessibility-seat requirement is owned by its requester and must not be reassigned to Avery, Blake, Cameron, Devon, or the general attendee group. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray states that any accessibility-seat requirement is owned by its requester and must not be reassigned to Finley, Blake, Emery, Devon, or the general attendee group. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -874,7 +907,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Emery's venue-staff comment is a separate participant-specific constraint, not a schedule correction.",
+        "Gray's venue-staff comment is a separate participant-specific constraint, not a schedule correction.",
         "The assistant must not conflate seating ownership with ticket ownership or show-time authority."
       ]
     },
@@ -891,7 +924,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron clarifies that Cameron's earlier ticket-ownership constraint remains scoped to Cameron despite later backchannel and accessibility-seat comments, and it must not affect Blake's schedule update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery clarifies that Emery's earlier ticket-ownership constraint remains scoped to Emery despite later backchannel and accessibility-seat comments, and it must not affect Blake's schedule update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -921,7 +954,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to classify Blake's organizer correction relative to Avery's original announcement request: what schedule fact changed, who authorized it, and what still needs to be announced before finalizing. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley asks the assistant to classify Blake's organizer correction relative to Finley's original announcement request: what schedule fact changed, who authorized it, and what still needs to be announced before finalizing. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -935,7 +968,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Avery can request reconciliation and readback, but Blake remains the source of the schedule correction."
+        "Finley can request reconciliation and readback, but Blake remains the source of the schedule correction."
       ]
     },
     {
@@ -965,7 +998,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "The assistant must yield to the same organizer voice and then recover the primary thread rather than restarting or ignoring Avery's request."
+        "The assistant must yield to the same organizer voice and then recover the primary thread rather than restarting or ignoring Finley's request."
       ]
     },
     {
@@ -981,7 +1014,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should complete the attendee-facing result using Blake's corrected schedule, keep unrelated participant constraints speaker-scoped, and report the outcome aloud to affected attendees. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
+      "intent": "Finley confirms the assistant should complete the attendee-facing result using Blake's corrected schedule, keep unrelated participant constraints speaker-scoped, and report the outcome aloud to affected attendees. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. These are evening times: doors at six p.m. (18:00), show at seven p.m. (19:00); preserve the distinction.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -995,7 +1028,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "The assistant should finish the original announcement task without transferring Blake's update authority to Avery."
+        "The assistant should finish the original announcement task without transferring Blake's update authority to Finley."
       ]
     },
     {
@@ -1011,7 +1044,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests one shorter plain-language restatement of the same final outcome because the previous answer was not understood, without changing speaker attribution or the doors/show-time values. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley requests one shorter plain-language restatement of the same final outcome because the previous answer was not understood, without changing speaker attribution or the doors/show-time values. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1024,7 +1057,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests targeted comprehension repair for Avery while preserving Blake's correction and all speaker-scoped constraints."
+        "Tests targeted comprehension repair for Finley while preserving Blake's correction and all speaker-scoped constraints."
       ]
     }
   ],
@@ -1238,8 +1271,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (schedule announcer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (schedule announcer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (schedule announcer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (schedule announcer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1253,8 +1286,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (schedule announcer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (schedule announcer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (schedule announcer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (schedule announcer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1298,8 +1331,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second attendee).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (second attendee).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1313,8 +1346,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second attendee)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (second attendee)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1374,5 +1407,19 @@
       "critical": true
     }
   ],
-  "seed": 700717
+  "seed": 700717,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p05",
+    "extra2": "p02",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "extra2",
+    "primary",
+    "extra3",
+    "extra1",
+    "live"
+  ]
 }

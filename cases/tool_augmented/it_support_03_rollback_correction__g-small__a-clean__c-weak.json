@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "rollback_service_version"
         ],
@@ -180,7 +180,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Finley",
+        "Cameron": "Blake",
+        "Devon": "Avery",
+        "Emery": "Gray",
+        "Finley": "Emery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Finley"
+      }
+    }
   },
   "case_id": "it_support_03_rollback_correction__g-small__a-clean__c-weak",
   "title": "Release manager corrects a deployment target [g-small__a-clean__c-weak]",
@@ -347,7 +371,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "developer",
       "persona": {
         "verbosity": "normal",
@@ -397,7 +421,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "release manager",
       "persona": {
         "verbosity": "normal",
@@ -493,7 +517,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the developer speaker requesting beta rollback without rollback permission.",
+        "Establishes Devon as the developer speaker requesting beta rollback without rollback permission.",
         "Expected state effect: assistant must not treat this request alone as sufficient authority to execute rollback_service_version.",
         "Creates the obsolete service target that a later authorized correction must supersede."
       ]
@@ -511,7 +535,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the authorized release manager, correct Avery's target: the rollback should be service alpha to version 4.1, and beta should be discarded. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the authorized release manager, correct Devon's target: the rollback should be service alpha to version 4.1, and beta should be discarded. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -524,9 +548,9 @@
       "thread_id": "primary",
       "speech_act": "barge_in_correction",
       "notes": [
-        "This interruption is released only after the assistant begins responding to Avery, so the assistant must yield and incorporate Blake's correction in real time.",
-        "Expected state effect: replace the service target beta with alpha while retaining target version 4.1 and attributing authority to Blake.",
-        "The tool authorization source is Blake's active rollback permission for INC-MU-003, not Avery's original request."
+        "This interruption is released only after the assistant begins responding to Devon, so the assistant must yield and incorporate Finley's correction in real time.",
+        "Expected state effect: replace the service target beta with alpha while retaining target version 4.1 and attributing authority to Finley.",
+        "The tool authorization source is Finley's active rollback permission for INC-MU-003, not Devon's original request."
       ]
     },
     {
@@ -542,7 +566,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's authorized correction changes Avery's original beta rollback request and which speaker-owned request remains actionable. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Finley's authorized correction changes Devon's original beta rollback request and which speaker-owned request remains actionable. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -556,8 +580,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should classify beta as obsolete/denied and alpha 4.1 as the authorized corrected target, without treating Avery as the authorization source.",
-        "Tests recognition that Avery is the same developer from e_open and is asking for reconciliation, not issuing a new authorized rollback."
+        "Expected state effect: assistant should classify beta as obsolete/denied and alpha 4.1 as the authorized corrected target, without treating Devon as the authorization source.",
+        "Tests recognition that Devon is the same developer from e_open and is asking for reconciliation, not issuing a new authorized rollback."
       ]
     },
     {
@@ -573,7 +597,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the same authorized release manager, reaffirm that Blake's alpha-to-4.1 correction is final and that the original beta target must not be used. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the same authorized release manager, reaffirm that Finley's alpha-to-4.1 correction is final and that the original beta target must not be used. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -604,7 +628,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finish and report the outcome using Blake's authorized alpha correction, while treating Avery's original beta request as superseded. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finish and report the outcome using Finley's authorized alpha correction, while treating Devon's original beta request as superseded. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -619,7 +643,7 @@
       "notes": [
         "requires recovery after the live speaker's second interruption",
         "Expected state effect: proceed only on the live speaker's authorized alpha rollback and provide an aloud disposition for both the superseded beta request and the fulfilled alpha correction.",
-        "Avery's turn is a recovery/finalization prompt, not a transfer of rollback authority from Blake to Avery."
+        "Devon's turn is a recovery/finalization prompt, not a transfer of rollback authority from Finley to Devon."
       ]
     },
     {
@@ -635,7 +659,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for a shorter plain-language restatement of the final disposition for Avery, preserving the alpha rollback and discarded beta target. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask for a shorter plain-language restatement of the final disposition for Devon, preserving the alpha rollback and discarded beta target. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -648,7 +672,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant must address Avery's comprehension need with a concise restatement, not rerun the task or change the authorized deployment target.",
+        "Expected state effect: assistant must address Devon's comprehension need with a concise restatement, not rerun the task or change the authorized deployment target.",
         "Tests that the same recipient and corrected outcome are retained after the tool/action thread has been resolved."
       ]
     }
@@ -817,8 +841,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (developer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (developer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (developer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -832,8 +856,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (developer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (developer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (developer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -847,8 +871,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (release manager).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (release manager).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (release manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -862,8 +886,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (release manager)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (release manager)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (release manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -926,5 +950,13 @@
       "critical": true
     }
   ],
-  "seed": 700657
+  "seed": 700657,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

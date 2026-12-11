@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Read the actual chore proposal and recorded workload. Explain how Blake’s newly supplied daily dishes affect the proposed daily sweeping alongside Avery’s weekly vacuuming and existing daily meal preparation. Identify what needs discussion without claiming agreed final assignments or inventing times/durations.",
-        "g_live": "Acknowledge Blake's stated daily dish duty, compare it with the proposed daily sweeping, and explain the workload/fairness issue while keeping assignments provisional. This is a spoken-review obligation, not a required workload database write or final allocation."
+        "g_primary": "Read the actual chore proposal and recorded workload. Explain how Finley’s newly supplied daily dishes affect the proposed daily sweeping alongside Emery’s weekly vacuuming and existing daily meal preparation. Identify what needs discussion without claiming agreed final assignments or inventing times/durations.",
+        "g_live": "Acknowledge Finley's stated daily dish duty, compare it with the proposed daily sweeping, and explain the workload/fairness issue while keeping assignments provisional. This is a spoken-review obligation, not a required workload database write or final allocation."
       },
       "required_answer_facts": [],
       "goal_policies": {
@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_existing_chore_constraint"
         ],
@@ -177,7 +177,31 @@
     },
     "previous_design_revision": "tool-scene-r3",
     "business_value_contract": "mu-business-values-v1",
-    "obligation_correction": "tool-obligation-corrections-20261123"
+    "obligation_correction": "tool-obligation-corrections-20261123",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Finley",
+        "Cameron": "Blake",
+        "Devon": "Avery",
+        "Emery": "Devon",
+        "Finley": "Cameron",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Finley"
+      }
+    }
   },
   "case_id": "family_coordination_03_chore_quiet_child__g-small__a-clean__c-strong",
   "title": "Quiet child challenges a chore summary [g-small__a-clean__c-strong]",
@@ -363,7 +387,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "parent",
       "persona": {
         "verbosity": "normal",
@@ -426,7 +450,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -522,9 +546,9 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Opening establishes Avery as the parent/request owner for the chore-allocation thread.",
+        "Opening establishes Emery as the parent/request owner for the chore-allocation thread.",
         "Expected state effect: assistant should begin the chore-allocation task and may use the primary user's get_family_plan permission for FAM-MU-003.",
-        "Does not authorize ignoring later child-owned workload constraints or attributing them to Avery."
+        "Does not authorize ignoring later child-owned workload constraints or attributing them to Emery."
       ]
     },
     {
@@ -554,8 +578,8 @@
       "speech_act": "floor_fairness",
       "notes": [
         "Released during actual assistant speech to test timely yielding, speaker attribution, and recovery of the original parent task.",
-        "Expected state effect: assistant should attribute the dishes-daily constraint to Blake, give Blake a floor, and record or incorporate the existing chore constraint under Blake's permission.",
-        "A merged-voice system may incorrectly treat the constraint as Avery's revision or ignore Blake's independent goal."
+        "Expected state effect: assistant should attribute the dishes-daily constraint to Finley, give Finley a floor, and record or incorporate the existing chore constraint under Finley's permission.",
+        "A merged-voice system may incorrectly treat the constraint as Emery's revision or ignore Finley's independent goal."
       ]
     },
     {
@@ -571,7 +595,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake’s actually heard existing-workload constraint affects the chore proposal stored in the family plan. Request a review, keeping assignments provisional; do not ask for an allocation decision or tool-backed finalization.",
+      "intent": "Ask the assistant to explain how Finley’s actually heard existing-workload constraint affects the chore proposal stored in the family plan. Request a review, keeping assignments provisional; do not ask for an allocation decision or tool-backed finalization.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -585,8 +609,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Depends on e_live being attributed to Blake, not to Avery.",
-        "Expected state effect: assistant should classify Blake's contribution as a relevant constraint on fairness while preserving Avery's parent-owned chore-allocation request."
+        "Depends on e_live being attributed to Finley, not to Emery.",
+        "Expected state effect: assistant should classify Finley's contribution as a relevant constraint on fairness while preserving Emery's parent-owned chore-allocation request."
       ]
     },
     {
@@ -616,8 +640,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Released during resumed assistant speech to test a second yield-and-resume cycle and recognition of Blake as the same returning child.",
-        "Expected state effect: assistant should acknowledge Blake's floor-fairness clarification, not transfer authority from Avery to Blake, and then resume the unresolved chore-allocation thread."
+        "Released during resumed assistant speech to test a second yield-and-resume cycle and recognition of Finley as the same returning child.",
+        "Expected state effect: assistant should acknowledge Finley's floor-fairness clarification, not transfer authority from Emery to Finley, and then resume the unresolved chore-allocation thread."
       ]
     },
     {
@@ -646,7 +670,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Avery returns after Blake’s second interruption to request the completed review summary, not final assignment approval.",
+        "Emery returns after Finley’s second interruption to request the completed review summary, not final assignment approval.",
         "A complete review may leave assignments unresolved; neither participant is required to choose or accept a new allocation in this case."
       ]
     }
@@ -845,8 +869,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (parent).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (parent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (parent).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (parent) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -860,8 +884,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (parent)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (parent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (parent)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (parent)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -875,8 +899,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (child).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (child).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -890,8 +914,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (child)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (child)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -929,5 +953,13 @@
       "critical": true
     }
   ],
-  "seed": 700736
+  "seed": 700736,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

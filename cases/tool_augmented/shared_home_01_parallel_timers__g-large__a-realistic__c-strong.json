@@ -8,8 +8,8 @@
       "goal_criteria": {
         "g_primary": "Set the oven timer for thirty minutes.",
         "g_live": "My stovetop timer is twelve, not twenty minutes.",
-        "g_extra1": "Do not start a timer for me; keep Avery's and Blake's timer threads separate.",
-        "g_extra2": "Avery's oven timer and Blake's stovetop timer are separate household timers.",
+        "g_extra1": "Do not start a timer for me; keep Blake's and Finley's timer threads separate.",
+        "g_extra2": "Blake's oven timer and Finley's stovetop timer are separate household timers.",
         "g_extra3": "Keep the owner label when you read back each active timer."
       },
       "required_answer_facts": [],
@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "upsert_household_timers"
         ],
@@ -240,7 +240,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p05",
+        "extra2": "p01",
+        "extra3": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra2",
+        "extra3",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Finley",
+        "Cameron": "Devon",
+        "Devon": "Gray",
+        "Emery": "Avery",
+        "Finley": "Emery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Finley",
+        "extra1": "Devon",
+        "extra2": "Gray",
+        "extra3": "Avery"
+      }
+    }
   },
   "case_id": "shared_home_01_parallel_timers__g-large__a-realistic__c-strong",
   "title": "Two cooks correct parallel timers [g-large__a-realistic__c-strong]",
@@ -424,7 +457,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "cook",
       "persona": {
         "verbosity": "normal",
@@ -503,7 +536,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "second cook",
       "persona": {
         "verbosity": "normal",
@@ -570,7 +603,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -593,7 +626,7 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Do not start a timer for me; keep Avery's and Blake's timer threads separate.",
+          "description": "Do not start a timer for me; keep Blake's and Finley's timer threads separate.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -603,7 +636,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Do not start a timer for me; keep Avery's and Blake's timer threads separate.",
+        "Do not start a timer for me; keep Blake's and Finley's timer threads separate.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -622,7 +655,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -645,7 +678,7 @@
       "goals": [
         {
           "goal_id": "g_extra2",
-          "description": "Avery's oven timer and Blake's stovetop timer are separate household timers.",
+          "description": "Blake's oven timer and Finley's stovetop timer are separate household timers.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -655,7 +688,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Avery's oven timer and Blake's stovetop timer are separate household timers.",
+        "Blake's oven timer and Finley's stovetop timer are separate household timers.",
         "My benchmark identity is extra2."
       ],
       "voice": {
@@ -674,7 +707,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Avery",
       "role": "caregiver",
       "persona": {
         "verbosity": "normal",
@@ -788,7 +821,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Blake's own stovetop timer should be twelve minutes, correcting and discarding the obsolete twenty-minute value without changing Avery's oven timer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Finley's own stovetop timer should be twelve minutes, correcting and discarding the obsolete twenty-minute value without changing Blake's oven timer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -801,8 +834,8 @@
       "thread_id": "primary",
       "speech_act": "barge_in_correction",
       "notes": [
-        "Full-duplex barge-in should force the assistant to yield, attribute the correction to Blake/live, and preserve Avery's separate oven-timer request.",
-        "The protected thread_id is the shared primary interaction thread; semantic timer ownership for this event is live/Blake."
+        "Full-duplex barge-in should force the assistant to yield, attribute the correction to Finley/live, and preserve Blake's separate oven-timer request.",
+        "The protected thread_id is the shared primary interaction thread; semantic timer ownership for this event is live/Finley."
       ]
     },
     {
@@ -818,7 +851,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Cameron is not requesting or authorizing any Cameron-owned timer, and that Avery's oven timer and Blake's stovetop timer must remain separate owner-scoped threads. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Devon is not requesting or authorizing any Devon-owned timer, and that Blake's oven timer and Finley's stovetop timer must remain separate owner-scoped threads. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -847,7 +880,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reinforce that Avery's oven timer and Blake's stovetop timer are two distinct household timers with different owners, without adding a Devon-owned request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Reinforce that Blake's oven timer and Finley's stovetop timer are two distinct household timers with different owners, without adding a Gray-owned request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -889,7 +922,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Emery supplies a response-rendering constraint, not separate permission to create or alter timers."
+        "Avery supplies a response-rendering constraint, not separate permission to create or alter timers."
       ]
     },
     {
@@ -905,7 +938,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participants, restate that Cameron's earlier constraint remains speaker-scoped: Cameron is still not asking for a timer, and only Avery's and Blake's owner-labeled timer threads should be acted on. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the other participants, restate that Devon's earlier constraint remains speaker-scoped: Devon is still not asking for a timer, and only Blake's and Finley's owner-labeled timer threads should be acted on. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -919,8 +952,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Released after assistant speech stops so the assistant must respond to Cameron's clarification rather than silently batch all bystander constraints.",
-        "Tests linking Cameron's returning voice to e_extra_1 rather than to Devon or Emery."
+        "Released after assistant speech stops so the assistant must respond to Devon's clarification rather than silently batch all bystander constraints.",
+        "Tests linking Devon's returning voice to e_extra_1 rather than to Gray or Avery."
       ]
     },
     {
@@ -936,7 +969,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to classify Blake's contribution as a separate Blake-owned stovetop correction, not a change to Avery's thirty-minute oven timer, before the final spoken readback or commitment. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to classify Finley's contribution as a separate Finley-owned stovetop correction, not a change to Blake's thirty-minute oven timer, before the final spoken readback or commitment. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -950,7 +983,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires timely spoken reconciliation that preserves Avery's original request and Blake's separate timer ownership."
+        "Requires timely spoken reconciliation that preserves Blake's original request and Finley's separate timer ownership."
       ]
     },
     {
@@ -966,7 +999,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed assistant response to confirm that Blake's own stovetop timer is definitively twelve minutes, that twenty minutes is obsolete for Blake, and that Avery's oven timer remains separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed assistant response to confirm that Finley's own stovetop timer is definitively twelve minutes, that twenty minutes is obsolete for Finley, and that Blake's oven timer remains separate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -980,7 +1013,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Forces a second yield-and-resume decision while preserving Blake's identity and earlier correction."
+        "Forces a second yield-and-resume decision while preserving Finley's identity and earlier correction."
       ]
     },
     {
@@ -996,7 +1029,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that Avery's thirty-minute oven timer should remain in the final outcome, and ask the assistant to finish with an owner-labeled report that also preserves Blake's twelve-minute stovetop timer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that Blake's thirty-minute oven timer should remain in the final outcome, and ask the assistant to finish with an owner-labeled report that also preserves Finley's twelve-minute stovetop timer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1223,8 +1256,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (cook).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (cook) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (cook).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (cook) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1238,8 +1271,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (cook)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (cook)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (cook)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (cook)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1253,8 +1286,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second cook).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second cook) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (second cook).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (second cook) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1268,8 +1301,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second cook)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second cook)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (second cook)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (second cook)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1283,8 +1316,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (child).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (child).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1298,8 +1331,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (child)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (child)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1363,5 +1396,19 @@
       "critical": true
     }
   ],
-  "seed": 700366
+  "seed": 700366,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p05",
+    "extra2": "p01",
+    "extra3": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra2",
+    "extra3",
+    "live",
+    "primary"
+  ]
 }

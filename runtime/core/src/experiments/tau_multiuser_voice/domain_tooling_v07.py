@@ -8,6 +8,7 @@ fixture facts here so existing case content remains stable during migration.
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
 from inspect import Parameter, Signature
 from typing import Any, Callable, Literal
@@ -405,7 +406,35 @@ SCENARIO_TOOL_SEMANTICS: dict[str, ScenarioToolSemantics] = {
 
 
 def semantics_for_scenario(scenario_id: str) -> ScenarioToolSemantics | None:
+    """Return canonical base fixture semantics (unpermuted display names)."""
     return SCENARIO_TOOL_SEMANTICS.get(scenario_id)
+
+
+def semantics_for_case(
+    scenario_id: str, case: Any | None = None
+) -> ScenarioToolSemantics | None:
+    """Return fixture semantics aligned with a case's permuted display names."""
+    semantics = SCENARIO_TOOL_SEMANTICS.get(scenario_id)
+    if semantics is None or case is None:
+        return semantics
+    try:
+        from experiments.tau_multiuser_voice.permutation import apply_case_name_map
+    except ImportError:
+        return semantics
+
+    def _map_value(value: Any) -> Any:
+        if isinstance(value, str):
+            return apply_case_name_map(case, value)
+        if isinstance(value, list):
+            return [_map_value(item) for item in value]
+        if isinstance(value, dict):
+            return {k: _map_value(v) for k, v in value.items()}
+        return value
+
+    return ScenarioToolSemantics(
+        initial_context=_map_value(deepcopy(semantics.initial_context)),
+        resolution_payload=_map_value(deepcopy(semantics.resolution_payload)),
+    )
 
 
 RESOLUTION_MODES = (

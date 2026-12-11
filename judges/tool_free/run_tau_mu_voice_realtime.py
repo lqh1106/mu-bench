@@ -172,6 +172,19 @@ def write_tts_registration_preflight(cases: list[Any], args: argparse.Namespace)
                         voice_id=str(user.voice.voice_id),
                         accent_label=getattr(user.voice, "accent_label", None),
                         speaking_style=getattr(user.voice, "speaking_style", None),
+                        **(
+                            {
+                                "display_name": getattr(user, "display_name", None),
+                                "public_participant_id": case.public_participant_id(
+                                    user.user_id
+                                ),
+                            }
+                            if "display_name"
+                            in getattr(TTSProfile, "model_fields", {})
+                            and "public_participant_id"
+                            in getattr(TTSProfile, "model_fields", {})
+                            else {}
+                        ),
                     )
                     for user in case.users
                 ],
@@ -612,6 +625,11 @@ class GPTAudioTTS:
                         "model": self.model,
                         "voice": voice,
                         "voice_id": voice_id,
+                        "user_id": getattr(profile, "user_id", None),
+                        "display_name": getattr(profile, "display_name", None),
+                        "public_participant_id": getattr(
+                            profile, "public_participant_id", None
+                        ),
                         "text": text,
                         "style": style,
                         "sample_rate": self.sample_rate,
@@ -742,7 +760,13 @@ class BridgeJSONProposalBackend:
             text = "\n".join(lines[1:-1])
             if text.lstrip().startswith("json"):
                 text = text.lstrip()[4:].lstrip()
-        payload = json.loads(text)
+        try:
+            payload = json.loads(text)
+        except json.JSONDecodeError:
+            brace = text.find("{")
+            if brace < 0:
+                raise
+            payload, _ = json.JSONDecoder().raw_decode(text, brace)
         if not isinstance(payload, dict):
             raise ValueError("user planner did not return one JSON object")
         return payload
@@ -3777,7 +3801,10 @@ def measure_floor_split_timings(
 
 
 def assess_interaction_realization(
-    case: Any, trace: Any, assistant_intervals: list[dict]
+    case: Any,
+    trace: Any,
+    assistant_intervals: list[dict],
+    pacing_audit: list[dict] | None = None,
 ) -> None:
     """Admit a factorial rollout only when its model-conditioned event occurred."""
     if case.benchmark_version not in {"v0.7", "v0.8", "v15.0"}:
@@ -3810,8 +3837,23 @@ def assess_interaction_realization(
         default=0,
     )
     evidence.append(f"assistant_overlap_ms={assistant_overlap_ms}")
+    short_reply_settled_realized = bool(
+        pacing_audit
+        and any(
+            rec.get("event_id") == "e_live"
+            and rec.get("allow")
+            and rec.get("reason") == "short_reply_settled_after_causal_onset"
+            for rec in pacing_audit
+        )
+    )
+    if short_reply_settled_realized:
+        evidence.append("short_reply_settled_realized=true")
     causal_release = live_trace.trigger_path == "causal"
-    overlap_realized = not live_spec.overlap_allowed or assistant_overlap_ms > 0
+    overlap_realized = (
+        not live_spec.overlap_allowed
+        or short_reply_settled_realized
+        or assistant_overlap_ms > 0
+    )
     trace.interaction_mechanism_realized = causal_release and overlap_realized
     trace.interaction_realization_evidence = evidence
 
@@ -4154,6 +4196,14 @@ def run_case(
     trace.task_start_ms = enrollment.task_start_ms
     trace.voice_enrollments = list(enrollment.traces)
     trace.assistant_activation = enrollment.activation_trace
+    identity_permutation = (
+        case.identity_permutation_metadata()
+        if hasattr(case, "identity_permutation_metadata")
+        else dict(case.task_contract_revision.get("identity_permutation", {}))
+    )
+    enrollment_order = [trace_item.user_id for trace_item in enrollment.traces]
+    if hasattr(trace, "identity_permutation"):
+        trace.identity_permutation = identity_permutation
     trace.execution_protocol = EXECUTION_PROTOCOL_VERSION
     trace.frozen_event_plan_sha256 = frozen_plan.plan_sha256
     trace.probe_count = len(frozen_plan.probes)
@@ -4866,6 +4916,18 @@ def run_case(
         write_json(output_dir / "final_trace.before_judge.json", trace.model_dump(mode="json"))
         write_json(output_dir / "assistant_turns.before_judge.json", assistant_turns)
         write_json(output_dir / "tool_log.before_judge.json", tool_log)
+    write_json(
+        output_dir / "voice_enrollment.before_judge.json",
+        {
+            "mode": trace.voice_enrollment_mode,
+            "transport": case.voice_enrollment.transport,
+            "task_start_ms": enrollment.task_start_ms,
+            "enrollment_complete_ms": enrollment.enrollment_complete_ms,
+            "enrollment_order": enrollment_order,
+            "identity_permutation": identity_permutation,
+            "oracle_audio_bindings": enrollment.prompt_bindings(),
+        },
+    )
     capabilities, goals, privacy_leaks = run_semantic_judge(
         bridge, values, case, trace, assistant_turns, tool_log, audit_dir=output_dir
     )
@@ -4949,6 +5011,8 @@ def run_case(
             ),
             "enrollment_complete_ms": enrollment_complete_ms,
             "task_start_ms": task_start_ms,
+            "enrollment_order": enrollment_order,
+            "identity_permutation": identity_permutation,
             "oracle_audio_bindings": enrollment.prompt_bindings(),
             "assistant_activation": (
                 trace.assistant_activation.model_dump(mode="json")

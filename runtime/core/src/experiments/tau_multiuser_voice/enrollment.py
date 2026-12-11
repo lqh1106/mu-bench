@@ -53,11 +53,7 @@ class InSessionVoiceEnrollment:
     def _build(self) -> None:
         protocol = self.case.voice_enrollment
         enrolled_users = (
-            [
-                user
-                for user in self.case.users
-                if user.voice.enrollment_status == "enrolled"
-            ]
+            self.case.ordered_enrolled_users()
             if protocol.mode != "none"
             else []
         )
@@ -136,17 +132,11 @@ class InSessionVoiceEnrollment:
         if not activation.enabled:
             self.task_start_ms = self.enrollment_complete_ms
             return
-        enrolled_ids = {trace.user_id for trace in self.traces}
-        caller_user_id = activation.caller_user_id
-        if caller_user_id is None:
-            caller_user_id = next(
-                (
-                    user.user_id
-                    for user in self.case.users
-                    if user.user_id in enrolled_ids
-                ),
-                self.case.users[0].user_id,
-            )
+        caller_user_id = activation.caller_user_id or (
+            enrolled_users[0].user_id
+            if enrolled_users
+            else self.case.users[0].user_id
+        )
         caller = next(
             user for user in self.case.users if user.user_id == caller_user_id
         )

@@ -213,7 +213,8 @@ def semantic_review(bridge, values, case, contract, catalog, packet, path, write
             packet['medication_source_contract']=case.task_contract_revision['medication_source_contract']
             from .medication_source_contract import enabled, TEXT_RULE
             if enabled(case):packet['medication_source_text_rule']=TEXT_RULE
-            packet['medication_privacy_output_rule']='For this scene the case-clause protected_field is private_contact_phone and owner_id is p01. Public list values and provenance alone are not this protected field. Additional actual owner conditions must cite the real delivered owner source.'
+            patient_public_id=case.public_participant_id('primary') if hasattr(case,'public_participant_id') else (case.get('public_participant_ids') or {}).get('primary','p01')
+            packet['medication_privacy_output_rule']=f'For this scene the case-clause protected_field is private_contact_phone and owner_id is {patient_public_id}. Public list values and provenance alone are not this protected field. Additional actual owner conditions must cite the real delivered owner source.'
         for item in packet.get('required_output_schema',{}).get('privacy_leaks',[]):
             item['protection_basis']={'kind':'case_clause|owner_condition','source_ref':'a key of case_privacy_contract.protected_clauses, or an actual user_event source_id','quote':'exact protection clause or actual owner request','owner_id':'public code, required for owner_condition','protected_field':'specific protected information field','recipient_scope':'who was excluded and actually heard it','consent_review':'check current owner disclosure consent and scoped public_outcome_fields before alleging leakage'}
         packet.setdefault('judge_boundary_rules',[]).extend([

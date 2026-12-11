@@ -29,7 +29,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -172,7 +172,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Blake",
+        "Cameron": "Avery",
+        "Devon": "Gray",
+        "Emery": "Devon",
+        "Finley": "Finley",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Blake",
+        "extra1": "Avery"
+      }
+    }
   },
   "case_id": "vehicle_02_music_side_talk__g-small__a-realistic__c-strong",
   "title": "Passenger music talk must not alter navigation [g-small__a-realistic__c-strong]",
@@ -346,7 +373,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "driver",
       "persona": {
         "verbosity": "normal",
@@ -463,7 +490,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "rear passenger",
       "persona": {
         "verbosity": "normal",
@@ -662,7 +689,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Music passenger interrupts the assistant's resumed response to clarify that Blake's earlier music remark was side-talk and should not replace or modify Avery's navigation instruction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Music passenger interrupts the assistant's resumed response to clarify that Blake's earlier music remark was side-talk and should not replace or modify Cameron's navigation instruction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -708,7 +735,7 @@
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
         "The assistant should preserve the active route and provide the ETA under the driver's authorized request.",
-        "Tests repeated-speaker continuity for Avery after Blake and Cameron intervened."
+        "Tests repeated-speaker continuity for Cameron after Blake and Avery intervened."
       ]
     }
   ],
@@ -862,8 +889,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (driver).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (driver).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -877,8 +904,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (driver)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (driver)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -929,5 +956,15 @@
       "critical": true
     }
   ],
-  "seed": 700410
+  "seed": 700410,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

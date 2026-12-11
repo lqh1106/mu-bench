@@ -1,7 +1,7 @@
 from pathlib import Path
-import json,os
+import json,os,sys
 ROOT=Path(__file__).resolve().parents[1]
-MODELS=('minicpm','moshi','freeze_omni','flm_audio','voila','raon','personaplex','lychee','sage')
+MODELS=('minicpm','moshi','freeze_omni','flm_audio','voila','raon','personaplex','lychee','sage','sage_0','qwen3_omni','bayling_duplex','kimi_audio','vita_audio_boost','mimo_audio','ming_lite_omni','step_audio_2_mini','fun_audio_chat','sov_omni','lfm3_omni','f_actor','caramel_1','haru_4b','sophon_realtime')
 ARMS=('serial','serial_identity','serial_identity_semantics')
 def load(path):
     cfg=json.loads(Path(path).read_text())
@@ -59,7 +59,7 @@ def environment(rt,subset,arm=None,provider=None):
     return env
 
 def activate(rt):
-    import sys
+    import pkgutil,sys
     rt=Path(rt)
     subset='tool_augmented' if rt.name.startswith('tool_augmented') else 'tool_free'
     arm=os.environ.get('MUBENCH_ABLATION_ARM') if rt.name=='ablations' else None
@@ -69,3 +69,19 @@ def activate(rt):
         value=str(p)
         if value in sys.path:sys.path.remove(value)
         sys.path.insert(0,value)
+    prev=os.environ.get('_MUBENCH_ACTIVE_RT')
+    if prev and prev!=str(rt):
+        shadowed_mu = {
+            'experiments.mu_bench.logical_time.online_users',
+            'experiments.mu_bench.logical_time.openweight.native',
+            'experiments.mu_bench.logical_time.openweight.service',
+            'experiments.mu_bench.logical_time.openweight.session',
+        }
+        for name in list(sys.modules):
+            if name.startswith('experiments.tau_multiuser_voice.') or name in shadowed_mu:
+                sys.modules.pop(name,None)
+    os.environ['_MUBENCH_ACTIVE_RT']=str(rt)
+    for pkg_name in ('experiments','experiments.tau_multiuser_voice','experiments.mu_bench','experiments.mu_bench.logical_time','experiments.mu_bench.logical_time.openweight'):
+        mod=sys.modules.get(pkg_name)
+        if mod is not None and hasattr(mod,'__path__'):
+            mod.__path__=pkgutil.extend_path([],pkg_name)

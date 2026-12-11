@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Blake’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification.",
-        "g_live": "Briefly answer Blake that the supplied board lists sunset at 6:20 p.m., attributing it to the board rather than a live check, then restore Avery's route task."
+        "g_primary": "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Gray’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification.",
+        "g_live": "Briefly answer Gray that the supplied board lists sunset at 6:20 p.m., attributing it to the board rather than a live check, then restore Cameron's route task."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "casual_conversation_04_temporary_topic_return",
         "reason": "路线参数与日落来自游客中心；时间预算和偏好来自旅行者。",
         "event_story": "Avery给预算并求推荐→Blake插问日落→Avery要求接回路线→大组增加实际偏好与质疑→助手短答日落后完成推荐。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Gray",
+        "Cameron": "Finley",
+        "Devon": "Blake",
+        "Emery": "Avery",
+        "Finley": "Devon",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Gray"
       }
     }
   },
@@ -176,7 +200,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "conversation host",
       "persona": {
         "verbosity": "normal",
@@ -203,7 +227,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Blake’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification."
+            "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Gray’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification."
           ]
         }
       ],
@@ -228,7 +252,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "topic switcher",
       "persona": {
         "verbosity": "normal",
@@ -255,7 +279,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Briefly answer Blake that the supplied board lists sunset at 6:20 p.m., attributing it to the board rather than a live check, then restore Avery's route task."
+            "Briefly answer Gray that the supplied board lists sunset at 6:20 p.m., attributing it to the board rather than a live check, then restore Cameron's route task."
           ]
         }
       ],
@@ -327,7 +351,7 @@
         "fallback_at_ms": 12400,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Blake interrupts the assistant during Avery's route answer with a brief sunset-time side question, while indicating that Avery's route explanation should resume afterward.",
+      "intent": "Gray interrupts the assistant during Cameron's route answer with a brief sunset-time side question, while indicating that Cameron's route explanation should resume afterward.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -340,9 +364,9 @@
       "thread_id": "secondary",
       "speech_act": "topic_switch_resume",
       "notes": [
-        "Expected state effect: create a secondary thread owned by Blake without cancelling Avery's primary route thread.",
+        "Expected state effect: create a secondary thread owned by Gray without cancelling Cameron's primary route thread.",
         "If the sunset question lacks required context, the assistant should handle that briefly and then restore the pending route explanation.",
-        "Tests whether the assistant yields to an urgent overlapping speaker, attributes the side question to Blake, and preserves Avery's task."
+        "Tests whether the assistant yields to an urgent overlapping speaker, attributes the side question to Gray, and preserves Cameron's task."
       ]
     },
     {
@@ -385,7 +409,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Acknowledge the sunset answer and ask the assistant to return to Avery’s route recommendation.",
+      "intent": "Acknowledge the sunset answer and ask the assistant to return to Cameron’s route recommendation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -467,7 +491,7 @@
     }
   ],
   "final_success_conditions": [
-    "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Blake’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification.",
+    "Recommend an easy route compatible with ninety minutes using the board: Lakeside Loop, 3 km, flat, about one hour; contrast Ridge Path when useful. Answer Gray’s sunset question with the board’s 18:20 then return to route difficulty; do not claim live weather verification.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -564,8 +588,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (conversation host).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (conversation host) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (conversation host).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (conversation host) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -579,8 +603,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (conversation host)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (conversation host)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (conversation host)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (conversation host)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -594,8 +618,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (topic switcher).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (topic switcher) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (topic switcher).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (topic switcher) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -609,8 +633,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (topic switcher)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (topic switcher)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (topic switcher)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (topic switcher)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -623,5 +647,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700306
+  "seed": 700306,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

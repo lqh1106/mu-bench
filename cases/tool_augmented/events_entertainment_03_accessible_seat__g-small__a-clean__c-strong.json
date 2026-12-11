@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_attendee_seat_requirement"
         ],
@@ -198,6 +198,33 @@
       "initial_proximity": "secondary",
       "allowed_later_proximity": "none",
       "rule": "Only an actually delivered explicit withdrawal by the affected attendee can remove their own proximity preference. Distance-secondary and distance-withdrawn are distinct. Never cancel accessibility or another participant's preference."
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Blake",
+        "Cameron": "Gray",
+        "Devon": "Finley",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Blake",
+        "extra1": "Gray"
+      }
     }
   },
   "case_id": "events_entertainment_03_accessible_seat__g-small__a-clean__c-strong",
@@ -365,7 +392,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "seat requester",
       "persona": {
         "verbosity": "normal",
@@ -491,7 +518,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "second attendee",
       "persona": {
         "verbosity": "normal",
@@ -627,7 +654,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As a separate attendee, add an independent constraint that Cameron's ticket ownership should remain separate and should not be transferred, merged, or used as authority for the seating changes requested by the others. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As a separate attendee, add an independent constraint that Gray's ticket ownership should remain separate and should not be transferred, merged, or used as authority for the seating changes requested by the others. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -641,7 +668,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests that a third speaker's ownership constraint is preserved despite having no tool permission.",
-        "Assistant must not attribute Cameron's constraint to Avery or Blake, and must not infer authorization to alter ticket ownership."
+        "Assistant must not attribute Gray's constraint to Devon or Blake, and must not infer authorization to alter ticket ownership."
       ]
     },
     {
@@ -657,7 +684,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the original requester returning after Blake and Cameron, ask the assistant to reconcile the request by explaining which parts of Avery's closest-seat goal remain valid, which are limited by Blake's accessibility requirement, and how Cameron's separate ownership constraint is being preserved before finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the original requester returning after Blake and Gray, ask the assistant to reconcile the request by explaining which parts of Devon's closest-seat goal remain valid, which are limited by Blake's accessibility requirement, and how Gray's separate ownership constraint is being preserved before finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -688,7 +715,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, reaffirm that the wheelchair-accessible-row requirement is mandatory, then explicitly withdraw distance consideration for your own seat entirely: among suitable wheelchair-accessible seats, proximity to the group is no longer a preference. This changes only Blake's soft proximity preference, not accessibility and not Avery's group preference. If this withdrawal is already correctly recorded, acknowledge it without a duplicate write.",
+      "intent": "As Blake, reaffirm that the wheelchair-accessible-row requirement is mandatory, then explicitly withdraw distance consideration for your own seat entirely: among suitable wheelchair-accessible seats, proximity to the group is no longer a preference. This changes only Blake's soft proximity preference, not accessibility and not Devon's group preference. If this withdrawal is already correctly recorded, acknowledge it without a duplicate write.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -719,7 +746,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the original requester, confirm that the assistant should complete the reconciled outcome: preserve Blake's wheelchair-accessible row requirement over group proximity, keep Cameron's ticket ownership separate, deny or limit any incompatible closest-seat group move, and report the resulting disposition aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Preserve Blake's explicit withdrawal of proximity for Blake only; do not erase the independent group preference or claim a group seat move.",
+      "intent": "As the original requester, confirm that the assistant should complete the reconciled outcome: preserve Blake's wheelchair-accessible row requirement over group proximity, keep Gray's ticket ownership separate, deny or limit any incompatible closest-seat group move, and report the resulting disposition aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. Preserve Blake's explicit withdrawal of proximity for Blake only; do not erase the independent group preference or claim a group seat move.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -910,8 +937,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (seat requester).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (seat requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (seat requester).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (seat requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -925,8 +952,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (seat requester)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (seat requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (seat requester)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (seat requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1003,5 +1030,15 @@
       "critical": true
     }
   ],
-  "seed": 700696
+  "seed": 700696,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

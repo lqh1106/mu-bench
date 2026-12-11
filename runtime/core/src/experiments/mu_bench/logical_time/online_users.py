@@ -154,6 +154,23 @@ class OnlineUserSession(PersistentUserSession):
                 record["raw_candidate"] = raw
                 candidate = validate_candidate(raw, case=self.case, profile=self.profile,
                     event=event, context=context, alignment_ms=self.timing_alignment_ms)
+                # P1-Sim-2: reject tail_* utterances where speaker addresses themselves in third person.
+                if not exact and str(event.event_id).startswith("tail_"):
+                    import re as _re
+                    _self_aliases = {
+                        str(self.profile.user_id).strip().casefold(),
+                        str(self.profile.display_name).strip().casefold(),
+                        str(self.case.public_participant_id(self.profile.user_id)).strip().casefold(),
+                    }
+                    if str(candidate.addressee or "").strip().casefold() in _self_aliases:
+                        raise ValueError(
+                            "P1-Sim-2: tail event addressee cannot be the speaker themselves; set addressee to 'assistant'."
+                        )
+                    _disp = str(self.profile.display_name or "").strip()
+                    if _disp and _re.match(rf"^\s*{_re.escape(_disp)}\s*[:,]\s+", str(candidate.utterance or ""), _re.IGNORECASE):
+                        raise ValueError(
+                            f"P1-Sim-2: speaker '{_disp}' must not address themselves in third person at utterance start; speak in first person ('I'/'my') directly to the assistant."
+                        )
                 if not exact:
                     verdict = critique_candidate(self.backend, context=context, candidate=candidate)
                     record["semantic_verdict"] = verdict.model_dump(mode="json")
@@ -201,6 +218,7 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
         self._last_pacing_reason = {}
         self._observed_current_onset = None
         self._unrealized_ids = set()
+        self._unrealized_at_ms = {}
 
     def _observe_current_onset(self, observation):
         # Scheduled user audio must not blind the graph to real model onsets.
@@ -226,7 +244,23 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
             onset = self._observed_current_onset["start_ms"]
             self._condition_seen_at_ms.setdefault(event.event_id, onset)
             self._condition_seen_kind.setdefault(event.event_id, ObservationKind.ASSISTANT_SPEECH_START)
-        return self._matching_trigger_path(event, observation)
+        path = self._matching_trigger_path(event, observation)
+        if path is None and self._unrealized_at_ms:
+            trigger = event.trigger
+            if (
+                trigger.kind == TriggerKind.EVENT_COMPLETED
+                and trigger.event_id in self._unrealized_at_ms
+                and observation.sim_time_ms >= self._unrealized_at_ms[trigger.event_id] + trigger.after_ms
+            ):
+                return "fallback"
+            if (
+                trigger.fallback_at_ms is not None
+                and observation.sim_time_ms >= trigger.fallback_at_ms
+                and trigger.fallback_after_event_id in self._unrealized_at_ms
+                and observation.sim_time_ms >= self._unrealized_at_ms[trigger.fallback_after_event_id] + trigger.after_ms
+            ):
+                return "fallback"
+        return path
 
     def mark_completed(self, event_id, sim_time_ms):
         first_completion = event_id not in self._completed_at_ms
@@ -274,6 +308,7 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
             if dep.action not in (UserAction.SPEAK, UserAction.INTERRUPT):
                 continue
             self._unrealized_ids.add(dep.event_id)
+            self._unrealized_at_ms.setdefault(dep.event_id, logical_ms)
             self.pacing_audit.append({
                 'event_id': dep.event_id,
                 'logical_ms': logical_ms,
@@ -324,13 +359,14 @@ class OrderedOnlineEventGraph(EventGraphExecutor):
                 if not decision.allow:
                     if decision.terminal:
                         self._unrealized_ids.add(event.event_id)
+                        self._unrealized_at_ms.setdefault(event.event_id, observation.sim_time_ms)
                         self.pacing_audit.append({"event_id": event.event_id,
                             "logical_ms": observation.sim_time_ms, "terminal_unrealized": True,
                             "reason": decision.reason, "evidence": decision.evidence,
                             "scoring_policy": "event_not_completed_but_session_remains_scoreable"})
                         # Fix-C6-A: join terminal_unrealized -> cancel still-absent
                         # dependents (speak/interrupt). reason_code:
-                        # join_unrealized_dependent_cancelled. No Blake speech invented.
+                        # join_unrealized_dependent_cancelled. No missing participant speech invented.
                         cancelled = self._cancel_join_unrealized_dependents(
                             event, observation.sim_time_ms, decision.reason)
                         if cancelled:
@@ -536,6 +572,16 @@ class OnlineClosurePlanner(ModelTailEventOrchestrator):
                 # Do not let the legacy inner formatting retry introduce an
                 # unreviewed second JSON or silently ignore its extra fields.
                 normalized = self._normalise_actor_id(normalized, case)
+                # P1-Sim-2: prevent a tail decision from setting addressee to the speaker themselves.
+                if normalized.get("action") == "respond" and normalized.get("actor_id"):
+                    _aid = str(normalized["actor_id"])
+                    _u = next((u for u in case.users if u.user_id == _aid), None)
+                    _self_keys = {_aid.strip().casefold(), str(case.public_participant_id(_aid)).strip().casefold()}
+                    if _u is not None and _u.display_name:
+                        _self_keys.add(str(_u.display_name).strip().casefold())
+                    _raw_addr = str(normalized.get("addressee") or "").strip()
+                    if _raw_addr and _raw_addr.casefold() in _self_keys:
+                        normalized = {**normalized, "addressee": "assistant"}
                 entry = {"round_index": round_index, "raw_payload": original,
                          "normalized_payload": dict(normalized),
                          "repair_attempted": False, "accepted": False}

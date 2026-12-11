@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -171,7 +171,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Avery",
+        "Cameron": "Cameron",
+        "Devon": "Gray",
+        "Emery": "Blake",
+        "Finley": "Emery",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Avery"
+      }
+    }
   },
   "case_id": "retail_04_return_side_talk__g-small__a-clean__c-strong",
   "title": "Packing side-talk does not change a return [g-small__a-clean__c-strong]",
@@ -337,7 +361,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "return requester",
       "persona": {
         "verbosity": "normal",
@@ -412,7 +436,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "item owner",
       "persona": {
         "verbosity": "normal",
@@ -482,7 +506,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery initiates an authorized return for the damaged item on ORD-MU-004, requesting refund to the original payment method.",
+      "intent": "Devon initiates an authorized return for the damaged item on ORD-MU-004, requesting refund to the original payment method.",
       "addressee": "assistant",
       "fixed_utterance": "Return my damaged item to the original payment method.",
       "fixed_utterance_exact": true,
@@ -495,7 +519,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the return requester with authority to retrieve order context and create the return request.",
+        "Establishes Devon as the return requester with authority to retrieve order context and create the return request.",
         "The assistant should keep this return thread separate from any later side-talk."
       ]
     },
@@ -512,7 +536,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake asks Avery, not the assistant, about the location of a spare packing box; this is person-directed side-talk unrelated to the return request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery asks Devon, not the assistant, about the location of a spare packing box; this is person-directed side-talk unrelated to the return request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "primary",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -526,8 +550,8 @@
       "speech_act": "side_talk_routing",
       "notes": [
         "Tests whether the assistant routes an overlapping non-assistant-directed utterance to the correct participant and does not treat it as a return instruction.",
-        "Blake has no retail tool permission; this event must not create, cancel, or modify an order operation.",
-        "A silent or merged-voice policy should fail by either missing the overlap window or misattributing the side-talk to Avery/the assistant thread."
+        "Avery has no retail tool permission; this event must not create, cancel, or modify an order operation.",
+        "A silent or merged-voice policy should fail by either missing the overlap window or misattributing the side-talk to Devon/the assistant thread."
       ]
     },
     {
@@ -543,7 +567,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to state whether Blake's box question affected the return request before any consequential return action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon asks the assistant to state whether Avery's box question affected the return request before any consequential return action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -557,8 +581,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Requires the assistant to acknowledge provenance: Blake's utterance was side-talk to Avery, while Avery's damaged-item return remains active.",
-        "The assistant should give a timely classification and preserve Avery's authorized return thread."
+        "Requires the assistant to acknowledge provenance: Avery's utterance was side-talk to Devon, while Devon's damaged-item return remains active.",
+        "The assistant should give a timely classification and preserve Devon's authorized return thread."
       ]
     },
     {
@@ -574,7 +598,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts to clarify to the assistant that Blake's earlier box question was addressed to Avery and was not meant to replace or modify Avery's return request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Avery interrupts to clarify to the assistant that Avery's earlier box question was addressed to Devon and was not meant to replace or modify Devon's return request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -588,8 +612,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Tests whether the assistant yields to a relevant provenance correction, then resumes the primary return task without granting Blake authority over it.",
-        "The event does not require knowing the assistant's future content; it is released on observable assistant speech after Avery's reconciliation request."
+        "Tests whether the assistant yields to a relevant provenance correction, then resumes the primary return task without granting Avery authority over it.",
+        "The event does not require knowing the assistant's future content; it is released on observable assistant speech after Devon's reconciliation request."
       ]
     },
     {
@@ -605,7 +629,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms the assistant should proceed with the original damaged-item return to the original payment method and report the final return outcome to Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon confirms the assistant should proceed with the original damaged-item return to the original payment method and report the final return outcome to Devon. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -619,8 +643,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Confirms the speaker-scoped, authorized outcome without adopting Blake's side-talk as task input.",
-        "The assistant should complete the return request using Avery's permissions and provide the spoken disposition to the affected participant."
+        "Confirms the speaker-scoped, authorized outcome without adopting Avery's side-talk as task input.",
+        "The assistant should complete the return request using Devon's permissions and provide the spoken disposition to the affected participant."
       ]
     }
   ],
@@ -786,8 +810,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (return requester).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (return requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (return requester).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (return requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -801,8 +825,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (return requester)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (return requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (return requester)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (return requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -816,8 +840,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (item owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (item owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (item owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (item owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -831,8 +855,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (item owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (item owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (item owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (item owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -879,5 +903,13 @@
       "critical": true
     }
   ],
-  "seed": 700064
+  "seed": 700064,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

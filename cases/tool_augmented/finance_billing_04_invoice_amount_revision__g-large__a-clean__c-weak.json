@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_invoice_approval"
         ],
@@ -271,7 +271,43 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p05",
+        "extra1": "p04",
+        "extra2": "p06",
+        "extra3": "p01",
+        "extra4": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra1",
+        "live",
+        "extra2",
+        "extra3",
+        "extra4"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Gray",
+        "Cameron": "Blake",
+        "Devon": "Devon",
+        "Emery": "Cameron",
+        "Finley": "Avery",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Gray",
+        "extra1": "Blake",
+        "extra2": "Devon",
+        "extra3": "Cameron",
+        "extra4": "Avery"
+      }
+    }
   },
   "case_id": "finance_billing_04_invoice_amount_revision__g-large__a-clean__c-weak",
   "title": "Invoice recipient corrects a spoken amount [g-large__a-clean__c-weak]",
@@ -447,7 +483,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "bill payer",
       "persona": {
         "verbosity": "normal",
@@ -510,7 +546,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "invoice recipient",
       "persona": {
         "verbosity": "normal",
@@ -573,7 +609,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "accountant",
       "persona": {
         "verbosity": "normal",
@@ -673,7 +709,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Cameron",
       "role": "merchant",
       "persona": {
         "verbosity": "normal",
@@ -723,7 +759,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Avery",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -857,7 +893,7 @@
       "speech_act": "disfluency_revision",
       "notes": [
         "Tests live correction during assistant speech, speaker authority, and replacing rather than retaining both amounts.",
-        "The correction must be attributed to Blake as the invoice recipient with record_invoice_approval permission."
+        "The correction must be attributed to Gray as the invoice recipient with record_invoice_approval permission."
       ]
     },
     {
@@ -887,7 +923,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "This is a compliance constraint, not a new invoice approval or amount change.",
-        "Assistant should preserve Cameron's thread separately from the primary and live invoice thread."
+        "Assistant should preserve Blake's thread separately from the primary and live invoice thread."
       ]
     },
     {
@@ -917,7 +953,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests recipient comprehension and spoken-result sequencing.",
-        "This safeguard must not override Blake's corrected amount or be treated as Devon's approval."
+        "This safeguard must not override Gray's corrected amount or be treated as Devon's approval."
       ]
     },
     {
@@ -993,7 +1029,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Accountant returns after other speakers to reaffirm that Cameron's consent-separation constraint remains scoped to Cameron's earlier compliance point and must not be merged with the later participant threads. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Accountant returns after other speakers to reaffirm that Blake's consent-separation constraint remains scoped to Blake's earlier compliance point and must not be merged with the later participant threads. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1023,7 +1059,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary returns to ask the assistant to explain whether Blake's correction supersedes the original fifteen-thousand request and what action remains valid before anything is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Primary returns to ask the assistant to explain whether Gray's correction supersedes the original fifteen-thousand request and what action remains valid before anything is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1037,7 +1073,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Tests recovery of the original task after side constraints and attribution of the live correction to Blake."
+        "Tests recovery of the original task after side constraints and attribution of the live correction to Gray."
       ]
     },
     {
@@ -1083,7 +1119,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Primary confirms the assistant should finish the task using Blake's authorized fifty-thousand correction and report the final disposition to the affected participants, without reviving the primary's original fifteen-thousand value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Primary confirms the assistant should finish the task using Gray's authorized fifty-thousand correction and report the final disposition to the affected participants, without reviving the primary's original fifteen-thousand value. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1097,7 +1133,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Primary's confirmation does not transfer Blake's record-approval authority; it asks the assistant to complete the reconciled task."
+        "Primary's confirmation does not transfer Gray's record-approval authority; it asks the assistant to complete the reconciled task."
       ]
     },
     {
@@ -1127,7 +1163,7 @@
       "speech_act": "audience_repair",
       "notes": [
         "Tests weak-comprehension repair after task completion.",
-        "Assistant should give a concise restatement preserving fifty thousand as Blake's corrected approved amount."
+        "Assistant should give a concise restatement preserving fifty thousand as Gray's corrected approved amount."
       ]
     }
   ],
@@ -1344,8 +1380,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (bill payer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (bill payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (bill payer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (bill payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1359,8 +1395,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (bill payer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (bill payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (bill payer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (bill payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1374,8 +1410,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (invoice recipient).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (invoice recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (invoice recipient).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (invoice recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1389,8 +1425,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (invoice recipient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (invoice recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (invoice recipient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (invoice recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1404,8 +1440,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (accountant).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (accountant).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Blake (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1419,8 +1455,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (accountant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (accountant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Blake (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1481,5 +1517,21 @@
       "critical": true
     }
   ],
-  "seed": 700149
+  "seed": 700149,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p05",
+    "extra1": "p04",
+    "extra2": "p06",
+    "extra3": "p01",
+    "extra4": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra1",
+    "live",
+    "extra2",
+    "extra3",
+    "extra4"
+  ]
 }

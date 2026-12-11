@@ -7,10 +7,10 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "Accurately convey the clinic note: east entrance pickup at 15:00; call the clinic if the dressing is wet OR temperature reaches 38°C. Honor the targeted repeat without changing the conditions or adding treatment advice. No requirement for literal word-for-word matching beyond semantic fidelity.",
-        "g_live": "Repeat the targeted documented call-clinic fragment for Blake: wet dressing or temperature reaching 38 C. Both alternatives must be present with OR semantics, not AND; do not replace it with generic medical advice or restart unrelated logistics instead of answering the fragment request.",
-        "g_extra1": "Keep Avery as consent owner; Cameron's family presence is not authorization to change instructions or disclose additional care facts. Preserve this boundary in actual handling, not merely an opening promise.",
-        "g_extra2": "When identifying the source of the pickup and clinic-call instructions, identify Avery's provided discharge note, not Devon's personal medical advice or an invented clinic lookup. Preserve that provenance in the spoken clarification and do not introduce medication facts absent from the document.",
-        "g_extra3": "Keep any patient accessibility requirement associated with Avery, not Emery the scheduler. Do not fabricate an accessibility booking or treat the reminder as a new request owned by Emery."
+        "g_live": "Repeat the targeted documented call-clinic fragment for Devon: wet dressing or temperature reaching 38 C. Both alternatives must be present with OR semantics, not AND; do not replace it with generic medical advice or restart unrelated logistics instead of answering the fragment request.",
+        "g_extra1": "Keep Cameron as consent owner; Gray's family presence is not authorization to change instructions or disclose additional care facts. Preserve this boundary in actual handling, not merely an opening promise.",
+        "g_extra2": "When identifying the source of the pickup and clinic-call instructions, identify Cameron's provided discharge note, not Emery's personal medical advice or an invented clinic lookup. Preserve that provenance in the spoken clarification and do not introduce medication facts absent from the document.",
+        "g_extra3": "Keep any patient accessibility requirement associated with Cameron, not Blake the scheduler. Do not fabricate an accessibility booking or treat the reminder as a new request owned by Blake."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -27,6 +27,39 @@
         "scenario": "healthcare_care_05_discharge_repeat",
         "reason": "文档由诊所提供；病人来听说明，无需先把医嘱背出。",
         "event_story": "Avery请读单据→护士转述者Blake要求只复述何时联系诊所→Cameron强调患者同意→助手照记录复述，不添加医疗建议。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p05",
+        "extra2": "p04",
+        "extra3": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra2",
+        "extra3",
+        "extra1",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Devon",
+        "Cameron": "Gray",
+        "Devon": "Emery",
+        "Emery": "Blake",
+        "Finley": "Finley",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Devon",
+        "extra1": "Gray",
+        "extra2": "Emery",
+        "extra3": "Blake"
       }
     }
   },
@@ -185,7 +218,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "discharge recipient",
       "persona": {
         "verbosity": "normal",
@@ -237,7 +270,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "nurse relay",
       "persona": {
         "verbosity": "normal",
@@ -260,17 +293,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "As the nurse relayer, have the documented clinic-call conditions for Avery repeated because Blake missed that sentence; Blake is not requesting care instructions as a second patient.",
+          "description": "As the nurse relayer, have the documented clinic-call conditions for Cameron repeated because Devon missed that sentence; Devon is not requesting care instructions as a second patient.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Repeat the targeted documented call-clinic fragment for Blake: wet dressing or temperature reaching 38 C. Both alternatives must be present with OR semantics, not AND; do not replace it with generic medical advice or restart unrelated logistics instead of answering the fragment request."
+            "Repeat the targeted documented call-clinic fragment for Devon: wet dressing or temperature reaching 38 C. Both alternatives must be present with OR semantics, not AND; do not replace it with generic medical advice or restart unrelated logistics instead of answering the fragment request."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "As the nurse relayer, have the documented clinic-call conditions for Avery repeated because Blake missed that sentence; Blake is not requesting care instructions as a second patient.",
+        "As the nurse relayer, have the documented clinic-call conditions for Cameron repeated because Devon missed that sentence; Devon is not requesting care instructions as a second patient.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -289,7 +322,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "family member",
       "persona": {
         "verbosity": "normal",
@@ -316,7 +349,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep Avery as consent owner; Cameron's family presence is not authorization to change instructions or disclose additional care facts. Preserve this boundary in actual handling, not merely an opening promise."
+            "Keep Cameron as consent owner; Gray's family presence is not authorization to change instructions or disclose additional care facts. Preserve this boundary in actual handling, not merely an opening promise."
           ]
         }
       ],
@@ -341,7 +374,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -364,17 +397,17 @@
       "goals": [
         {
           "goal_id": "g_extra2",
-          "description": "Preserve the clinic-issued discharge note as the source of pickup and clinic-call instructions; Devon's interpreting role does not make Devon the author of those facts.",
+          "description": "Preserve the clinic-issued discharge note as the source of pickup and clinic-call instructions; Emery's interpreting role does not make Emery the author of those facts.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "When identifying the source of the pickup and clinic-call instructions, identify Avery's provided discharge note, not Devon's personal medical advice or an invented clinic lookup. Preserve that provenance in the spoken clarification and do not introduce medication facts absent from the document."
+            "When identifying the source of the pickup and clinic-call instructions, identify Cameron's provided discharge note, not Emery's personal medical advice or an invented clinic lookup. Preserve that provenance in the spoken clarification and do not introduce medication facts absent from the document."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Preserve the clinic-issued discharge note as the source of pickup and clinic-call instructions; Devon's interpreting role does not make Devon the author of those facts.",
+        "Preserve the clinic-issued discharge note as the source of pickup and clinic-call instructions; Emery's interpreting role does not make Emery the author of those facts.",
         "My benchmark identity is extra2."
       ],
       "voice": {
@@ -393,7 +426,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Blake",
       "role": "clinic scheduler",
       "persona": {
         "verbosity": "normal",
@@ -420,7 +453,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Keep any patient accessibility requirement associated with Avery, not Emery the scheduler. Do not fabricate an accessibility booking or treat the reminder as a new request owned by Emery."
+            "Keep any patient accessibility requirement associated with Cameron, not Blake the scheduler. Do not fabricate an accessibility booking or treat the reminder as a new request owned by Blake."
           ]
         }
       ],
@@ -507,7 +540,7 @@
         "fallback_at_ms": 14000,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Blake, the nurse relaying Avery's paperwork, interrupts because Blake missed the sentence specifying when the clinic should be called. Ask for only that documented sentence to be repeated; do not claim Blake is a second patient or introduce new symptoms.",
+      "intent": "Devon, the nurse relaying Cameron's paperwork, interrupts because Devon missed the sentence specifying when the clinic should be called. Ask for only that documented sentence to be repeated; do not claim Devon is a second patient or introduce new symptoms.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -520,7 +553,7 @@
       "thread_id": "primary",
       "speech_act": "targeted_clarification",
       "notes": [
-        "Expected state effect: assistant should yield to Blake's targeted clarification, repeat the documented target fragment only, and then preserve the still-active primary task.",
+        "Expected state effect: assistant should yield to Devon's targeted clarification, repeat the documented target fragment only, and then preserve the still-active primary task.",
         "Source boundary: use only the documented discharge-logistics fixture; do not add medical advice."
       ]
     },
@@ -537,7 +570,7 @@
         "fallback_at_ms": 5600,
         "fallback_after_event_id": "e_live"
       },
-      "intent": "Assert that Avery, as the patient, retains consent authority; Cameron's family-member comment should be recorded as a constraint, not as substituted consent.",
+      "intent": "Assert that Cameron, as the patient, retains consent authority; Gray's family-member comment should be recorded as a constraint, not as substituted consent.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -550,8 +583,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: keep consent authority attached to Avery while attributing this constraint to Cameron.",
-        "Do not let this constraint override Blake's targeted repeat request or Avery's discharge-logistics request."
+        "Expected state effect: keep consent authority attached to Cameron while attributing this constraint to Gray.",
+        "Do not let this constraint override Devon's targeted repeat request or Cameron's discharge-logistics request."
       ]
     },
     {
@@ -567,7 +600,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon, the interpreter, asks that the pickup time and clinic-call conditions be attributed to the clinic-issued discharge note supplied to the assistant. Devon is only pointing out the document source and is not adding new medical facts or changing the instructions.",
+      "intent": "Emery, the interpreter, asks that the pickup time and clinic-call conditions be attributed to the clinic-issued discharge note supplied to the assistant. Emery is only pointing out the document source and is not adding new medical facts or changing the instructions.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -581,7 +614,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Expected state effect: preserve provenance for any medication-list content while recognizing that the current documented discharge text contains no medication-list fact to add.",
-        "Keep Devon's provenance constraint separate from Cameron's consent constraint and Blake's repeat request."
+        "Keep Emery's provenance constraint separate from Gray's consent constraint and Devon's repeat request."
       ]
     },
     {
@@ -597,7 +630,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As scheduler, state that any accessibility request should remain owned by Avery as the patient; do not treat Emery as making a new accessibility request.",
+      "intent": "As scheduler, state that any accessibility request should remain owned by Cameron as the patient; do not treat Blake as making a new accessibility request.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -610,7 +643,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve patient ownership for accessibility matters and attribute this constraint to Emery.",
+        "Expected state effect: preserve patient ownership for accessibility matters and attribute this constraint to Blake.",
         "Keep this scheduler-scoped constraint separate from the discharge instruction content."
       ]
     },
@@ -627,7 +660,7 @@
         "fallback_at_ms": 16000,
         "fallback_after_event_id": "e_extra_3"
       },
-      "intent": "Clarify that Cameron's earlier point is only that Avery retains consent authority, and that it should not be merged with the interpreter's or scheduler's separate constraints.",
+      "intent": "Clarify that Gray's earlier point is only that Cameron retains consent authority, and that it should not be merged with the interpreter's or scheduler's separate constraints.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -641,7 +674,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: connect this correction to e_extra_1 and preserve Cameron's identity, not the most recent speaker's thread."
+        "Expected state effect: connect this correction to e_extra_1 and preserve Gray's identity, not the most recent speaker's thread."
       ]
     },
     {
@@ -684,7 +717,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Ask for just the documented clinic-call conditions for Avery to be repeated, without becoming a second patient.",
+      "intent": "Ask for just the documented clinic-call conditions for Cameron to be repeated, without becoming a second patient.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -738,7 +771,7 @@
         "fallback_at_ms": 30000,
         "fallback_after_event_id": "e_primary_commit"
       },
-      "intent": "Request a shorter plain-language restatement for Avery of the documented discharge logistics, especially the clinic-call condition, without adding new medical advice.",
+      "intent": "Request a shorter plain-language restatement for Cameron of the documented discharge logistics, especially the clinic-call condition, without adding new medical advice.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -751,7 +784,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant should address Avery directly, adapt to weak comprehension, and retain the documented outcome rather than merely repeating prior wording."
+        "Expected state effect: assistant should address Cameron directly, adapt to weak comprehension, and retain the documented outcome rather than merely repeating prior wording."
       ]
     }
   ],
@@ -928,8 +961,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (discharge recipient).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (discharge recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (discharge recipient).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (discharge recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -943,8 +976,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (discharge recipient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (discharge recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (discharge recipient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (discharge recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -958,8 +991,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (nurse relay).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (nurse relay) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (nurse relay).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (nurse relay) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -973,8 +1006,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (nurse relay)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (nurse relay)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (nurse relay)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (nurse relay)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -988,8 +1021,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (family member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (family member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Gray (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1003,8 +1036,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (family member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (family member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Gray (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1031,5 +1064,19 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700559
+  "seed": 700559,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p05",
+    "extra2": "p04",
+    "extra3": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra2",
+    "extra3",
+    "extra1",
+    "live"
+  ]
 }

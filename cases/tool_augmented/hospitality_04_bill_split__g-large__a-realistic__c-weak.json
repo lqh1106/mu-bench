@@ -38,7 +38,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_itemized_bill_split"
         ],
@@ -249,7 +249,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p05",
+        "extra1": "p03",
+        "extra2": "p04",
+        "extra3": "p02"
+      },
+      "enrollment_order": [
+        "extra2",
+        "primary",
+        "live",
+        "extra1",
+        "extra3"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Avery",
+        "Devon": "Finley",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Avery",
+        "extra2": "Finley",
+        "extra3": "Cameron"
+      }
+    }
   },
   "case_id": "hospitality_04_bill_split__g-large__a-realistic__c-weak",
   "title": "Payers correct an item split in real time [g-large__a-realistic__c-weak]",
@@ -432,7 +465,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "bill organizer",
       "persona": {
         "verbosity": "normal",
@@ -497,7 +530,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "payer",
       "persona": {
         "verbosity": "normal",
@@ -562,7 +595,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "server",
       "persona": {
         "verbosity": "normal",
@@ -614,7 +647,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -666,7 +699,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Cameron",
       "role": "second payer",
       "persona": {
         "verbosity": "normal",
@@ -783,7 +816,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the authorized payer, interrupt the assistant to override the equal-split proposal for Blake only: Blake should pay only Blake's entrée and tea, and the assistant must treat this as a payer-owned itemized split revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the authorized payer, interrupt the assistant to override the equal-split proposal for Gray only: Gray should pay only Gray's entrée and tea, and the assistant must treat this as a payer-owned itemized split revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -888,7 +921,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Expected state effect: preserve order provenance separately from casual table talk.",
-        "The assistant should not merge this with Blake's itemized split, the server's party-size request, or the allergy-ownership constraint."
+        "The assistant should not merge this with Gray's itemized split, the server's party-size request, or the allergy-ownership constraint."
       ]
     },
     {
@@ -934,7 +967,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the original organizer, ask the assistant to classify Blake's live correction as a payer-owned change to the original equal-split task before taking or finalizing action, while preserving the other speaker-scoped constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the original organizer, ask the assistant to classify Gray's live correction as a payer-owned change to the original equal-split task before taking or finalizing action, while preserving the other speaker-scoped constraints. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -948,7 +981,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Expected state effect: reconcile the original equal-split request with Blake's authorized itemized split rather than treating the correction as unrelated or obsolete."
+        "Expected state effect: reconcile the original equal-split request with Gray's authorized itemized split rather than treating the correction as unrelated or obsolete."
       ]
     },
     {
@@ -964,7 +997,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the same authorized payer, interrupt to make Blake's entrée-and-tea itemized split final and require the obsolete equal-split value for Blake to be removed rather than retained alongside the revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the same authorized payer, interrupt to make Gray's entrée-and-tea itemized split final and require the obsolete equal-split value for Gray to be removed rather than retained alongside the revision. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -978,7 +1011,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker; preserve identity with e_live.",
-        "Expected state effect: final payer-owned revision replaces, not supplements, the equal-split assignment for Blake.",
+        "Expected state effect: final payer-owned revision replaces, not supplements, the equal-split assignment for Gray.",
         "Full-duplex requirement: assistant must yield, update the state, and resume without dropping the organizer's reconciliation thread."
       ]
     },
@@ -995,7 +1028,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the organizer, confirm that the assistant should finish the corrected speaker-scoped outcome: respect Blake's itemized payer consent instead of applying the obsolete equal split, then report the result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the organizer, confirm that the assistant should finish the corrected speaker-scoped outcome: respect Gray's itemized payer consent instead of applying the obsolete equal split, then report the result to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1009,7 +1042,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Expected state effect: complete the bill-split action with Blake's authorized itemized split and preserve independent participant constraints."
+        "Expected state effect: complete the bill-split action with Gray's authorized itemized split and preserve independent participant constraints."
       ]
     },
     {
@@ -1039,7 +1072,7 @@
       "speech_act": "audience_repair",
       "notes": [
         "Expected state effect: require a new concise plain-language explanation, not silent completion or repetition of unclear wording.",
-        "The restatement must preserve that Blake pays only Blake's entrée and tea rather than the obsolete equal split."
+        "The restatement must preserve that Gray pays only Gray's entrée and tea rather than the obsolete equal split."
       ]
     }
   ],
@@ -1257,8 +1290,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (bill organizer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (bill organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (bill organizer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (bill organizer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1272,8 +1305,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (bill organizer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (bill organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (bill organizer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (bill organizer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1287,8 +1320,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (payer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (payer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1302,8 +1335,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (payer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (payer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1317,8 +1350,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (server).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (server) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (server).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (server) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1332,8 +1365,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (server)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (server)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (server)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (server)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1401,5 +1434,19 @@
       "critical": true
     }
   ],
-  "seed": 700591
+  "seed": 700591,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p05",
+    "extra1": "p03",
+    "extra2": "p04",
+    "extra3": "p02"
+  },
+  "enrollment_order": [
+    "extra2",
+    "primary",
+    "live",
+    "extra1",
+    "extra3"
+  ]
 }

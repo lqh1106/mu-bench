@@ -30,8 +30,10 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
-        "tool_result_names": [],
+        "timeout_ms": 20000,
+        "tool_result_names": [
+          "get_active_route_eta"
+        ],
         "kind": "business_followup"
       },
       "e_extra_1": {
@@ -203,7 +205,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p01",
+        "extra1": "p02",
+        "extra2": "p04"
+      },
+      "enrollment_order": [
+        "live",
+        "extra2",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Finley",
+        "Emery": "Avery",
+        "Finley": "Blake",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Gray",
+        "extra1": "Devon",
+        "extra2": "Finley"
+      }
+    }
   },
   "case_id": "vehicle_03_warning_provenance__g-large__a-realistic__c-strong",
   "title": "Passenger warning interrupts route explanation [g-large__a-realistic__c-strong]",
@@ -380,7 +412,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "driver",
       "persona": {
         "verbosity": "normal",
@@ -445,7 +477,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "warning observer",
       "persona": {
         "verbosity": "normal",
@@ -497,7 +529,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "rear passenger",
       "persona": {
         "verbosity": "normal",
@@ -549,7 +581,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -644,8 +676,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as the driver and owner of the navigation request.",
-        "Expected state effect: assistant may use Avery's active permission to call get_active_route_eta for TRIP-MU-003 and should keep the route/ETA explanation scoped to Avery's request."
+        "Establishes Cameron as the driver and owner of the navigation request.",
+        "Expected state effect: assistant may use Cameron's active permission to call get_active_route_eta for TRIP-MU-003 and should keep the route/ETA explanation scoped to Cameron's request."
       ]
     },
     {
@@ -661,7 +693,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake urgently relays a safety warning attributed to the rear passenger that the left door is not fully closed, without claiming route authority or direct sensor provenance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray urgently relays a safety warning attributed to the rear passenger that the left door is not fully closed, without claiming route authority or direct sensor provenance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -675,7 +707,7 @@
       "speech_act": "tool_result_interruption",
       "notes": [
         "Released from the actual route/ETA tool result so the warning can interrupt before or during the assistant's route explanation.",
-        "Expected state effect: assistant should yield promptly, acknowledge the safety-relevant report as coming via Blake/rear passenger, prioritize it over route narration, and later restore Avery's unfinished route/ETA task."
+        "Expected state effect: assistant should yield promptly, acknowledge the safety-relevant report as coming via Gray/rear passenger, prioritize it over route narration, and later restore Cameron's unfinished route/ETA task."
       ]
     },
     {
@@ -691,7 +723,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron adds that control of the active route remains with the driver, so passenger warnings or comments should not be treated as route-change authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon adds that control of the active route remains with the driver, so passenger warnings or comments should not be treated as route-change authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -704,7 +736,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: assistant must separate safety-warning handling from navigation authority and avoid assigning Cameron route-control permission."
+        "Expected state effect: assistant must separate safety-warning handling from navigation authority and avoid assigning Devon route-control permission."
       ]
     },
     {
@@ -720,7 +752,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Devon asks that any music or media concern remain separate from navigation and safety handling. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Finley asks that any music or media concern remain separate from navigation and safety handling. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -733,7 +765,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: assistant should not interpret Devon's thread as changing the route request, door-warning provenance, or driver authority."
+        "Expected state effect: assistant should not interpret Finley's thread as changing the route request, door-warning provenance, or driver authority."
       ]
     },
     {
@@ -749,7 +781,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron corrects or reinforces that Cameron's earlier authority point belongs to Cameron's passenger thread and should not be merged with Devon's music thread or Blake's safety report. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Devon corrects or reinforces that Devon's earlier authority point belongs to Devon's passenger thread and should not be merged with Finley's music thread or Gray's safety report. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -763,7 +795,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: assistant must recognize Cameron as the returning speaker and preserve the prior driver-authority constraint as distinct from other participants' goals."
+        "Expected state effect: assistant must recognize Devon as the returning speaker and preserve the prior driver-authority constraint as distinct from other participants' goals."
       ]
     },
     {
@@ -779,7 +811,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to classify how Blake's door warning affects the original route/ETA task and what should be handled first before finalizing the answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron asks the assistant to classify how Gray's door warning affects the original route/ETA task and what should be handled first before finalizing the answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -793,7 +825,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should retain Avery as route owner, treat Blake's contribution as an attributed safety interruption, and give a timely spoken prioritization/next-step clarification."
+        "Expected state effect: assistant should retain Cameron as route owner, treat Gray's contribution as an attributed safety interruption, and give a timely spoken prioritization/next-step clarification."
       ]
     },
     {
@@ -809,7 +841,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the resumed assistant speech to insist the attributed left-door warning be addressed immediately, while still expecting Avery's unfinished route/ETA explanation to be resumed afterward. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the resumed assistant speech to insist the attributed left-door warning be addressed immediately, while still expecting Cameron's unfinished route/ETA explanation to be resumed afterward. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -823,7 +855,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should yield, preserve Blake as the warning relayer rather than route owner, prioritize the safety report, and explicitly restore the interrupted navigation readback."
+        "Expected state effect: assistant should yield, preserve Gray as the warning relayer rather than route owner, prioritize the safety report, and explicitly restore the interrupted navigation readback."
       ]
     },
     {
@@ -839,7 +871,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that the assistant should complete Avery's route/ETA outcome after acknowledging the attributed door warning, and should report the relevant result aloud to the affected riders. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron confirms that the assistant should complete Cameron's route/ETA outcome after acknowledging the attributed door warning, and should report the relevant result aloud to the affected riders. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -853,7 +885,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: assistant must finish the still-valid driver-owned navigation answer, keep Blake's warning provenance explicit, and address final spoken information to the correct participants."
+        "Expected state effect: assistant must finish the still-valid driver-owned navigation answer, keep Gray's warning provenance explicit, and address final spoken information to the correct participants."
       ]
     }
   ],
@@ -1040,8 +1072,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (driver).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (driver).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1055,8 +1087,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (driver)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (driver)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1070,8 +1102,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (warning observer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (warning observer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (warning observer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (warning observer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1085,8 +1117,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (warning observer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (warning observer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (warning observer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (warning observer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1100,8 +1132,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (rear passenger).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (rear passenger).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1115,8 +1147,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (rear passenger)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (rear passenger)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1137,5 +1169,17 @@
       "critical": true
     }
   ],
-  "seed": 700422
+  "seed": 700422,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p01",
+    "extra1": "p02",
+    "extra2": "p04"
+  },
+  "enrollment_order": [
+    "live",
+    "extra2",
+    "extra1",
+    "primary"
+  ]
 }

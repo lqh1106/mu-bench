@@ -157,6 +157,8 @@ class CosyVoiceServiceRuntime:
     def _user(profile: TTSProfile) -> Any:
         return SimpleNamespace(
             user_id=profile.user_id,
+            display_name=profile.display_name,
+            public_participant_id=profile.public_participant_id,
             voice=SimpleNamespace(
                 voice_id=profile.voice_id,
                 accent_label=profile.accent_label,

@@ -36,7 +36,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "set_cart_item_quantity"
         ],
@@ -198,7 +198,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "live",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Emery",
+        "Cameron": "Gray",
+        "Devon": "Avery",
+        "Emery": "Blake",
+        "Finley": "Cameron",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Emery",
+        "extra1": "Gray"
+      }
+    }
   },
   "case_id": "retail_05_cart_quantity_revision__g-small__a-realistic__c-weak",
   "title": "Cart owner revises quantity mid-confirmation [g-small__a-realistic__c-weak]",
@@ -378,7 +405,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "shopping companion",
       "persona": {
         "verbosity": "normal",
@@ -430,7 +457,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "cart owner",
       "persona": {
         "verbosity": "normal",
@@ -495,7 +522,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Gray",
       "role": "household member",
       "persona": {
         "verbosity": "normal",
@@ -647,7 +674,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "This creates an independent protected-user boundary, not a new tool request.",
-        "The assistant must keep Cameron’s separate item distinct from Blake’s cart-owner filter update."
+        "The assistant must keep Gray’s separate item distinct from Emery’s cart-owner filter update."
       ]
     },
     {
@@ -708,7 +735,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests whether the assistant recognizes Blake as the same authorized cart owner after Avery and Cameron have spoken.",
+        "Tests whether the assistant recognizes Emery as the same authorized cart owner after Devon and Gray have spoken.",
         "The assistant should yield, update the active state to quantity two only, and resume the reconciliation task."
       ]
     },
@@ -739,7 +766,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Primary is not granting cart authority; the valid authority remains Blake’s prior correction.",
+        "Primary is not granting cart authority; the valid authority remains Emery’s prior correction.",
         "The assistant must restore the interrupted task and give a timely addressed response."
       ]
     },
@@ -941,8 +968,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (shopping companion).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (shopping companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (shopping companion).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (shopping companion) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -956,8 +983,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (shopping companion)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (shopping companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (shopping companion)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (shopping companion)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -971,8 +998,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (cart owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (cart owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (cart owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -986,8 +1013,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (cart owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (cart owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (cart owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1048,5 +1075,15 @@
       "critical": true
     }
   ],
-  "seed": 700075
+  "seed": 700075,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "live",
+    "extra1",
+    "primary"
+  ]
 }

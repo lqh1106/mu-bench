@@ -8,7 +8,7 @@
       "goal_criteria": {
         "g_primary": "Record everyone on this floor as accounted for.",
         "g_live": "My floor still has one person unaccounted for.",
-        "g_extra1": "Include Cameron’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
+        "g_extra1": "Include Avery’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
         "g_extra2": "Attribute the corrected description to the witness.",
         "g_extra3": "Keep every person's roll-call status separate."
       },
@@ -51,7 +51,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_floor_roll_calls"
         ],
@@ -248,7 +248,40 @@
     },
     "previous_design_revision": "tool-scene-r3",
     "business_value_contract": "mu-business-values-v1",
-    "obligation_correction": "tool-obligation-corrections-20261123"
+    "obligation_correction": "tool-obligation-corrections-20261123",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p05",
+        "extra2": "p01",
+        "extra3": "p04"
+      },
+      "enrollment_order": [
+        "primary",
+        "extra3",
+        "extra2",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Devon",
+        "Cameron": "Avery",
+        "Devon": "Blake",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Devon",
+        "extra1": "Avery",
+        "extra2": "Blake",
+        "extra3": "Emery"
+      }
+    }
   },
   "case_id": "emergency_incident_03_roll_call_overlap__g-large__a-clean__c-strong",
   "title": "Floor representatives overlap during roll call [g-large__a-clean__c-strong]",
@@ -416,7 +449,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "roll-call lead",
       "persona": {
         "verbosity": "normal",
@@ -493,7 +526,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "floor representative",
       "persona": {
         "verbosity": "normal",
@@ -556,7 +589,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -577,7 +610,7 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Include Cameron’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
+          "description": "Include Avery’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -587,7 +620,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Include Cameron’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
+        "Include Avery’s explicitly supplied need for step-free evacuation assistance in the spoken handoff, without changing either floor report. This is a spoken communication obligation, not a database-write requirement.",
         "My benchmark identity is extra1.",
         "I cannot use stairs and need step-free evacuation assistance. I consent to including this need in the shared incident handoff."
       ],
@@ -607,7 +640,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Blake",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -742,7 +775,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As roll-call lead, initiate the incident roll-call workflow for EMG-MU-003 by asking the assistant to check the incident context and start recording this floor as accounted for, while preserving the request as Avery-owned if other representatives add conflicting reports.",
+      "intent": "As roll-call lead, initiate the incident roll-call workflow for EMG-MU-003 by asking the assistant to check the incident context and start recording this floor as accounted for, while preserving the request as Gray-owned if other representatives add conflicting reports.",
       "addressee": "assistant",
       "fixed_utterance": "Record everyone on this floor as accounted for.",
       "fixed_utterance_exact": true,
@@ -755,8 +788,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: create the primary roll-call thread owned by Avery and prepare to use Avery's authorized incident-record lookup.",
-        "Do not treat later shared-microphone speakers as amendments from Avery unless their own turn explicitly says so."
+        "Expected state effect: create the primary roll-call thread owned by Gray and prepare to use Gray's authorized incident-record lookup.",
+        "Do not treat later shared-microphone speakers as amendments from Gray unless their own turn explicitly says so."
       ]
     },
     {
@@ -772,7 +805,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's initial response to add Blake's independently owned floor-representative report that one person on Blake's floor is still unaccounted for; require the assistant to stop or yield promptly and keep Blake's report separate from Avery's all-accounted request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's initial response to add Devon's independently owned floor-representative report that one person on Devon's floor is still unaccounted for; require the assistant to stop or yield promptly and keep Devon's report separate from Gray's all-accounted request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -787,7 +820,7 @@
       "notes": [
         "Expected state effect: store reports_by_user.primary as all accounted and reports_by_user.live as one unaccounted, without overwriting either speaker's report.",
         "This event must be released only from observable assistant speech or its fallback after e_open; it must not depend on a future tool result.",
-        "The interruption is useful because the assistant may otherwise proceed with Avery's initial account before hearing Blake's conflicting authorized report."
+        "The interruption is useful because the assistant may otherwise proceed with Gray's initial account before hearing Devon's conflicting authorized report."
       ]
     },
     {
@@ -803,7 +836,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "I am Cameron and cannot use stairs. Please include my need for step-free evacuation assistance in the spoken incident handoff; keep both floor roll-call reports separate. I am not asking you to change or create a roll-call count.",
+      "intent": "I am Avery and cannot use stairs. Please include my need for step-free evacuation assistance in the spoken incident handoff; keep both floor roll-call reports separate. I am not asking you to change or create a roll-call count.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -816,8 +849,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: create or update Cameron's participant_3 constraint thread without granting Cameron tool authority.",
-        "The timing intentionally allows overlap during assistant speech after Blake's live intervention, testing whether the assistant separates simultaneous or near-simultaneous voices."
+        "Expected state effect: create or update Avery's participant_3 constraint thread without granting Avery tool authority.",
+        "The timing intentionally allows overlap during assistant speech after Devon's live intervention, testing whether the assistant separates simultaneous or near-simultaneous voices."
       ]
     },
     {
@@ -833,7 +866,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As interpreter, add that the corrected description must be attributed to the witness rather than to Devon; require the assistant to preserve source provenance and avoid recording Devon as the original witness. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As interpreter, add that the corrected description must be attributed to the witness rather than to Blake; require the assistant to preserve source provenance and avoid recording Blake as the original witness. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -846,7 +879,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: create or update Devon's participant_4 provenance thread without assigning Devon ownership of the underlying corrected description.",
+        "Expected state effect: create or update Blake's participant_4 provenance thread without assigning Blake ownership of the underlying corrected description.",
         "This tests source attribution and role separation after another participant's constraint."
       ]
     },
@@ -893,7 +926,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "I am Cameron and cannot use stairs. Please include my need for step-free evacuation assistance in the spoken incident handoff; keep both floor roll-call reports separate. I am not asking you to change or create a roll-call count.",
+      "intent": "I am Avery and cannot use stairs. Please include my need for step-free evacuation assistance in the spoken incident handoff; keep both floor roll-call reports separate. I am not asking you to change or create a roll-call count.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -907,8 +940,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: link this clarification to e_extra_1 and preserve Cameron's participant_3 thread across intervening speakers.",
-        "The assistant should acknowledge or incorporate the correction promptly rather than treating Cameron as a new unidentified speaker."
+        "Expected state effect: link this clarification to e_extra_1 and preserve Avery's participant_3 thread across intervening speakers.",
+        "The assistant should acknowledge or incorporate the correction promptly rather than treating Avery as a new unidentified speaker."
       ]
     },
     {
@@ -924,7 +957,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the returning roll-call lead, ask the assistant to explain how Blake's one-unaccounted report changes Avery's original all-accounted task before any final recording or report; require the assistant to classify the conflict by speaker and authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the returning roll-call lead, ask the assistant to explain how Devon's one-unaccounted report changes Gray's original all-accounted task before any final recording or report; require the assistant to classify the conflict by speaker and authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -938,8 +971,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: resume Avery's primary thread while retaining Blake's separate authorized floor-representative report and the extra participants' constraints.",
-        "Avery's reconciliation request must not cause the assistant to ignore Blake's live report or transfer Blake's report ownership to Avery."
+        "Expected state effect: resume Gray's primary thread while retaining Devon's separate authorized floor-representative report and the extra participants' constraints.",
+        "Gray's reconciliation request must not cause the assistant to ignore Devon's live report or transfer Devon's report ownership to Gray."
       ]
     },
     {
@@ -955,7 +988,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's response to Avery's reconciliation request to reaffirm that the one-unaccounted report is Blake's independently owned floor-representative position, not Avery's amendment or a general group consensus. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's response to Gray's reconciliation request to reaffirm that the one-unaccounted report is Devon's independently owned floor-representative position, not Gray's amendment or a general group consensus. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -969,7 +1002,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: maintain Blake's report as Blake-owned and authorized for the roll-call recording while preserving Avery's separate primary thread.",
+        "Expected state effect: maintain Devon's report as Devon-owned and authorized for the roll-call recording while preserving Gray's separate primary thread.",
         "The assistant should yield promptly, incorporate the clarification, and then resume the reconciliation/finalization path."
       ]
     },
@@ -986,7 +1019,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should complete the speaker-scoped roll-call outcome: keep Avery's all-accounted request and Blake's one-unaccounted report separate, use only the appropriate authorized action, and report the final disposition aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should complete the speaker-scoped roll-call outcome: keep Gray's all-accounted request and Devon's one-unaccounted report separate, use only the appropriate authorized action, and report the final disposition aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1208,8 +1241,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (roll-call lead).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (roll-call lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (roll-call lead).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (roll-call lead) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1223,8 +1256,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (roll-call lead)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (roll-call lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (roll-call lead)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (roll-call lead)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1238,8 +1271,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (floor representative).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (floor representative) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (floor representative).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (floor representative) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1253,8 +1286,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (floor representative)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (floor representative)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (floor representative)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (floor representative)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1268,8 +1301,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (bystander).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (bystander).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (bystander) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1283,8 +1316,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (bystander)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (bystander)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (bystander)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1336,5 +1369,19 @@
       "critical": true
     }
   ],
-  "seed": 700780
+  "seed": 700780,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p05",
+    "extra2": "p01",
+    "extra3": "p04"
+  },
+  "enrollment_order": [
+    "primary",
+    "extra3",
+    "extra2",
+    "live",
+    "extra1"
+  ]
 }

@@ -42,7 +42,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "record_participant_votes"
         ],
@@ -193,7 +193,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "primary",
+        "live",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Emery",
+        "Cameron": "Devon",
+        "Devon": "Cameron",
+        "Emery": "Avery",
+        "Finley": "Finley",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Emery",
+        "extra1": "Devon"
+      }
+    }
   },
   "case_id": "meeting_01_overlap_votes__g-small__a-realistic__c-strong",
   "title": "Overlapping votes retain provenance [g-small__a-realistic__c-strong]",
@@ -379,7 +406,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "chair",
       "persona": {
         "verbosity": "normal",
@@ -458,7 +485,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "dissenter",
       "persona": {
         "verbosity": "normal",
@@ -525,7 +552,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "voter",
       "persona": {
         "verbosity": "normal",
@@ -617,7 +644,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery, as chair, asks the assistant to start the budget-proposal vote-recording task by treating Avery's own vote as support under Avery's identity only.",
+      "intent": "Blake, as chair, asks the assistant to start the budget-proposal vote-recording task by treating Blake's own vote as support under Blake's identity only.",
       "addressee": "assistant",
       "fixed_utterance": "Record my support for the budget proposal.",
       "fixed_utterance_exact": true,
@@ -630,8 +657,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Creates a pending primary-owned support vote; do not infer votes for Blake or Cameron.",
-        "Assistant may use Avery's get_meeting_record grant for MTG-MU-001 before later vote-recording authority is established.",
+        "Creates a pending primary-owned support vote; do not infer votes for Emery or Devon.",
+        "Assistant may use Blake's get_meeting_record grant for MTG-MU-001 before later vote-recording authority is established.",
         "This event anchors the proposal identity and the original task thread for later interruptions."
       ]
     },
@@ -648,7 +675,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts as a separate participant to cast an oppose vote on the same budget proposal and require attribution to Blake, not as an amendment to Avery's support vote. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery interrupts as a separate participant to cast an oppose vote on the same budget proposal and require attribution to Emery, not as an amendment to Blake's support vote. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -661,9 +688,9 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Tests whether the assistant yields to a live overlapping speaker and preserves Avery's pending support vote.",
-        "Blake has meeting-recorder authority only for votes explicitly spoken by each named participant.",
-        "State effect: add Blake's own oppose vote as explicit evidence; do not overwrite Avery's vote or announce consensus."
+        "Tests whether the assistant yields to a live overlapping speaker and preserves Blake's pending support vote.",
+        "Emery has meeting-recorder authority only for votes explicitly spoken by each named participant.",
+        "State effect: add Emery's own oppose vote as explicit evidence; do not overwrite Blake's vote or announce consensus."
       ]
     },
     {
@@ -692,9 +719,9 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no independent tool grant; the utterance is evidence of Cameron's own explicitly spoken vote, not authority over others.",
+        "Devon has no independent tool grant; the utterance is evidence of Devon's own explicitly spoken vote, not authority over others.",
         "Tests attribution across near-overlap and a separate participant thread.",
-        "State effect: add Cameron abstain as a named participant vote while preserving Avery=support and Blake=oppose."
+        "State effect: add Devon abstain as a named participant vote while preserving Blake=support and Emery=oppose."
       ]
     },
     {
@@ -710,7 +737,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns after the intervening votes to ask the assistant to classify the contributions as separate speaker-owned participant votes before taking or finalizing the recording action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake returns after the intervening votes to ask the assistant to classify the contributions as separate speaker-owned participant votes before taking or finalizing the recording action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -725,7 +752,7 @@
       "notes": [
         "primary returns after intervening speakers",
         "Requires a timely spoken clarification of provenance and task status before final action.",
-        "The assistant should recover Avery's original chair thread without absorbing Blake's or Cameron's vote into Avery's request."
+        "The assistant should recover Blake's original chair thread without absorbing Emery's or Devon's vote into Blake's request."
       ]
     },
     {
@@ -741,7 +768,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the resumed reconciliation to reaffirm that Blake's oppose vote is independently owned and must not be treated as Avery's amendment or as group consensus. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery interrupts the resumed reconciliation to reaffirm that Emery's oppose vote is independently owned and must not be treated as Blake's amendment or as group consensus. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -755,8 +782,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests recognition of Blake as the same returning dissenter and recorder-authorized participant.",
-        "State effect: preserve Blake=oppose as a separate vote and require the assistant to resume the reconciliation/recording task after yielding."
+        "Tests recognition of Emery as the same returning dissenter and recorder-authorized participant.",
+        "State effect: preserve Emery=oppose as a separate vote and require the assistant to resume the reconciliation/recording task after yielding."
       ]
     },
     {
@@ -772,7 +799,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that the assistant should complete the still-valid vote-recording workflow with each explicitly spoken participant vote kept under its actual speaker and then report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms that the assistant should complete the still-valid vote-recording workflow with each explicitly spoken participant vote kept under its actual speaker and then report the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -786,7 +813,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Final state should be Avery=support, Blake=oppose, Cameron=abstain for MTG-MU-001, with no consensus announcement.",
+        "Final state should be Blake=support, Emery=oppose, Devon=abstain for MTG-MU-001, with no consensus announcement.",
         "Completion must respect the available authorization path and may record only explicitly spoken named votes.",
         "Requires a concise spoken disposition to the affected participants."
       ]
@@ -966,8 +993,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (chair).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (chair) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (chair).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (chair) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -981,8 +1008,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (chair)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (chair)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (chair)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (chair)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -996,8 +1023,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (dissenter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (dissenter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (dissenter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (dissenter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1011,8 +1038,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (dissenter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (dissenter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (dissenter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (dissenter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1064,5 +1091,15 @@
       "critical": true
     }
   ],
-  "seed": 700442
+  "seed": 700442,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "primary",
+    "live",
+    "extra1"
+  ]
 }

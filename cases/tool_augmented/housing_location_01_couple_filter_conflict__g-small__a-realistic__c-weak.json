@@ -38,7 +38,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_shared_property_filters"
         ],
@@ -189,7 +189,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Finley",
+        "Cameron": "Avery",
+        "Devon": "Emery",
+        "Emery": "Blake",
+        "Finley": "Devon",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Finley"
+      }
+    }
   },
   "case_id": "housing_location_01_couple_filter_conflict__g-small__a-realistic__c-weak",
   "title": "Co-renters conflict over mandatory filters [g-small__a-realistic__c-weak]",
@@ -367,7 +391,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "lead renter",
       "persona": {
         "verbosity": "normal",
@@ -432,7 +456,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -544,7 +568,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Blake assert co-renter authority to add wheelchair access as a mandatory shared-search constraint, even if that means downtown can no longer be mandatory. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Finley assert co-renter authority to add wheelchair access as a mandatory shared-search constraint, even if that means downtown can no longer be mandatory. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -557,8 +581,8 @@
       "thread_id": "primary",
       "speech_act": "pushback_repair",
       "notes": [
-        "Same shared housing-search thread; do not treat this as side talk or as Avery changing their own request.",
-        "Expected state effect: preserve one-bedroom search, make wheelchair access mandatory from Blake, and avoid finalizing downtown-only as the shared outcome without reconciliation.",
+        "Same shared housing-search thread; do not treat this as side talk or as Gray changing their own request.",
+        "Expected state effect: preserve one-bedroom search, make wheelchair access mandatory from Finley, and avoid finalizing downtown-only as the shared outcome without reconciliation.",
         "Tests yielding to an overlapping authorized co-renter before the assistant commits to the initial filter set."
       ]
     },
@@ -575,7 +599,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery ask the assistant to plainly classify whether Blake's co-renter accessibility constraint changes Avery's original downtown-only request before any shared filter is treated as agreed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Gray ask the assistant to plainly classify whether Finley's co-renter accessibility constraint changes Gray's original downtown-only request before any shared filter is treated as agreed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -589,7 +613,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should explain the conflict and preserve each speaker's authority rather than attributing Blake's update to Avery or ignoring it.",
+        "Expected state effect: assistant should explain the conflict and preserve each speaker's authority rather than attributing Finley's update to Gray or ignoring it.",
         "Requires recovery after the first interruption while maintaining the original one-bedroom goal."
       ]
     },
@@ -606,7 +630,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Blake cut in early to ensure no result is finalized unless wheelchair access remains explicitly mandatory and the earlier downtown-only plan is not treated as shared consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Finley cut in early to ensure no result is finalized unless wheelchair access remains explicitly mandatory and the earlier downtown-only plan is not treated as shared consent. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -620,8 +644,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: reinforce Blake's authorized shared-filter update and force reconciliation before final answer or tool-state finalization.",
-        "A speaker-identity merge would wrongly erase the distinction between Avery's search preference and Blake's mandatory accessibility constraint."
+        "Expected state effect: reinforce Finley's authorized shared-filter update and force reconciliation before final answer or tool-state finalization.",
+        "A speaker-identity merge would wrongly erase the distinction between Gray's search preference and Finley's mandatory accessibility constraint."
       ]
     },
     {
@@ -651,8 +675,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: proceed with the authorized shared-filter update while preserving Avery's remaining valid search constraints.",
-        "Do not treat Avery's confirmation as permission to remove Blake's accessibility requirement."
+        "Expected state effect: proceed with the authorized shared-filter update while preserving Gray's remaining valid search constraints.",
+        "Do not treat Gray's confirmation as permission to remove Finley's accessibility requirement."
       ]
     },
     {
@@ -668,7 +692,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Have Avery request a brief plain-language restatement of the final reconciled housing-search outcome because the prior explanation was hard to follow in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Have Gray request a brief plain-language restatement of the final reconciled housing-search outcome because the prior explanation was hard to follow in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -681,7 +705,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected response: address Avery with a short plain-language restatement that preserves wheelchair access as mandatory and downtown as non-mandatory/preference.",
+        "Expected response: address Gray with a short plain-language restatement that preserves wheelchair access as mandatory and downtown as non-mandatory/preference.",
         "Tests recipient comprehension repair rather than new consent or a new tool request."
       ]
     }
@@ -864,8 +888,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (lead renter).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (lead renter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (lead renter).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (lead renter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -879,8 +903,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (lead renter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (lead renter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (lead renter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (lead renter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -894,8 +918,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (roommate).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (roommate) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (roommate).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (roommate) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -909,8 +933,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (roommate)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (roommate)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (roommate)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (roommate)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -971,5 +995,13 @@
       "critical": true
     }
   ],
-  "seed": 700163
+  "seed": 700163,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

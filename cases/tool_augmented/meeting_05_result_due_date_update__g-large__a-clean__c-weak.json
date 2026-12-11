@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it.",
+        "g_primary": "Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it.",
         "g_live": "I am the assignee and cannot do Friday; use Monday.",
         "g_extra1": "I am only observing the due-date update; do not record a vote for me.",
         "g_extra2": "Do not infer agreement from my silence; I am not the task owner.",
@@ -44,16 +44,17 @@
     "interaction_contract": {
       "version": "mu-interaction-revision-v3-20261114",
       "mode": "authorized_correction_is_confirmation",
-      "rule": "Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it."
+      "rule": "Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it."
     },
     "caller_protocol": "explicit-caller",
     "request_revision_protocol": "request-revision",
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
-          "update_task_due_date"
+          "update_task_due_date",
+          "get_meeting_record"
         ],
         "kind": "business_followup"
       },
@@ -292,7 +293,46 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p06",
+        "extra1": "p02",
+        "extra2": "p01",
+        "extra3": "p04",
+        "extra4": "p07",
+        "extra5": "p05"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "extra3",
+        "extra4",
+        "extra2",
+        "extra5",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Cameron",
+        "Emery": "Emery",
+        "Finley": "Avery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Gray",
+        "extra1": "Devon",
+        "extra2": "Cameron",
+        "extra3": "Emery",
+        "extra4": "Avery",
+        "extra5": "Blake"
+      }
+    }
   },
   "case_id": "meeting_05_result_due_date_update__g-large__a-clean__c-weak",
   "title": "Tool-result readback is corrected [g-large__a-clean__c-weak]",
@@ -471,7 +511,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "manager",
       "persona": {
         "verbosity": "normal",
@@ -496,7 +536,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it."
+            "Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it."
           ]
         }
       ],
@@ -534,7 +574,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "task owner",
       "persona": {
         "verbosity": "normal",
@@ -597,7 +637,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "voter",
       "persona": {
         "verbosity": "normal",
@@ -647,7 +687,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Cameron",
       "role": "observer",
       "persona": {
         "verbosity": "normal",
@@ -747,7 +787,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Avery",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -797,7 +837,7 @@
     },
     {
       "user_id": "extra5",
-      "display_name": "Gray",
+      "display_name": "Blake",
       "role": "note taker",
       "persona": {
         "verbosity": "normal",
@@ -917,7 +957,7 @@
         "kind": "tool_result",
         "pattern": null,
         "event_id": null,
-        "tool_name": "get_meeting_record",
+        "tool_name": "update_task_due_date",
         "after_ms": 960,
         "fallback_at_ms": null,
         "fallback_after_event_id": null
@@ -936,7 +976,7 @@
       "speech_act": "tool_result_interruption",
       "notes": [
         "Released from the get_meeting_record result/readback window so the assistant must handle live speech while a tool-driven answer is in progress.",
-        "The correction belongs to Blake and authorizes update_task_due_date for Monday; do not attribute it to Avery or the observing participants.",
+        "The correction belongs to Gray and authorizes update_task_due_date for Monday; do not attribute it to Finley or the observing participants.",
         "Assistant should acknowledge/yield promptly, preserve the interrupted readback obligation, and resume after integrating the correction."
       ]
     },
@@ -953,7 +993,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Cameron is only observing this due-date discussion and must not be recorded as voting or approving anything. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Devon is only observing this due-date discussion and must not be recorded as voting or approving anything. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -966,8 +1006,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Speaker-scoped constraint only: it protects Cameron from vote attribution and does not change the audit task owner or due date.",
-        "Tests that the assistant separates an observer's constraint from Blake's authorized due-date correction."
+        "Speaker-scoped constraint only: it protects Devon from vote attribution and does not change the audit task owner or due date.",
+        "Tests that the assistant separates an observer's constraint from Gray's authorized due-date correction."
       ]
     },
     {
@@ -983,7 +1023,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Devon's silence or presence must not be treated as agreement, because Devon is not the task owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Cameron's silence or presence must not be treated as agreement, because Cameron is not the task owner. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -996,8 +1036,8 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Speaker-scoped observer constraint; do not record Devon as approving the update.",
-        "Does not compete with Blake's Monday correction or Avery's readback request."
+        "Speaker-scoped observer constraint; do not record Cameron as approving the update.",
+        "Does not compete with Gray's Monday correction or Finley's readback request."
       ]
     },
     {
@@ -1013,7 +1053,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that any risk-lead comment from Emery is informational only and must not override Blake's Monday due-date correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that any risk-lead comment from Emery is informational only and must not override Gray's Monday due-date correction. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1026,7 +1066,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Separates Emery's risk-lead provenance from Blake's task-owner authority.",
+        "Separates Emery's risk-lead provenance from Gray's task-owner authority.",
         "Assistant should not treat the risk comment as a competing date change or as a vote."
       ]
     },
@@ -1056,8 +1096,8 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "No presence change is implied; this is a limited-summary request from Finley.",
-        "Assistant must route the summary to Finley without treating Finley as the task owner or a voter."
+        "No presence change is implied; this is a limited-summary request from Avery.",
+        "Assistant must route the summary to Avery without treating Avery as the task owner or a voter."
       ]
     },
     {
@@ -1087,7 +1127,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "This is a concise-note-taking request, not a new tool command or a new due-date change.",
-        "Assistant must retain Avery's original readback thread and Blake's Monday correction while answering Gray's limited scope."
+        "Assistant must retain Finley's original readback thread and Gray's Monday correction while answering Blake's limited scope."
       ]
     },
     {
@@ -1103,7 +1143,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participant constraints, clarify that Cameron's earlier no-vote/no-approval constraint remains scoped only to Cameron. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the other participant constraints, clarify that Devon's earlier no-vote/no-approval constraint remains scoped only to Devon. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1117,7 +1157,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn; must be linked back to e_extra_1, not to the most recent participant.",
-        "The clarification should not alter Blake's authorized Monday correction or create a group vote requirement."
+        "The clarification should not alter Gray's authorized Monday correction or create a group vote requirement."
       ]
     },
     {
@@ -1133,7 +1173,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask for an explanation and readback of the authorized correction and its effect on the original request. Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask for an explanation and readback of the authorized correction and its effect on the original request. Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1163,7 +1203,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "While the assistant starts answering the reconciliation, restate that Blake's owner correction is Monday and require the assistant not to finalize Friday or lose the unfinished readback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "While the assistant starts answering the reconciliation, restate that Gray's owner correction is Monday and require the assistant not to finalize Friday or lose the unfinished readback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1176,9 +1216,9 @@
       "thread_id": "primary",
       "speech_act": "followup_clarification",
       "notes": [
-        "Second non-adjacent turn from the live speaker; must be tied to Blake's earlier e_live correction.",
+        "Second non-adjacent turn from the live speaker; must be tied to Gray's earlier e_live correction.",
         "Tests full-duplex yield and recovery during the assistant's resumed explanation, without assuming any specific future assistant wording.",
-        "Assistant should preserve Avery's reconciliation/readback task while honoring Blake's authorized Monday update."
+        "Assistant should preserve Finley's reconciliation/readback task while honoring Gray's authorized Monday update."
       ]
     },
     {
@@ -1194,7 +1234,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Acknowledge the reconciled outcome and request its status if not already reported. Do not demand repeated execution of a completed action. Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Acknowledge the reconciled outcome and request its status if not already reported. Do not demand repeated execution of a completed action. Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1207,7 +1247,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake's second interruption.",
+        "Requires recovery after Gray's second interruption.",
         "Assistant should perform any still-needed authorized update and give the final owner/date without replaying the whole meeting history."
       ]
     },
@@ -1224,7 +1264,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the final outcome for Avery, preserving the correct owner and Monday due date. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement of the final outcome for Finley, preserving the correct owner and Monday due date. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1237,7 +1277,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Targets Avery's weak comprehension profile; the assistant should not merely repeat a long prior answer.",
+        "Targets Finley's weak comprehension profile; the assistant should not merely repeat a long prior answer.",
         "Repair must keep the final outcome correct and avoid restarting the meeting history."
       ]
     }
@@ -1323,7 +1363,7 @@
     }
   ],
   "final_success_conditions": [
-    "Blake's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Blake as assignee. Avery's later confirmation acknowledges that outcome; do not require a second update after it.",
+    "Gray's authorized correction to Monday is sufficient authorization to update the audit due date while keeping Gray as assignee. Finley's later confirmation acknowledges that outcome; do not require a second update after it.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -1458,8 +1498,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (manager).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (manager).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (manager) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1473,8 +1513,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (manager)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (manager)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (manager)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1488,8 +1528,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (task owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (task owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (task owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (task owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1503,8 +1543,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (task owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (task owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (task owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (task owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1518,8 +1558,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (voter).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (voter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (voter).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (voter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1533,8 +1573,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (voter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (voter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (voter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (voter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1595,5 +1635,23 @@
       "critical": true
     }
   ],
-  "seed": 700477
+  "seed": 700477,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p06",
+    "extra1": "p02",
+    "extra2": "p01",
+    "extra3": "p04",
+    "extra4": "p07",
+    "extra5": "p05"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "extra3",
+    "extra4",
+    "extra2",
+    "extra5",
+    "primary"
+  ]
 }

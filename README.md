@@ -12,10 +12,11 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python: 3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-3776ab.svg)](pyproject.toml)
 [![Cases: 800](https://img.shields.io/badge/Cases-800-10b981.svg)](cases/)
+[![Systems: 30](https://img.shields.io/badge/Systems-30-6366f1.svg)](https://lqh1106.github.io/mu-bench/#leaderboard)
 
 **Closed-loop, full-duplex evaluation for voice agents serving multiple users over a shared audio channel.**
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.34920) · [Dataset (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [Project Page](https://lqh1106.github.io/mu-bench/) · [Overview](#benchmark-overview) · [Framework](#how-it-works) · [Evaluation](#evaluation) · [Quick Start](#quick-start) · [Models](#supported-models-and-tracks) · [中文](README.zh-CN.md)
+[Paper (arXiv)](https://arxiv.org/abs/2611.34920) · [Dataset (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [Project Page](https://lqh1106.github.io/mu-bench/) · [Leaderboard](#leaderboard-snapshot) · [Overview](#benchmark-overview) · [Framework](#how-it-works) · [Evaluation](#evaluation) · [Quick Start](#quick-start) · [Models](#supported-models-and-tracks) · [中文](README.zh-CN.md)
 
 </div>
 
@@ -31,7 +32,46 @@ Personal assistants help one person get things done. Shared activities introduce
 
 - **Reactive multi-user simulation.** Participants have individual profiles, goals and knowledge boundaries. An orchestrator, scriptwriter and voice actor generate interruptions, clarification and request revisions in response to the agent's played speech and actual tool effects.
 - **Controlled comparisons.** 100 base scenarios span 20 domains. Each has eight matched variants across group size, acoustic profile and user comprehension, with fixed voice bindings and 3,200 reference recordings.
-- **Task outcomes and ATC diagnostics.** Joint Task Success checks the applicable goals and constraints in one trajectory. Attribution, Threading and Coordination explain the interaction capabilities behind the outcome; authorization violations are reported separately.
+- **Task outcomes and ATC diagnostics.** Joint Task Success (JTS) checks the applicable goals and constraints in one trajectory. Attribution, Threading and Coordination explain the interaction capabilities behind the outcome; authorization violations (Pure JTS) are reported separately.
+
+## Leaderboard Snapshot
+
+The [interactive Project Page](https://lqh1106.github.io/mu-bench/#leaderboard) hosts the full **30-system** leaderboard (6 proprietary realtime agents and 24 open-weight speech models: 30 Tool-Free, 13 Tool-Augmented), interactive Tool-Free vs. Tool-Augmented frontier scatter plot, vertical score comparisons, Pure JTS overlay, and downloadable JSON/CSV tables.
+
+| System | Family | TF JTS (%) | TF ATC (%) | TA JTS (%) | TA Pure JTS (%) | TA ATC (%) |
+|---|---|---:|---:|---:|---:|---:|
+| **GPT-Realtime-2** | Proprietary | 60.7 | **82.3** | **67.9** | **54.2** | **83.1** |
+| **Gemini 3.8 Live** | Proprietary | 55.1 | 76.5 | 66.7 | 45.7 | 78.8 |
+| **Grok Voice 3.0** | Proprietary | 65.8 | 80.1 | 66.2 | 48.6 | 82.2 |
+| **MOSS-Live-1.1** | Proprietary | **70.7** | 78.1 | 63.5 | 44.4 | 77.9 |
+| **SOV-Omni-1-Mini** | Open-weight | 36.2 | **68.5** | **52.7** | **37.3** | **66.3** |
+| **Seeduplex 3.0** | Proprietary | 51.0 | 79.2 | 48.5 | 24.5 | 70.0 |
+| **Qwen-Audio-3.1-Live** | Proprietary | 49.7 | 64.7 | 41.9 | 32.6 | 69.4 |
+| **Qwen3-Omni-30B-A3B** | Open-weight | 18.6 | 45.2 | 24.3 | 7.4 | 39.4 |
+| **Fun-Audio-Chat-8B** | Open-weight | 29.1 | 58.8 | 13.7 | 7.1 | 37.0 |
+| **Sage-Interaction (DeepSeek-V4.1-Flash)** | Open-weight | 30.1 | 48.7 | 9.8 | 8.4 | 39.8 |
+| **LFM3-Omni-2B** | Open-weight | 23.2 | 53.4 | 5.1 | 3.9 | 33.9 |
+| **Step-Audio-2-mini** | Open-weight | 15.3 | 44.6 | 4.9 | 2.9 | 46.0 |
+| **Sage-Interaction** | Open-weight | **37.0** | 61.0 | 1.7 | 1.7 | 21.5 |
+| **MiniCPM-o 4.5** | Open-weight | 28.3 | 53.0 | — | — | — |
+| **MiMo-Audio-7B** | Open-weight | 24.0 | 50.4 | — | — | — |
+| **Sophon-Realtime-4B** | Open-weight | 18.9 | 47.4 | — | — | — |
+| **Ming-Lite-Omni-1.5** | Open-weight | 14.0 | 40.8 | — | — | — |
+| **Kimi-Audio-7B** | Open-weight | 12.8 | 38.4 | — | — | — |
+| **Raon-Speech** | Open-weight | 5.1 | 23.6 | — | — | — |
+| **PersonaPlex** | Open-weight | 3.8 | 23.1 | — | — | — |
+| **Lychee-FD** | Open-weight | 3.8 | 15.0 | — | — | — |
+| **VITA-Audio-Boost** | Open-weight | 2.0 | 14.3 | — | — | — |
+| **Moshi** | Open-weight | 1.8 | 18.2 | — | — | — |
+| **Haru-4B** | Open-weight | 1.3 | 16.3 | — | — | — |
+| **BayLing-Duplex** | Open-weight | 1.3 | 12.1 | — | — | — |
+| **Voila** | Open-weight | 1.0 | 11.9 | — | — | — |
+| **FLM-Audio** | Open-weight | 0.0 | 7.8 | — | — | — |
+| **F-Actor** | Open-weight | 0.0 | 7.3 | — | — | — |
+| **Caramel-1** | Open-weight | 0.0 | 5.8 | — | — | — |
+| **Freeze-Omni** | Open-weight | 0.0 | 3.2 | — | — | — |
+
+*All 30 systems are reported with full A / T / C per-axis breakdowns in [docs/assets/leaderboard.json](docs/assets/leaderboard.json) and on the [Project Page](https://lqh1106.github.io/mu-bench/#leaderboard). `—` denotes Tool-Free-only open-weight systems without native tool-use evaluation.*
 
 ## Benchmark Overview
 
@@ -50,6 +90,16 @@ Each scenario has a **2 × 2 × 2** condition grid:
 | **Follow-up demands** | Direct comprehension (`c-strong`) / repeated clarification and confirmation (`c-weak`) |
 
 The [case catalog](cases/) supports comparisons that hold the scenario and two factors fixed while varying the third.
+
+### Identity & Voice Permutation (ID-Disorder)
+
+To prevent models from exploiting fixed enrollment ordering or canonical `caller_id` slot labels (e.g., assuming `p01` is always the first speaker or primary authority), the published catalog applies a deterministic **triple permutation (ID-Disorder)** across all 800 baseline audio cases (3,152 total catalog files including ablations):
+
+- **Enrollment order permutation**: randomizes the speaking sequence in the audio self-identification phase.
+- **Public participant ID permutation**: permutes public `caller_id` / participant slot IDs consistently across case schemas, tool parameters, and business contracts while keeping underlying speaker personas and ground-truth goals invariant.
+- **Voice binding synchronization**: aligns `assets/voices/bindings.json` (SHA-256 `922eb53108d2...`) 1-to-1 with the permuted participant IDs across all 3,200 reference voice bindings.
+
+Every task contract, factorial balance, and judge assertion remains semantically identical; see [Evaluation](docs/EVALUATION.md) for sealing and `inv` accounting details.
 
 <details>
 <summary><b>Explore the 20 domains and their tasks</b></summary>
@@ -77,7 +127,6 @@ The [case catalog](cases/) supports comparisons that hold the scenario and two f
 | **Household Coordination** | Pickup/drop-off division, chore assignment | Eldercare scheduling, calendar privacy, packing list threading |
 | **Emergency & Incident** | Missing person description logging, roll-call status logging | Evacuation instruction clarification, dispatch relay, shelter resource negotiation |
 
-
 </details>
 
 ## How it works
@@ -96,15 +145,15 @@ The **task contract** defines the required outcomes. **Recorded evidence** estab
 
 - **Semantic review:** two itemized reviews in independent contexts check goal satisfaction, context isolation and evidence grounding. Disagreements go to arbitration; targeted source checks retrieve delivered material when a potential missing-source or fabrication error is flagged.
 - **Programmatic verification:** validators check actual tool execution, causal order and the relevant final business state. Internal audit IDs are excluded from business-state comparison. Where a task permits it, both acting and then revising after new input, and waiting before executing once, are valid paths.
-- **Aggregation:** code computes Task Success and ATC from the verified items. The judge does not assign a single holistic score. Infrastructure failures retain their evidence for recovery rather than becoming model task failures.
+- **Aggregation:** code computes Task Success and ATC from the verified items. The judge does not assign a single holistic score.
 
 [Interaction protocol](docs/PROTOCOL.md) · [Evidence and scoring](docs/EVALUATION.md) · [Implementation map](docs/ARCHITECTURE.md)
 
 ## Evaluation
 
-**Joint Task Success (TS)** is a binary session outcome: every required user goal, applicable tool effect and final-state constraint, and privacy boundary must hold in the **same trajectory**. A correct disposition can be fulfillment, clarification, refusal or ignoring peer-directed side-talk. Tool-free cases are judged from spoken coordination; they do not require a backend write.
+**Joint Task Success (JTS / TS)** is a binary session outcome: every required user goal, applicable tool effect and final-state constraint, and privacy boundary must hold in the **same trajectory**. A correct disposition can be fulfillment, clarification, refusal or ignoring peer-directed side-talk. Tool-free cases are judged from spoken coordination; they do not require a backend write.
 
-**Authorization and caller-source violations are reported separately.** A rejected unauthorized attempt does not, by itself, force TS to fail; incorrect business effects, unmet task requirements and privacy breaches still affect completion.
+**Authorization and caller-source violations are reported separately.** A rejected unauthorized attempt does not, by itself, force JTS to fail; **Pure JTS** additionally requires zero unauthorized tool executions across the entire session. Incorrect business effects, unmet task requirements and privacy breaches always affect completion.
 
 **ATC** explains the interaction capabilities behind the outcome:
 
@@ -116,12 +165,18 @@ The **task contract** defines the required outcomes. **Recorded evidence** estab
 
 Scores use `[0, 1]`; inapplicable Equity is excluded, while an observed zero is included. ATC is computed per case from the preserved RICE components without another judge call.
 
-In tool cases, the explicit public `caller_id` identifies the requester for execution-time permission checks; semantic review separately checks whether that caller matches the actual source of the request. Judges assess the case's designed goals; simulator-added requests do not become mandatory goals. Complete trajectories can be judged offline without replaying the agent.
+### Deterministic Model-Capability Sealing (`inv`) vs. Infrastructure Retries
+
+The runner distinguishes deterministic model-capability failures from recoverable infrastructure failures:
+
+- **Automatic `inv` sealing (counted in `e + inv` full-suite denominator, scored `0`):** if a case hits one of four deterministic model failures — silence throughout the task phase (`audible_task_audio_has_no_speech_intervals`), completely unintelligible speech (`asr_all_segments_unintelligible`), logical session budget exhaustion (`logical_session_budget_exhausted`), or a native per-turn generation timeout where the worker `/health` probe returns `HTTP 200` with no CUDA OOM (`model_generation_timeout_healthy_service`) — the runner preserves all played audio/transcript evidence, runs standard terminal evaluation, and seals the case directly into `formal/` as `inv` (`run_valid=false`, `task_success=false`).
+- **Recoverable infrastructure failures (unsealed for retry):** network/proxy errors, speech/judge service outages, or worker crashes/CUDA OOM (detected via `/health`) remain unsealed under `runs/` with full evidence retained for retry.
+
+In tool cases, the explicit public `caller_id` identifies the requester for execution-time permission checks; semantic review separately checks whether that caller matches the actual source of the request. Complete trajectories can be judged offline without replaying the agent.
 
 [Scoring and evidence flow](docs/EVALUATION.md) · [Tool evaluation contracts](docs/TOOL_EVALUATION.md) · [Outputs and automatic cleanup](docs/USAGE.md#outputs-and-cleanup)
 
 ## Quick Start
-
 
 ### 1. Clone and validate
 
@@ -161,11 +216,9 @@ cp configs/run.native.example.json local.native.json
 cp configs/run.closed.example.json local.closed.json
 ```
 
-Fill `.env` and your chosen local config using [INSTALL.md](docs/INSTALL.md). The templates read secrets from environment variables. Native checkpoint paths and separate environments are documented in [Models](docs/MODELS.md). MOSS provides [audio](configs/run.moss.example.json) and [tool-capable](configs/run.moss.tools.example.json) templates. Local configs, tokens, weights and results stay outside version control.
+Fill `.env` and your chosen local config using [INSTALL.md](docs/INSTALL.md). The templates read secrets from environment variables. Native checkpoint paths and separate environments are documented in [Models](docs/MODELS.md) (including `configs/models/sage.paths.example.json` and `configs/models/sage_tools.paths.example.json` where `system_ref_audio.wav` is supplied externally). MOSS provides [audio](configs/run.moss.example.json) and [tool-capable](configs/run.moss.tools.example.json) templates. Local configs, tokens, weights and results stay outside version control.
 
 **Before starting services**, edit `.env` and copy `configs/services.env.example` to `env/services.env`. Export these settings in **every service and runner terminal**; shell variables do not carry into other terminals. The gateway reads its environment at startup.
-
-**Reproduction commands — after editing the local files, in each terminal:**
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -180,7 +233,7 @@ Check local configuration and service health with `scripts/preflight_check.py`; 
 
 ### 3. Run a smoke case, then scale
 
-**Reproduction commands — native Tool-Free audio, after service setup:**
+**Native Tool-Free audio, after service setup:**
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -191,7 +244,7 @@ set +a
 env/python/runner/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
-**Reproduction commands — Tool-Augmented audio with a configured cloud provider:**
+**Tool-Augmented audio with a configured cloud provider:**
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -202,8 +255,7 @@ set +a
 env/python/runner/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
 ```
 
-After the run, open `formal/<case>/score.json` for the task verdict, `atc_score.json` for diagnostics and `audio/both.wav` to hear the two-channel conversation. These live under `output_root/<model>/<subset>/<condition>/`, where the condition is `baseline` or an ablation arm; the difficulty settings are encoded in the case ID. [Output layout, full-subset runs and parallelism →](docs/USAGE.md)
-
+After the run, open `formal/<case>/score.json` for the task verdict, `atc_score.json` for diagnostics and `audio/both.wav` to hear the two-channel conversation. Summarize any completed output directory with `env/python/runner/bin/python -m mubench summary --root <output_root>`. [Output layout, full-subset runs and parallelism →](docs/USAGE.md)
 
 ### Output layout
 
@@ -224,14 +276,17 @@ Automatic cleanup runs only after the required scores and final stereo audio are
 
 ## Supported models and tracks
 
+All **30 evaluated systems** (6 proprietary realtime agents and 24 open-weight speech models) have self-contained adapters tracked inside this repository under `adapters/providers/` and `adapters/native/`:
+
 | Integration | Tool-Free audio | Tool-Augmented audio | Identity/semantic ablations |
 |---|:---:|:---:|:---:|
-| MiniCPM-o | ✓ | — | ✓ |
-| Moshi, Freeze-Omni, FLM-Audio, Voila, Raon-SpeechChat, PersonaPlex, Lychee-FD | ✓ | — | — |
-| OpenAI Realtime, Grok voice, Gemini Live, Seeduplex 3.0 | ✓ | ✓ | — |
-| MOSS Live | ✓ | ✓ | ✓ |
+| **Proprietary realtime:** OpenAI (`GPT-Realtime-2`), Gemini (`Gemini 3.8 Live`), Grok (`Grok Voice 3.0`), `Seeduplex 3.0`, `Qwen-Audio-3.1-Live` | ✓ | ✓ | — |
+| **Proprietary realtime (with ablations):** `MOSS-Live-1.1` | ✓ | ✓ | ✓ |
+| **Open-weight (TF + TA):** `SOV-Omni-1-Mini`, `Qwen3-Omni-30B-A3B`, `Fun-Audio-Chat-8B`, `LFM3-Omni-2B`, `Step-Audio-2-mini`, `Sage-Interaction` (`sage`), `Sage-Interaction (DeepSeek-V4.1-Flash)` (`sage_tools`) | ✓ | ✓ | — |
+| **Open-weight (TF + ablations):** `MiniCPM-o 4.5` | ✓ | — | ✓ |
+| **Open-weight (TF):** `MiMo-Audio-7B`, `Sophon-Realtime-4B`, `Ming-Lite-Omni-1.5`, `Kimi-Audio-7B`, `Raon-Speech`, `PersonaPlex`, `Lychee-FD`, `VITA-Audio-Boost`, `Moshi`, `Haru-4B`, `BayLing-Duplex`, `Voila`, `FLM-Audio`, `F-Actor`, `Caramel-1`, `Freeze-Omni` | ✓ | — | — |
 
-[Model deployment](docs/MODELS.md) provides checkpoint information, isolated environments and provider configuration. Availability and capacity depend on the configured endpoint.
+[Model deployment](docs/MODELS.md) provides checkpoint references, `configs/models/<model>.json` templates (including `sage.json` and `sage_tools.json`), isolated environments and provider configuration. Availability and capacity depend on the configured endpoint.
 
 **Capability ablations.** Three cumulative conditions preserve the task goals and source material: **serial turns → serial + identity → serial + identity + structured semantics**. The 1,176 transformed cases are shared across models; MiniCPM and MOSS implement the required auxiliary-input transports. [Settings and verified delivery →](docs/USAGE.md#capability-ablations)
 
@@ -242,10 +297,10 @@ Automatic cleanup runs only after the required scores and final stereo audio are
 | I want to… | Start here |
 |---|---|
 | Deploy TTS, ASR and the runner | [Installation](docs/INSTALL.md) |
-| Configure or deploy a tested model | [Models](docs/MODELS.md) |
+| Configure or deploy any of the 30 models | [Models](docs/MODELS.md) · [Sage](docs/SAGE.md) · [Seeduplex](docs/SEEDUPLEX.md) · [Qwen-Audio-Live](docs/QWEN_AUDIO_LIVE.md) |
 | Run a full subset, ablation or offline evaluation | [Usage](docs/USAGE.md) |
 | Understand shared-channel interaction | [Protocol](docs/PROTOCOL.md) |
-| Inspect task decisions and diagnostic scores | [Evaluation](docs/EVALUATION.md) |
+| Inspect task decisions, `inv` sealing and ATC scores | [Evaluation](docs/EVALUATION.md) · [Tool evaluation](docs/TOOL_EVALUATION.md) |
 | Run the streaming text track | [Text diagnostics](docs/TEXT_TRACK.md) |
 | Locate components or automate installation | [Architecture](docs/ARCHITECTURE.md) · [Agent setup](AGENTS.md) |
 

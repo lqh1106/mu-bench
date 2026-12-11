@@ -98,9 +98,9 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
   };
 
   const metricNames = IS_ZH
-    ? ['联合任务成功率 (JTS)', '归属 (Attribution)', '线索 (Threading)', '协调 (Coordination)']
-    : ['Joint Task Success', 'Attribution', 'Threading', 'Coordination'];
-  const shortMetrics = ['JTS', 'A', 'T', 'C'];
+    ? ['联合任务成功率 (JTS)', '归属 (Attribution)', '线索 (Threading)', '协调 (Coordination)', 'ATC 均值']
+    : ['Joint Task Success', 'Attribution', 'Threading', 'Coordination', 'ATC Mean'];
+  const shortMetrics = ['JTS', 'A', 'T', 'C', 'ATC'];
   let visible = false;
 
   const esc = (s) =>
@@ -128,7 +128,55 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
         if (state.query && !m.name.toLowerCase().includes(state.query)) return false;
         return true;
       })
-      .sort((a, b) => getChartScore(b) - getChartScore(a));
+      .sort((a, b) => {
+        const diff = getChartScore(b) - getChartScore(a);
+        if (diff !== 0) return diff;
+        const atcA = a[state.track] ? a[state.track][4] ?? 0 : 0;
+        const atcB = b[state.track] ? b[state.track][4] ?? 0 : 0;
+        return atcB - atcA;
+      });
+  }
+
+  const detailBar = document.getElementById('chart-hover-detail');
+
+  function shortLabel(name) {
+    if (name === 'Sage-Interaction (DeepSeek-V4.1-Flash)') return 'Sage-Interaction (DS-4.1)';
+    return name;
+  }
+
+  function renderDetailBar(m, rankIdx, isPure) {
+    if (!detailBar) return;
+    if (!m) {
+      detailBar.innerHTML = '';
+      return;
+    }
+    const rawArr = m[state.track];
+    const score = getChartScore(m);
+    const famLabel = IS_ZH
+      ? (m.family === 'proprietary' ? '闭源' : '开源')
+      : (m.family === 'proprietary' ? 'Proprietary' : 'Open');
+    const pureHtml = (state.track === 'tool_augmented' && typeof m.pure_jts === 'number')
+      ? `<span class="atc-pill ${isPure ? 'active-metric' : ''}">Pure JTS <b>${m.pure_jts.toFixed(1)}%</b></span>`
+      : '';
+    const unauthHtml = (state.track === 'tool_augmented' && typeof m.unauth_episode_pct === 'number')
+      ? `<span class="atc-pill">${IS_ZH ? '越权' : 'Unauth'} <b>${m.unauth_episode_pct.toFixed(1)}%</b></span>`
+      : '';
+    const atcHtml = rawArr
+      ? `<span class="atc-pill ${state.metric === 0 && !isPure ? 'active-metric' : ''}">JTS <b>${rawArr[0].toFixed(1)}%</b></span>
+         ${pureHtml}
+         <span class="atc-pill ${state.metric === 1 ? 'active-metric' : ''}">A <b>${rawArr[1].toFixed(1)}</b></span>
+         <span class="atc-pill ${state.metric === 2 ? 'active-metric' : ''}">T <b>${rawArr[2].toFixed(1)}</b></span>
+         <span class="atc-pill ${state.metric === 3 ? 'active-metric' : ''}">C <b>${rawArr[3].toFixed(1)}</b></span>
+         <span class="atc-pill ${state.metric === 4 ? 'active-metric' : ''}">ATC <b>${rawArr[4].toFixed(1)}</b></span>
+         ${unauthHtml}`
+      : `<span class="atc-pill active-metric">${shortMetrics[state.metric]} <b>${score.toFixed(1)}%</b></span>`;
+
+    detailBar.innerHTML = `<div class="vchart-detail-left">
+        <span class="rank-num">#${String(rankIdx + 1).padStart(2, '0')}</span>
+        <strong class="vchart-detail-name">${esc(m.name)}</strong>
+        <span class="fam-tag ${m.family}">${famLabel}</span>
+      </div>
+      <div class="vchart-detail-pills">${atcHtml}</div>`;
   }
 
   function renderChart() {
@@ -139,7 +187,10 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
 
     if (!models.length) {
       rows.innerHTML = `<p class="chart-empty">${IS_ZH ? '没有符合当前筛选条件的评测系统。' : 'No evaluated systems match your current filter.'}</p>`;
+      rows.classList.remove('is-compact');
+      renderDetailBar(null, 0, isPure);
     } else {
+      rows.classList.toggle('is-compact', models.length <= 14);
       rows.innerHTML = models
         .map((m, i) => {
           const score = getChartScore(m);
@@ -147,39 +198,42 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
           const stdJts = rawArr ? rawArr[0] : score;
           const delta = isPure ? (score - stdJts).toFixed(1) : null;
           const labelPos = isPure ? Math.max(score, stdJts) : score;
-          const famLabel = IS_ZH
-            ? (m.family === 'proprietary' ? '闭源' : '开源')
-            : (m.family === 'proprietary' ? 'Proprietary' : 'Open');
-          const delay = Math.min(i * 26, 260);
+          const delay = Math.min(i * 18, 280);
+          const tip = rawArr
+            ? `${m.name} — JTS ${rawArr[0].toFixed(1)}% | A ${rawArr[1].toFixed(1)} / T ${rawArr[2].toFixed(1)} / C ${rawArr[3].toFixed(1)} (ATC ${rawArr[4].toFixed(1)})${typeof m.pure_jts === 'number' && state.track === 'tool_augmented' ? ` | Pure JTS ${m.pure_jts.toFixed(1)}%` : ''}`
+            : `${m.name}: ${score.toFixed(1)}%`;
 
-          const atcHtml = rawArr
-            ? `<div class="row-atc" aria-label="${IS_ZH ? 'ATC 诊断指标' : 'ATC diagnostics'}">
-                <span class="atc-pill ${state.metric === 1 ? 'active-metric' : ''}">A <b>${rawArr[1].toFixed(1)}</b></span>
-                <span class="atc-pill ${state.metric === 2 ? 'active-metric' : ''}">T <b>${rawArr[2].toFixed(1)}</b></span>
-                <span class="atc-pill ${state.metric === 3 ? 'active-metric' : ''}">C <b>${rawArr[3].toFixed(1)}</b></span>
-              </div>`
-            : '<div class="row-atc"></div>';
-
-          return `<div class="chart-row" role="listitem" aria-label="${IS_ZH ? `第 ${i + 1} 名，${esc(m.name)}：${score.toFixed(2)}%` : `Rank ${i + 1}, ${esc(m.name)}: ${score.toFixed(2)} percent`}">
-            <div class="chart-model-wrap">
-              <span class="rank-num">${String(i + 1).padStart(2, '0')}</span>
-              <span class="chart-model" title="${esc(m.name)}">${esc(m.name)}</span>
-              <span class="fam-tag ${m.family}">${famLabel}</span>
+          return `<div class="chart-col${i === 0 ? ' is-active' : ''}" role="listitem" tabindex="0" data-col-idx="${i}" title="${esc(tip)}" aria-label="${IS_ZH ? `第 ${i + 1} 名，${esc(m.name)}：${score.toFixed(1)}%` : `Rank ${i + 1}, ${esc(m.name)}: ${score.toFixed(1)} percent`}">
+            <div class="vbar-plot" style="--score:${score}%;--ghost-score:${stdJts}%;--label-pos:${labelPos}%;--delay:${delay}ms">
+              ${isPure ? `<span class="vbar-ghost" title="${IS_ZH ? '标准 JTS' : 'Standard JTS'}: ${stdJts.toFixed(1)}%"></span>` : ''}
+              <span class="vbar-fill ${m.family} ${isPure ? 'pure-mode' : ''}"></span>
+              <span class="vbar-value">${isPure ? `<em class="vbar-delta">${delta}</em>` : ''}<b>${score.toFixed(1)}</b></span>
             </div>
-            <div class="bar-slot" style="--score:${score}%;--ghost-score:${stdJts}%;--label-pos:${labelPos}%;--delay:${delay}ms">
-              ${isPure ? `<span class="bar-ghost" title="${IS_ZH ? '标准 JTS' : 'Standard JTS'}: ${stdJts.toFixed(2)}%"></span>` : ''}
-              <span class="bar-fill ${m.family} ${isPure ? 'pure-mode' : ''}" title="${shortMetrics[state.metric]}: ${score.toFixed(2)}%"></span>
-              <span class="bar-value">${score.toFixed(2)}${isPure ? `<em class="bar-delta">${delta} pp</em>` : ''}</span>
+            <div class="vcol-axis">
+              <span class="vcol-rank">${String(i + 1).padStart(2, '0')}<i class="fam-dot ${m.family}" aria-hidden="true"></i></span>
+              <span class="vcol-label">${esc(shortLabel(m.name))}</span>
             </div>
-            ${atcHtml}
           </div>`;
         })
         .join('');
+
+      renderDetailBar(models[0], 0, isPure);
+      rows.querySelectorAll('.chart-col').forEach((colEl) => {
+        const idx = Number(colEl.dataset.colIdx);
+        const activateCol = () => {
+          rows.querySelectorAll('.chart-col.is-active').forEach((el) => el.classList.remove('is-active'));
+          colEl.classList.add('is-active');
+          renderDetailBar(models[idx], idx, isPure);
+        };
+        colEl.addEventListener('mouseenter', activateCol);
+        colEl.addEventListener('focus', activateCol);
+        colEl.addEventListener('click', activateCol);
+      });
     }
 
     document.getElementById('result-count').textContent = IS_ZH
-      ? `共 ${models.length} 个评测系统 · 单位 %`
-      : `${models.length} evaluated ${models.length === 1 ? 'system' : 'systems'} · scores in %`;
+      ? `共 ${models.length} 个评测系统 · 横轴模型 / 纵轴分数 (%)`
+      : `${models.length} evaluated ${models.length === 1 ? 'system' : 'systems'} · X-axis models / Y-axis score (%)`;
     document.getElementById('chart-caption').textContent = isPure
       ? (IS_ZH ? 'Pure JTS（0 次越权调用）对比标准 JTS（%）' : 'Pure JTS (n = 0 unauthorized calls) vs. Standard JTS (%)')
       : (IS_ZH
@@ -207,7 +261,7 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
     });
 
     if (!models.length) {
-      matrixBody.innerHTML = `<tr><td colspan="10" class="chart-empty">${IS_ZH ? '没有符合当前筛选条件的评测系统。' : 'No evaluated systems match your current filter.'}</td></tr>`;
+      matrixBody.innerHTML = `<tr><td colspan="12" class="chart-empty">${IS_ZH ? '没有符合当前筛选条件的评测系统。' : 'No evaluated systems match your current filter.'}</td></tr>`;
       document.getElementById('result-count').textContent = IS_ZH ? '0 个评测系统' : '0 evaluated systems';
       return;
     }
@@ -215,7 +269,8 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
     const best = {
       prop_tf0: Math.max(...dataset.models.filter((m) => m.family === 'proprietary' && m.tool_free).map((m) => m.tool_free[0])),
       open_tf0: Math.max(...dataset.models.filter((m) => m.family === 'open' && m.tool_free).map((m) => m.tool_free[0])),
-      ta0: Math.max(...dataset.models.filter((m) => m.tool_augmented).map((m) => m.tool_augmented[0])),
+      prop_ta0: Math.max(...dataset.models.filter((m) => m.family === 'proprietary' && m.tool_augmented).map((m) => m.tool_augmented[0])),
+      open_ta0: Math.max(...dataset.models.filter((m) => m.family === 'open' && m.tool_augmented).map((m) => m.tool_augmented[0])),
       pure: Math.max(...dataset.models.filter((m) => typeof m.pure_jts === 'number').map((m) => m.pure_jts))
     };
 
@@ -225,11 +280,15 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
       if (va === null && vb === null) return 0;
       if (va === null) return 1;
       if (vb === null) return -1;
-      return state.tableAsc ? va - vb : vb - va;
+      if (va !== vb) return state.tableAsc ? va - vb : vb - va;
+      const trackKey = state.tableSort.startsWith('ta_') ? 'tool_augmented' : 'tool_free';
+      const atcA = a[trackKey] ? a[trackKey][4] ?? 0 : 0;
+      const atcB = b[trackKey] ? b[trackKey][4] ?? 0 : 0;
+      return atcB - atcA;
     };
 
     const propTitle = IS_ZH ? '闭源语音智能体' : 'Proprietary Voice Agents';
-    const openTitle = IS_ZH ? '开源全双工语音模型' : 'Open-Weight Speech Models';
+    const openTitle = IS_ZH ? '开源语音模型' : 'Open-Weight Speech Models';
     const groups = state.family === 'all'
       ? [
           { title: propTitle, items: models.filter((m) => m.family === 'proprietary').sort(sorter) },
@@ -239,29 +298,32 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
 
     const fmtCell = (val, cls = '', isBest = false) => {
       if (val === null || val === undefined) return `<td class="${cls} missing">—</td>`;
-      return `<td class="${cls}${isBest ? ' best' : ''}">${val.toFixed(2)}</td>`;
+      return `<td class="${cls}${isBest ? ' best' : ''}">${val.toFixed(1)}</td>`;
     };
 
     matrixBody.innerHTML = groups
       .filter((g) => g.items.length)
       .map((g) => {
-        const headerRow = `<tr class="family-row"><th colspan="10">${esc(g.title)}</th></tr>`;
+        const headerRow = `<tr class="family-row"><th colspan="12">${esc(g.title)}</th></tr>`;
         const dataRows = g.items
           .map((m) => {
-            const tf = m.tool_free || [null, null, null, null];
-            const ta = m.tool_augmented || [null, null, null, null];
+            const tf = m.tool_free || [null, null, null, null, null];
+            const ta = m.tool_augmented || [null, null, null, null, null];
             const tfBest = m.family === 'proprietary' ? tf[0] === best.prop_tf0 : tf[0] === best.open_tf0;
+            const taBest = ta[0] !== null && (m.family === 'proprietary' ? ta[0] === best.prop_ta0 : ta[0] === best.open_ta0);
             return `<tr class="data-row">
               <th scope="row" class="model-cell">${esc(m.name)}</th>
               ${fmtCell(tf[0], 'jts-cell', tfBest)}
               ${fmtCell(tf[1])}
               ${fmtCell(tf[2])}
               ${fmtCell(tf[3])}
-              ${fmtCell(ta[0], 'jts-cell track-separator', ta[0] === best.ta0)}
+              ${fmtCell(tf[4], 'atc-mean-cell')}
+              ${fmtCell(ta[0], 'jts-cell track-separator', taBest)}
               ${fmtCell(m.pure_jts ?? null, 'pure-cell', m.pure_jts === best.pure)}
               ${fmtCell(ta[1])}
               ${fmtCell(ta[2])}
               ${fmtCell(ta[3])}
+              ${fmtCell(ta[4], 'atc-mean-cell')}
             </tr>`;
           })
           .join('');
@@ -270,8 +332,8 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
       .join('');
 
     document.getElementById('result-count').textContent = IS_ZH
-      ? `论文 Table 2 完整矩阵（${models.length} 个系统）· “—” 表示该赛道未评测`
-      : `${models.length} systems in Paper Table 2 matrix · "—" indicates unevaluated track`;
+      ? `完整评测矩阵（${models.length} 个系统）· “—” 表示该赛道未评测`
+      : `${models.length} systems in full matrix · "—" indicates unevaluated track`;
   }
 
   function syncControls() {
@@ -357,14 +419,14 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
   });
 
   document.getElementById('download').addEventListener('click', () => {
-    const columns = ['System', 'Family', 'TF_JTS', 'TF_A', 'TF_T', 'TF_C', 'TA_JTS', 'TA_Pure_JTS', 'TA_A', 'TA_T', 'TA_C', 'TA_Unauth_Episode_Pct'];
+    const columns = ['System', 'Family', 'TF_JTS', 'TF_A', 'TF_T', 'TF_C', 'TF_ATC', 'TA_JTS', 'TA_Pure_JTS', 'TA_A', 'TA_T', 'TA_C', 'TA_ATC', 'TA_Unauth_Episode_Pct'];
     const data = [
       columns,
       ...dataset.models.map((m) => [
         m.name,
         m.family,
-        ...(m.tool_free ?? ['', '', '', '']),
-        ...(m.tool_augmented ? [m.tool_augmented[0], m.pure_jts ?? '', m.tool_augmented[1], m.tool_augmented[2], m.tool_augmented[3], m.unauth_episode_pct ?? ''] : ['', '', '', '', '', ''])
+        ...(m.tool_free ?? ['', '', '', '', '']),
+        ...(m.tool_augmented ? [m.tool_augmented[0], m.pure_jts ?? '', m.tool_augmented[1], m.tool_augmented[2], m.tool_augmented[3], m.tool_augmented[4], m.unauth_episode_pct ?? ''] : ['', '', '', '', '', '', ''])
       ])
     ];
     const csv = data.map((r) => r.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
@@ -396,6 +458,487 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
     visible = true;
     chart.classList.add('is-expanded');
   }
+})();
+
+// Leaderboard Cross-Track Frontier Scatter Plot (Tool-Free vs. Tool-Augmented Task Success)
+(() => {
+  const svg = document.getElementById('task-success-scatter-svg');
+  const inspector = document.getElementById('scatter-inspector');
+  const dataEl = document.getElementById('leaderboard-data');
+  if (!svg || !inspector || !dataEl) return;
+
+  const dataset = JSON.parse(dataEl.textContent);
+  const models = dataset.models || [];
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const PAD_L = 68;
+  const PAD_R = 28;
+  const PAD_T = 26;
+  const PAD_B = 64;
+  const W = 680 - PAD_L - PAD_R; // 584
+  const H = 560 - PAD_T - PAD_B; // 470
+  const MAX_V = 80;
+
+  const px = (v) => PAD_L + (v / MAX_V) * W;
+  const py = (v) => PAD_T + H - (v / MAX_V) * H;
+
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
+  const shortScatterName = (name) => name;
+
+  // Hand-tuned non-overlapping label placements (in SVG coordinates) for all 12 flagship dual-evaluated models
+  const LABEL_LAYOUT = {
+    'GPT-Realtime-2': { lx: 458, ly: 50, anchor: 'middle', leader: true },
+    'Gemini 3.8 Live': { lx: 452, ly: 104, anchor: 'end', leader: false },
+    'Grok Voice 3.0': { lx: 646, ly: 80, anchor: 'end', leader: true },
+    'MOSS-Live-1.1': { lx: 584, ly: 158, anchor: 'middle', leader: true },
+    'SOV-Omni-1-Mini': { lx: 350, ly: 182, anchor: 'start', leader: false },
+    'Seeduplex 3.0': { lx: 458, ly: 213, anchor: 'start', leader: false },
+    'Qwen-Audio-3.1-Live': { lx: 449, ly: 250, anchor: 'start', leader: false },
+    'Qwen3-Omni-30B-A3B': { lx: 221, ly: 353, anchor: 'start', leader: false },
+    'Fun-Audio-Chat-8B': { lx: 298, ly: 416, anchor: 'start', leader: false },
+    'LFM3-Omni-2B': { lx: 255, ly: 451, anchor: 'start', leader: true },
+    'Step-Audio-2-mini': { lx: 74, ly: 431, anchor: 'start', leader: true },
+    'Sage-Interaction': { lx: 356, ly: 482, anchor: 'start', leader: false }
+  };
+
+  const makeEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+    if (text !== null) el.textContent = text;
+    return el;
+  };
+
+  // 1. Background plot wash & grid
+  const defs = makeEl('defs');
+  const bgGrad = makeEl('linearGradient', { id: 'sc-bg-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
+  bgGrad.append(
+    makeEl('stop', { offset: '0%', 'stop-color': '#ffffff' }),
+    makeEl('stop', { offset: '100%', 'stop-color': '#f8fbff' })
+  );
+  defs.append(bgGrad);
+  svg.append(defs);
+
+  svg.append(makeEl('rect', {
+    x: PAD_L, y: PAD_T, width: W, height: H, rx: 8,
+    fill: 'url(#sc-bg-grad)', stroke: '#e2e8f4', 'stroke-width': 1
+  }));
+
+  // Gridlines & axis tick labels (0% .. 80%)
+  const gridG = makeEl('g', { class: 'sc-grid' });
+  const xTickEls = [];
+  const yTickEls = [];
+  for (let v = 0; v <= MAX_V; v += 10) {
+    const gx = px(v);
+    const gy = py(v);
+    const isZero = v === 0;
+    gridG.append(makeEl('line', {
+      x1: PAD_L, y1: gy, x2: PAD_L + W, y2: gy,
+      stroke: isZero ? '#cbd5e6' : '#edf2f9',
+      'stroke-width': isZero ? 1.3 : 1
+    }));
+    gridG.append(makeEl('line', {
+      x1: gx, y1: PAD_T, x2: gx, y2: PAD_T + H,
+      stroke: isZero ? '#cbd5e6' : '#edf2f9',
+      'stroke-width': isZero ? 1.3 : 1
+    }));
+    const yt = makeEl('text', {
+      x: PAD_L - 10, y: gy + 4, 'text-anchor': 'end', class: 'sc-tick'
+    }, `${v}%`);
+    const xt = makeEl('text', {
+      x: gx, y: PAD_T + H + 20, 'text-anchor': 'middle', class: 'sc-tick'
+    }, `${v}%`);
+    gridG.append(yt, xt);
+    yTickEls.push({ el: yt, pos: gy });
+    xTickEls.push({ el: xt, pos: gx });
+  }
+  svg.append(gridG);
+
+  // Diagonal y = x reference line
+  svg.append(makeEl('line', {
+    x1: px(0), y1: py(0), x2: px(MAX_V), y2: py(MAX_V),
+    class: 'sc-diagonal'
+  }));
+
+  // Subtle neutral region cues relative to y = x diagonal (slate styling, distinct from open/closed series colors)
+  svg.append(makeEl('text', {
+    x: PAD_L + 14, y: PAD_T + 22, class: 'sc-zone-cue sc-zone-up'
+  }, IS_ZH ? '↑ 工具增强高于无工具 (TA > TF)' : '↑ Tool-Augmented > Tool-Free'));
+  svg.append(makeEl('text', {
+    x: PAD_L + W - 14, y: PAD_T + H - 38, 'text-anchor': 'end', class: 'sc-zone-cue sc-zone-down'
+  }, IS_ZH ? '↓ 工具增强低于无工具 (TA < TF)' : '↓ Tool-Augmented < Tool-Free'));
+  svg.append(makeEl('text', {
+    x: px(77.4), y: py(79.1), 'text-anchor': 'end',
+    transform: `rotate(-38.8 ${px(77.4).toFixed(1)} ${py(79.1).toFixed(1)})`,
+    class: 'sc-diag-label'
+  }, 'y = x'));
+
+  // Axis Titles
+  svg.append(makeEl('text', {
+    x: PAD_L + W / 2, y: 544, 'text-anchor': 'middle', class: 'sc-axis-title'
+  }, IS_ZH ? 'Tool-Free 无工具联合任务成功率 (%)' : 'Tool-Free Task Success (JTS %)'));
+  svg.append(makeEl('text', {
+    x: 18, y: PAD_T + H / 2, 'text-anchor': 'middle',
+    transform: `rotate(-90 18 ${(PAD_T + H / 2).toFixed(1)})`,
+    class: 'sc-axis-title'
+  }, IS_ZH ? 'Tool-Augmented 工具增强联合任务成功率 (%)' : 'Tool-Augmented Task Success (JTS %)'));
+
+  // Dynamic crosshair overlay layer (updated on hover/selection)
+  const guideG = makeEl('g', { class: 'sc-guides', opacity: '0' });
+  const guideV = makeEl('line', { class: 'sc-guide-line' });
+  const guideH = makeEl('line', { class: 'sc-guide-line' });
+  const badgeXBg = makeEl('rect', { class: 'sc-axis-badge-bg', rx: 4, height: 18 });
+  const badgeXTx = makeEl('text', { class: 'sc-axis-badge-tx', 'text-anchor': 'middle' });
+  const badgeYBg = makeEl('rect', { class: 'sc-axis-badge-bg', rx: 4, height: 18 });
+  const badgeYTx = makeEl('text', { class: 'sc-axis-badge-tx', 'text-anchor': 'middle' });
+  guideG.append(guideV, guideH, badgeXBg, badgeXTx, badgeYBg, badgeYTx);
+  svg.append(guideG);
+
+  // Separate tool-free-only and flagship dual-evaluated models (omit scatter_hide variants)
+  const tfOnly = models.filter((m) => m.tool_free && !m.tool_augmented);
+  const dual = models.filter((m) => m.tool_free && m.tool_augmented && !m.scatter_hide);
+
+  // Layer 1: Tool-free only hollow circles along y = 0%
+  const tfOnlyG = makeEl('g', { class: 'sc-points-tfonly' });
+  // Group co-located TF-only points so inspector can list all models sharing an exact TF score
+  const tfByScore = new Map();
+  for (const m of tfOnly) {
+    const key = m.tool_free[0].toFixed(1);
+    if (!tfByScore.has(key)) tfByScore.set(key, []);
+    tfByScore.get(key).push(m);
+  }
+
+  const pointEls = new Map();
+
+  for (const [scoreKey, group] of tfByScore.entries()) {
+    const primary = group[0];
+    const cx = px(primary.tool_free[0]);
+    const cy = py(0);
+    const g = makeEl('g', {
+      class: 'sc-point sc-point-tfonly',
+      tabindex: '0',
+      role: 'button',
+      'data-model': primary.name,
+      'aria-label': group.length > 1
+        ? `${group.map((x) => x.name).join(', ')}: Tool-Free ${scoreKey}%`
+        : `${primary.name}: Tool-Free ${scoreKey}%`
+    });
+    g.append(makeEl('circle', { cx, cy, r: 10, fill: 'transparent' }));
+    g.append(makeEl('circle', { cx, cy, r: 8.5, class: 'sc-halo sc-halo-open' }));
+    g.append(makeEl('circle', { cx, cy, r: 4.8, class: 'sc-dot-tfonly' }));
+    tfOnlyG.append(g);
+    pointEls.set(primary.name, { el: g, model: primary, colocated: group, cx, cy });
+  }
+  svg.append(tfOnlyG);
+
+  // Layer 2: Leader lines for dual-evaluated models
+  const leadersG = makeEl('g', { class: 'sc-leaders' });
+  // Layer 3: Dual-evaluated markers (open circles + closed diamonds)
+  const dualG = makeEl('g', { class: 'sc-points-dual' });
+  // Layer 4: Crisp pill labels
+  const labelsG = makeEl('g', { class: 'sc-labels' });
+
+  // Append layers before measuring exact SVG text widths
+  svg.append(leadersG, dualG, labelsG);
+
+  let logoClipSeq = 0;
+  for (const m of dual) {
+    const cx = px(m.tool_free[0]);
+    const cy = py(m.tool_augmented[0]);
+    const isProp = m.family === 'proprietary';
+    const layout = LABEL_LAYOUT[m.name] || { lx: cx + 14, ly: cy, anchor: 'start', leader: false };
+    const dispName = shortScatterName(m.name);
+
+    // Marker group
+    const g = makeEl('g', {
+      class: `sc-point ${isProp ? 'sc-point-prop' : 'sc-point-open'}`,
+      tabindex: '0',
+      role: 'button',
+      'data-model': m.name,
+      'aria-label': `${m.name}: Tool-Free ${m.tool_free[0].toFixed(1)}%, Tool-Augmented ${m.tool_augmented[0].toFixed(1)}%`
+    });
+    g.append(makeEl('circle', { cx, cy, r: 14, fill: 'transparent' }));
+    if (isProp) {
+      g.append(makeEl('rect', {
+        x: cx - 9, y: cy - 9, width: 18, height: 18, rx: 3,
+        transform: `rotate(45 ${cx.toFixed(1)} ${cy.toFixed(1)})`,
+        class: 'sc-halo sc-halo-prop'
+      }));
+      g.append(makeEl('rect', {
+        x: cx - 5.8, y: cy - 5.8, width: 11.6, height: 11.6, rx: 1.8,
+        transform: `rotate(45 ${cx.toFixed(1)} ${cy.toFixed(1)})`,
+        class: 'sc-dot-prop'
+      }));
+    } else {
+      g.append(makeEl('circle', { cx, cy, r: 11.5, class: 'sc-halo sc-halo-open' }));
+      g.append(makeEl('circle', { cx, cy, r: 6.4, class: 'sc-dot-open' }));
+    }
+    dualG.append(g);
+
+    const hasLogo = Boolean(m.logo);
+    const pillH = hasLogo ? 26 : 22;
+    const lg = makeEl('g', {
+      class: `sc-label-pill ${isProp ? 'is-prop' : 'is-open'}`,
+      'data-model': m.name
+    });
+    const bgRect = makeEl('rect', { x: 0, y: 0, width: 80, height: pillH, rx: 7, class: 'sc-pill-bg' });
+    const textEl = makeEl('text', { x: 0, y: layout.ly + 3.8, 'text-anchor': 'start', class: 'sc-pill-text' }, dispName);
+    lg.append(bgRect);
+
+    let logoBox = null;
+    let logoImg = null;
+    let clipRect = null;
+    let glyphEl = null;
+    if (hasLogo) {
+      const clipId = `sc-logo-clip-${++logoClipSeq}`;
+      const cp = makeEl('clipPath', { id: clipId });
+      clipRect = makeEl('rect', { x: 0, y: 0, width: 16, height: 16, rx: 3.5 });
+      cp.append(clipRect);
+      defs.append(cp);
+      logoBox = makeEl('rect', { x: 0, y: 0, width: 16, height: 16, rx: 3.5, class: 'sc-pill-logo-bg' });
+      logoImg = makeEl('image', {
+        href: m.logo,
+        x: 0, y: 0, width: 16, height: 16,
+        preserveAspectRatio: 'xMidYMid slice',
+        'clip-path': `url(#${clipId})`,
+        class: 'sc-pill-logo'
+      });
+      lg.append(logoBox, logoImg);
+    } else {
+      glyphEl = isProp
+        ? makeEl('rect', { x: 0, y: 0, width: 6, height: 6, rx: 1, class: 'sc-pill-glyph-prop' })
+        : makeEl('circle', { cx: 0, cy: 0, r: 3.1, class: 'sc-pill-glyph-open' });
+      lg.append(glyphEl);
+    }
+    lg.append(textEl);
+    labelsG.append(lg);
+
+    // Measure exact rendered text width in SVG user units
+    let measuredW = dispName.length * 6.8;
+    try {
+      const len = textEl.getComputedTextLength();
+      if (Number.isFinite(len) && len > 0) measuredW = len;
+    } catch (_) {}
+    const leftPad = hasLogo ? 27 : 17; // 5px pad + 16px logo + 6px gap
+    const pillW = Math.ceil(measuredW) + leftPad + 10; // + 10px right padding
+
+    let pillX = layout.lx;
+    if (layout.anchor === 'end') pillX = layout.lx - pillW;
+    else if (layout.anchor === 'middle') pillX = layout.lx - pillW / 2;
+    pillX = Math.max(PAD_L + 4, Math.min(PAD_L + W - 4 - pillW, pillX));
+    const pillY = layout.ly - pillH / 2;
+
+    bgRect.setAttribute('x', pillX.toFixed(1));
+    bgRect.setAttribute('y', pillY.toFixed(1));
+    bgRect.setAttribute('width', String(pillW));
+    if (hasLogo) {
+      const ix = (pillX + 5).toFixed(1);
+      const iy = (pillY + (pillH - 16) / 2).toFixed(1);
+      clipRect.setAttribute('x', ix);
+      clipRect.setAttribute('y', iy);
+      logoBox.setAttribute('x', ix);
+      logoBox.setAttribute('y', iy);
+      logoImg.setAttribute('x', ix);
+      logoImg.setAttribute('y', iy);
+    } else {
+      const gx = pillX + 9.5;
+      const gy = layout.ly;
+      if (isProp) {
+        glyphEl.setAttribute('x', (gx - 3).toFixed(1));
+        glyphEl.setAttribute('y', (gy - 3).toFixed(1));
+        glyphEl.setAttribute('transform', `rotate(45 ${gx.toFixed(1)} ${gy.toFixed(1)})`);
+      } else {
+        glyphEl.setAttribute('cx', gx.toFixed(1));
+        glyphEl.setAttribute('cy', gy.toFixed(1));
+      }
+    }
+    textEl.setAttribute('x', (pillX + leftPad).toFixed(1));
+
+    if (layout.leader) {
+      const targetX = Math.max(pillX + 10, Math.min(pillX + pillW - 10, cx));
+      const targetY = cy < pillY ? pillY : (cy > pillY + pillH ? pillY + pillH : layout.ly);
+      leadersG.append(makeEl('line', {
+        x1: cx, y1: cy, x2: targetX, y2: targetY,
+        class: `sc-leader ${isProp ? 'sc-leader-prop' : 'sc-leader-open'}`,
+        'data-for': m.name
+      }));
+    }
+
+    pointEls.set(m.name, { el: g, labelEl: lg, model: m, colocated: [m], cx, cy });
+  }
+
+  function renderInspector(entry) {
+    const m = entry.model;
+    const isProp = m.family === 'proprietary';
+    const hasTa = Boolean(m.tool_augmented);
+    const tf = m.tool_free;
+    const ta = m.tool_augmented;
+    const delta = hasTa ? ta[0] - tf[0] : null;
+    const deltaStr = delta === null ? '—' : `${delta >= 0 ? '+' : ''}${delta.toFixed(1)} pp`;
+    const deltaCls = delta === null ? '' : (delta >= 0 ? 'is-pos' : 'is-neg');
+    const famLabel = IS_ZH
+      ? (isProp ? '闭源系统' : '开源模型')
+      : (isProp ? 'Closed-source' : 'Open-weight');
+    const trackBadge = hasTa
+      ? (IS_ZH ? '双赛道评测' : 'TF + TA evaluated')
+      : (IS_ZH ? '仅无工具赛道' : 'Tool-free only');
+
+    const colocatedHtml = entry.colocated.length > 1
+      ? `<div class="sc-colocated">
+          <span>${IS_ZH ? `同分位模型（TF ${tf[0].toFixed(1)}%）` : `Co-located at TF ${tf[0].toFixed(1)}%`}</span>
+          <div class="sc-colocated-list">
+            ${entry.colocated.map((cm) => `<button type="button" class="sc-colo-chip${cm.name === m.name ? ' is-current' : ''}" data-colo="${esc(cm.name)}">${esc(cm.name)} <b>ATC ${cm.tool_free[4].toFixed(1)}</b></button>`).join('')}
+          </div>
+        </div>`
+      : '';
+
+    const atcRow = (label, arr) => {
+      if (!arr) return '';
+      return `<div class="sc-atc-block">
+        <div class="sc-atc-head"><span>${label}</span><b>ATC ${arr[4].toFixed(1)}%</b></div>
+        <div class="sc-atc-bars">
+          <div><span>A</span><i><b style="width:${arr[1]}%;background:var(--blue)"></b></i><em>${arr[1].toFixed(1)}</em></div>
+          <div><span>T</span><i><b style="width:${arr[2]}%;background:#c78b2c"></b></i><em>${arr[2].toFixed(1)}</em></div>
+          <div><span>C</span><i><b style="width:${arr[3]}%;background:var(--rose-ink)"></b></i><em>${arr[3].toFixed(1)}</em></div>
+        </div>
+      </div>`;
+    };
+
+    const orgRowHtml = m.logo || m.org
+      ? `<div class="sc-insp-org">
+          ${m.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.org || '')}" width="18" height="18" class="sc-insp-logo">` : ''}
+          ${m.org ? `<span>${esc(m.org)}</span>` : ''}
+        </div>`
+      : '';
+
+    inspector.innerHTML = `
+      <div class="sc-insp-top">
+        <span class="sc-insp-kicker">${IS_ZH ? '当前选中系统' : 'Selected System'}</span>
+        <span class="sc-insp-track">${trackBadge}</span>
+      </div>
+      <div class="sc-insp-title">
+        <div>
+          <h4>${esc(m.name)}</h4>
+          ${orgRowHtml}
+        </div>
+        <span class="fam-tag ${m.family}">${famLabel}</span>
+      </div>
+      <div class="sc-kpi-grid">
+        <div class="sc-kpi">
+          <span>${IS_ZH ? '无工具 JTS' : 'Tool-Free JTS'}</span>
+          <strong>${tf[0].toFixed(1)}%</strong>
+        </div>
+        <div class="sc-kpi">
+          <span>${IS_ZH ? '工具增强 JTS' : 'Tool-Aug JTS'}</span>
+          <strong>${hasTa ? `${ta[0].toFixed(1)}%` : '—'}</strong>
+        </div>
+        <div class="sc-kpi">
+          <span>${IS_ZH ? '跨赛道差值' : 'Δ (TA − TF)'}</span>
+          <strong class="${deltaCls}">${deltaStr}</strong>
+        </div>
+        <div class="sc-kpi">
+          <span>Pure JTS</span>
+          <strong>${typeof m.pure_jts === 'number' ? `${m.pure_jts.toFixed(1)}%` : '—'}</strong>
+        </div>
+      </div>
+      ${atcRow(IS_ZH ? '无工具 ATC' : 'Tool-Free ATC', tf)}
+      ${hasTa ? atcRow(IS_ZH ? '工具增强 ATC' : 'Tool-Augmented ATC', ta) : ''}
+      ${colocatedHtml}
+      <div class="sc-guide-note">
+        <strong>${IS_ZH ? '读图说明' : 'Reading the Frontier'}</strong>
+        <p>${IS_ZH
+          ? '虚线 <code>y = x</code> 上方表示工具增强高于无工具（如 SOV-Omni-1-Mini +16.5、Gemini 3.8 Live +11.6、GPT-Realtime-2 +7.2 pp）；下方表示工具调用引入性能回落；横轴空心圆为 17 个仅测无工具赛道的开源模型。'
+          : 'Systems above <code>y = x</code> gain JTS with tools (SOV-Omni-1-Mini +16.5, Gemini 3.8 Live +11.6, GPT-Realtime-2 +7.2 pp); systems below drop under tool-use demands. Hollow circles on <code>y = 0%</code> mark 17 tool-free-only open-weight models.'
+        }</p>
+      </div>
+    `;
+
+    inspector.querySelectorAll('[data-colo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = entry.colocated.find((cm) => cm.name === btn.dataset.colo);
+        if (picked) {
+          renderInspector({ ...entry, model: picked });
+        }
+      });
+    });
+  }
+
+  function setActive(name) {
+    const entry = pointEls.get(name);
+    if (!entry) return;
+    svg.classList.add('has-active');
+    for (const [k, item] of pointEls.entries()) {
+      const on = k === name;
+      item.el.classList.toggle('is-active', on);
+      if (item.labelEl) item.labelEl.classList.toggle('is-active', on);
+    }
+    leadersG.querySelectorAll('.sc-leader').forEach((ln) => {
+      ln.classList.toggle('is-active', ln.getAttribute('data-for') === name);
+    });
+
+    // Update crosshairs & live axis badges
+    const { cx, cy, model } = entry;
+    const xLabel = `${model.tool_free[0].toFixed(1)}%`;
+    const yLabel = model.tool_augmented ? `${model.tool_augmented[0].toFixed(1)}%` : 'TF only';
+    guideG.setAttribute('opacity', '1');
+    guideV.setAttribute('x1', cx);
+    guideV.setAttribute('y1', cy);
+    guideV.setAttribute('x2', cx);
+    guideV.setAttribute('y2', py(0));
+    guideH.setAttribute('x1', px(0));
+    guideH.setAttribute('y1', cy);
+    guideH.setAttribute('x2', cx);
+    guideH.setAttribute('y2', cy);
+
+    const bxW = 46;
+    badgeXBg.setAttribute('x', cx - bxW / 2);
+    badgeXBg.setAttribute('y', py(0) + 7);
+    badgeXBg.setAttribute('width', bxW);
+    badgeXTx.setAttribute('x', cx);
+    badgeXTx.setAttribute('y', py(0) + 19.5);
+    badgeXTx.textContent = xLabel;
+
+    const byW = model.tool_augmented ? 46 : 52;
+    badgeYBg.setAttribute('x', Math.max(4, px(0) - byW - 6));
+    badgeYBg.setAttribute('y', cy - 9);
+    badgeYBg.setAttribute('width', byW);
+    badgeYTx.setAttribute('x', Math.max(4, px(0) - byW - 6) + byW / 2);
+    badgeYTx.setAttribute('y', cy + 3.5);
+    badgeYTx.textContent = yLabel;
+
+    // Prevent active axis coordinate pills from colliding with nearby grid ticks
+    for (const t of xTickEls) {
+      t.el.setAttribute('opacity', Math.abs(t.pos - cx) < 28 ? '0' : '1');
+    }
+    for (const t of yTickEls) {
+      t.el.setAttribute('opacity', Math.abs(t.pos - cy) < 16 ? '0' : '1');
+    }
+
+    renderInspector(entry);
+  }
+
+  for (const [name, item] of pointEls.entries()) {
+    const activate = () => setActive(name);
+    item.el.addEventListener('mouseenter', activate);
+    item.el.addEventListener('focus', activate);
+    item.el.addEventListener('click', activate);
+    if (item.labelEl) {
+      item.labelEl.addEventListener('mouseenter', activate);
+      item.labelEl.addEventListener('click', activate);
+    }
+  }
+
+  // Default highlight: GPT-Realtime-2 (top TA JTS)
+  setActive('GPT-Realtime-2');
 })();
 
 // Cumulative Capability Ablation Interactive Stepper

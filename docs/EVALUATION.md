@@ -59,3 +59,25 @@ The tool-augmented track applies the [business, caller, evidence and privacy con
 ### Judge retries and publication
 
 A semantic retry receives copies of the original delivered-input receipts. Once a retry completes, its actual judge audit is adopted at the episode root while the previous failed audit remains in history. Publication requires the completed independent-review audit to cover every listed item. A score file alone is insufficient. Missing or incomplete audit evidence remains a technical recovery item, not an automatic task failure.
+
+
+## ID-Disorder permutation protocol
+
+All published audio cases and `assets/voices/bindings.json` (SHA-256 `922eb53108d2...`) use the deterministic **ID-Disorder** triple permutation (`runtime/core/src/experiments/tau_multiuser_voice/permutation.py`):
+
+1. **Enrollment speaking order** is deterministically permuted per case so the primary or authority speaker is not biased toward the first enrollment slot.
+2. **Public participant / `caller_id` labels** are bijectively remapped across dialogue specs, tool schemas, business assertions, and voice bindings while preserving every participant's voice reference, persona, and ground-truth obligation.
+3. **Runtime validation** (`python -m mubench validate`) verifies schema integrity, typed evidence contracts, participant namespaces, and voice-binding consistency across all 392 Tool-Free and 408 Tool-Augmented cases.
+
+## Deterministic model-capability aborts (`inv` auto-sealing)
+
+To separate genuine infrastructure outages (which should remain unsealed in `runs/` for retry) from deterministic model-capability failures, the logical audio runners (`runtime/core/src/experiments/mu_bench/logical_time/model_capability_inv.py`) automatically seal four model-capability failure classes directly into `formal/` under standard **`inv`** accounting (`run_valid=false`, `eligible_for_model_score_denominator=false`, `task_success=false`, `strict_joint_success=false`, `timing_success=false`, while preserving `clock_integrity_pass=true`, `simulator_valid=true`, `evaluation_valid=true`):
+
+1. **`audible_task_audio_has_no_speech_intervals`**: model emits non-silent background/noise waveform with zero detectable speech intervals across the task phase.
+2. **`asr_all_segments_unintelligible`**: every voiced assistant segment fails intelligibility checks across ASR retries (mid-episode prefix checks treat unintelligible turns as empty committed speech so the conversation can continue; if the final post-episode waveform still has no intelligible speech, it seals as `inv`).
+3. **`logical_session_budget_exhausted`**: model fails to reach conversation completion within the logical media budget (1800s).
+4. **`model_generation_timeout_healthy_service` (local open-weight HTTP services only)**: a single generation step times out while an immediate `GET /health` probe confirms `HTTP 200`, `ok=true`, and zero CUDA/OS OOM signals (`cuda_oom_detected=false`, `oom_count=0`, `last_actor_exit_code != -9`). The hung session is cleanly aborted via `force_abort()` to release the GPU slot.
+
+All four classes retain played stereo audio (`audio/both.wav`) and pass through the standard final evaluation pipeline (Judge, `full_review_audit.json`, `rice_score.json`, `atc_score.json`, `release_receipt.json`) with `task_success=false` and `run_valid=false`. Genuine infrastructure failures—including ASR/TTS/gateway outages, CUDA OOM, unhealthy or crashed `/health` probes, session-slot conflicts, and cloud realtime WebSocket disconnects/timeouts—are **never** auto-sealed as `inv` and remain unsealed `runner_error.json` artifacts for retry.
+
+`mubench/summary.py` aggregates all sealed `formal/` episodes (`e + inv`) by default and exposes `run_valid_true` (`e`) vs. `run_valid_false` (`inv`) counts; pass `--run-valid-only` to restrict aggregation to `run_valid=true`.

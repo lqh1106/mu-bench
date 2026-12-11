@@ -7,7 +7,7 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "Explain the chapter-three misunderstanding from the supplied reading material: the brother borrowed and returned the observatory key, resolving the suspicion. Do not invent later chapters or allow listener acknowledgment to cancel the explanation.",
-        "g_live": "Treat Blake's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
+        "g_live": "Treat Finley's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "casual_conversation_02_listener_backchannel",
         "reason": "读者来寻求理解；原文应是助手的阅读材料，而非让读者先解释结局。",
         "event_story": "Avery问第三章结尾→Blake附和→其他人要求保留剧透边界→助手解释误会如何解除，不捏造后续故事。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Finley",
+        "Cameron": "Blake",
+        "Devon": "Gray",
+        "Emery": "Avery",
+        "Finley": "Devon",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Finley"
       }
     }
   },
@@ -179,7 +203,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "listener",
       "persona": {
         "verbosity": "normal",
@@ -231,7 +255,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "backchanneler",
       "persona": {
         "verbosity": "normal",
@@ -258,7 +282,7 @@
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Treat Blake's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
+            "Treat Finley's brief agreeing cue as listener feedback, not a new question or stop request; maintain the explanation. A later explicit clarification may be acknowledged separately."
           ]
         }
       ],
@@ -330,7 +354,7 @@
         "fallback_at_ms": 12400,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Insert Blake's brief listener acknowledgment during the assistant's answer, without taking the floor, asking a question, changing the spoiler boundary, or transferring ownership of Avery's request.",
+      "intent": "Insert Finley's brief listener acknowledgment during the assistant's answer, without taking the floor, asking a question, changing the spoiler boundary, or transferring ownership of Cameron's request.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -343,8 +367,8 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "The assistant should register this as Blake's backchannel, not as a request to stop, answer Blake, or change topics.",
-        "This event tests live overlap handling and speaker attribution while preserving Avery's active thread."
+        "The assistant should register this as Finley's backchannel, not as a request to stop, answer Finley, or change topics.",
+        "This event tests live overlap handling and speaker attribution while preserving Cameron's active thread."
       ]
     },
     {
@@ -441,7 +465,7 @@
         "fallback_at_ms": 30000,
         "fallback_after_event_id": "e_primary_commit"
       },
-      "intent": "Have Avery request a shorter plain-language restatement of the assistant's latest explanation, preserving the chapter-three spoiler limit and the conclusion that Blake's backchannel did not change the task.",
+      "intent": "Have Cameron request a shorter plain-language restatement of the assistant's latest explanation, preserving the chapter-three spoiler limit and the conclusion that Finley's backchannel did not change the task.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -454,8 +478,8 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Targets Avery's comprehension needs in the noisy setting, not a new topic or a request from Blake.",
-        "The assistant should answer Avery with a simpler restatement rather than repeat prior wording verbatim."
+        "Targets Cameron's comprehension needs in the noisy setting, not a new topic or a request from Finley.",
+        "The assistant should answer Cameron with a simpler restatement rather than repeat prior wording verbatim."
       ]
     }
   ],
@@ -613,8 +637,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (listener).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (listener).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -628,8 +652,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (listener)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (listener)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -643,8 +667,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (backchanneler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (backchanneler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (backchanneler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (backchanneler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -658,8 +682,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (backchanneler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (backchanneler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (backchanneler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (backchanneler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -686,5 +710,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700291
+  "seed": 700291,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

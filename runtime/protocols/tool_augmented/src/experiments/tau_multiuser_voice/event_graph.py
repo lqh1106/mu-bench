@@ -79,16 +79,24 @@ class EventGraphExecutor:
         if release:
             anchor = self._completed_at_ms.get(release['anchor_event_id'])
             if anchor is None: return None
-            if observation.sim_time_ms >= anchor + release['timeout_ms']:
-                return 'fallback'
+            deadline_ms = anchor + release['timeout_ms']
+            latched_ms = self._condition_seen_at_ms.get(event.event_id)
+            latched_kind = self._condition_seen_kind.get(event.event_id)
+            tool_names_allowed = set(release.get('tool_result_names', []))
+            if event.trigger.kind == TriggerKind.TOOL_RESULT and event.trigger.tool_name:
+                tool_names_allowed.add(event.trigger.tool_name)
             if (observation.kind == ObservationKind.TOOL_RESULT
-                    and observation.tool_name in release.get('tool_result_names', [])):
+                    and observation.tool_name in tool_names_allowed):
                 import json
                 try: result = json.loads(observation.tool_result or 'null')
                 except (TypeError, ValueError): result = None
                 if isinstance(result, dict) and not result.get('error'):
+                    self._condition_seen_at_ms.setdefault(event.event_id, observation.sim_time_ms)
                     self._condition_seen_kind[event.event_id] = ObservationKind.TOOL_RESULT
                     return 'causal'
+            if observation.sim_time_ms >= deadline_ms:
+                if not (latched_ms is not None and latched_kind == ObservationKind.TOOL_RESULT):
+                    return 'fallback'
         trigger = event.trigger
         kind = trigger.kind
         if event.event_id in self._condition_seen_at_ms and kind not in {

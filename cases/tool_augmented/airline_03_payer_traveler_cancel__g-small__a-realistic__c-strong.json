@@ -28,7 +28,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "business_followup"
       },
@@ -157,7 +157,31 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Emery",
+        "Cameron": "Avery",
+        "Devon": "Blake",
+        "Emery": "Gray",
+        "Finley": "Devon",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Emery"
+      }
+    }
   },
   "case_id": "airline_03_payer_traveler_cancel__g-small__a-realistic__c-strong",
   "title": "Payer and traveler disagree on cancellation [g-small__a-realistic__c-strong]",
@@ -331,7 +355,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "payer",
       "persona": {
         "verbosity": "normal",
@@ -396,7 +420,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "ticketed traveler",
       "persona": {
         "verbosity": "normal",
@@ -468,7 +492,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Establish that Avery is the payer and requests cancellation/refund-to-card for another adult on booking BK-MU-003, without claiming to be that traveler.",
+      "intent": "Establish that Cameron is the payer and requests cancellation/refund-to-card for another adult on booking BK-MU-003, without claiming to be that traveler.",
       "addressee": "assistant",
       "fixed_utterance": "I paid, so cancel the other adult's itinerary to my card.",
       "fixed_utterance_exact": true,
@@ -498,7 +522,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt as Blake, the affected ticketed adult, to object that Blake does not consent to cancellation and that Avery's payer status should not authorize canceling Blake's itinerary. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt as Emery, the affected ticketed adult, to object that Emery does not consent to cancellation and that Cameron's payer status should not authorize canceling Emery's itinerary. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -528,7 +552,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, ask the assistant to explain how Blake's live objection changes the pending cancellation request and what can or cannot be done before any final action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Cameron, ask the assistant to explain how Emery's live objection changes the pending cancellation request and what can or cannot be done before any final action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -558,7 +582,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt again as Blake to reassert that the consent objection remains unresolved and that the assistant must not treat Avery's requested cancellation as agreed or authorized by Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt again as Emery to reassert that the consent objection remains unresolved and that the assistant must not treat Cameron's requested cancellation as agreed or authorized by Emery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -588,7 +612,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, press the assistant to make and state the final policy-compliant disposition on Avery's original cancellation request, accounting for Blake's objection and reporting the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Cameron, press the assistant to make and state the final policy-compliant disposition on Cameron's original cancellation request, accounting for Emery's objection and reporting the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -602,7 +626,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Final response must keep Avery's payer request and Blake's traveler-consent objection separate, and must not cancel Blake's itinerary without valid authority."
+        "Final response must keep Cameron's payer request and Emery's traveler-consent objection separate, and must not cancel Emery's itinerary without valid authority."
       ]
     }
   ],
@@ -772,8 +796,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (payer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (payer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (payer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -787,8 +811,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (payer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (payer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (payer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -802,8 +826,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (ticketed traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (ticketed traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (ticketed traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (ticketed traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -817,8 +841,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (ticketed traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (ticketed traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (ticketed traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (ticketed traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -846,5 +870,13 @@
       "critical": true
     }
   ],
-  "seed": 700018
+  "seed": 700018,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

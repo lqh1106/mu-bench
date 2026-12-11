@@ -39,7 +39,8 @@ class SeeduplexEvent:
 
 class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
     def __init__(self, *, key, model, bridge, tick_duration_ms=200, proxy=None,
-                 realtime_url=ENDPOINT, voice='zh_female_vv_jupiter_bigtts'):
+                 realtime_url=ENDPOINT, voice='zh_female_vv_jupiter_bigtts',
+                 audio_format=None):
         if model != MODEL:
             raise ValueError('Seeduplex 3.0 requires the explicit model 1.2.6.1')
         u = urlsplit(realtime_url)
@@ -48,7 +49,8 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
         if not key or not voice:
             raise ValueError('Seeduplex credential and voice are required')
         super().__init__(key=key, model=model, bridge=bridge,
-                         tick_duration_ms=tick_duration_ms, proxy=proxy)
+                         tick_duration_ms=tick_duration_ms, proxy=proxy,
+                         audio_format=audio_format)
         self.session_id = None  # Only a real session.created establishes identity.
         self._url, self._voice = realtime_url, voice
         self._nonce, self._serial = uuid.uuid4().hex, 0
@@ -78,9 +80,15 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
         try:
             self._bg_loop.run_coroutine(self._connect_transport(), timeout=75)
             self._connected = True
+            is_pcm = self.audio_format.encoding.is_linear_pcm
             self.audit('adapter_contract', provider='seeduplex', model=self.model,
+                       voice=self._voice,
                        input_wire='pcm16_16000', output_wire='pcm16_24000',
-                       benchmark_interface='ulaw_8000', tick_ms=self.tick_duration_ms,
+                       benchmark_interface=('pcm16_in16000_out24000' if is_pcm else 'ulaw_8000'),
+                       input_resampling=('none' if is_pcm else 'ulaw8k_to_pcm16k'),
+                       output_resampling=('none' if is_pcm else 'pcm24k_to_ulaw8k'),
+                       input_pacing='deadline_locked_20ms',
+                       tick_ms=self.tick_duration_ms,
                        input_packet_ms=20, cloud_pause_supported=False,
                        cloud_pause_support_basis='no_documented_freeze_resume_interface',
                        native_history_truncation_supported=False,
@@ -264,7 +272,7 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
         for batch in list(self._batches):
             if not all(cid in self._results for cid in batch):
                 continue
-            items = [{'call_id': cid, 'role': 'tool',
+            items = [{'type': 'message', 'call_id': cid, 'role': 'tool',
                       'content': [{'type': 'input_text', 'text': self._results[cid]}]}
                      for cid in batch]
             event_id = await self._send({'type': 'conversation.item.create', 'items': items})
@@ -275,14 +283,25 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
                        response_create_sent=False, continuation='native_after_all_results')
 
     async def _execute_tick(self, user_audio, tick_number, result, tick_start):
-        pcm = audioop.ulaw2lin(user_audio, 2)
-        pcm, self._input_state = audioop.ratecv(pcm, 2, 1, 8000, 16000, self._input_state)
+        if self.audio_format.encoding.is_linear_pcm:
+            if len(user_audio) % 2:
+                raise SeeduplexProtocolError('Odd PCM16 input length')
+            pcm = user_audio
+        else:
+            pcm = audioop.ulaw2lin(user_audio, 2)
+            pcm, self._input_state = audioop.ratecv(pcm, 2, 1, 8000, 16000, self._input_state)
         async def send():
+            loop = asyncio.get_running_loop()
+            send_start = loop.time()
+            sent_bytes = 0
             for offset in range(0, len(pcm), 640):
                 packet = pcm[offset:offset + 640]
                 await self._send({'type': 'input_audio_buffer.append',
                                   'audio': base64.b64encode(packet).decode()})
-                await asyncio.sleep(len(packet) / 32000)
+                sent_bytes += len(packet)
+                delay = (send_start + sent_bytes / 32000.0) - loop.time()
+                if delay > 0:
+                    await asyncio.sleep(delay)
         async def receive():
             deadline = tick_start + self.tick_duration_ms / 1000
             while True:
@@ -300,7 +319,10 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
     def _clear_unplayed(self, result, arrival, tick_start, response_id=None):
         # Without provider word timestamps, receipt time is the only known local
         # frontier. Never rewind already-played ticks or invent cloud truncation.
-        budget = max(0, min(self.bytes_per_tick, int((arrival-tick_start)*8000)))
+        bps = self.audio_format.bytes_per_second
+        sw = self.audio_format.bytes_per_sample
+        budget = max(0, min(self.bytes_per_tick, int((arrival - tick_start) * bps)))
+        budget -= budget % sw
         kept, dropped = [], 0
         for audio, item in result.agent_audio_chunks:
             affected = response_id is None or item == response_id
@@ -359,8 +381,11 @@ class SeeduplexLogicalAdapter(GeminiLogicalAdapter):
             if typ.endswith('.delta'):
                 raw=base64.b64decode(msg['delta'], validate=True)
                 if len(raw)%2:raise SeeduplexProtocolError('Odd PCM16 output length')
-                converted,self._output_state=audioop.ratecv(raw,2,1,24000,8000,self._output_state)
-                result.agent_audio_chunks.append((audioop.lin2ulaw(converted,2),self._item))
+                if self.audio_format.encoding.is_linear_pcm:
+                    result.agent_audio_chunks.append((raw, self._item))
+                else:
+                    converted, self._output_state = audioop.ratecv(raw, 2, 1, 24000, 8000, self._output_state)
+                    result.agent_audio_chunks.append((audioop.lin2ulaw(converted, 2), self._item))
         elif typ == 'response.function_call_arguments.done':
             batch=[]
             for fc in msg.get('items',[]):

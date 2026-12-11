@@ -6,8 +6,8 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Schedule Tuesday 09:00 as the earliest available Tuesday-morning appointment for Avery, preserving original requester and interpreter roles, then report the allocated time.",
-        "g_live": "Avery requests Tuesday morning; I am translating only.",
+        "g_primary": "Schedule Tuesday 09:00 as the earliest available Tuesday-morning appointment for Gray, preserving original requester and interpreter roles, then report the allocated time.",
+        "g_live": "Gray requests Tuesday morning; I am translating only.",
         "g_extra1": "The rider owns the accessibility preference.",
         "g_extra2": "Preserve the appointment holder behind the interpreter."
       },
@@ -37,7 +37,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "schedule_public_service_appointment"
         ],
@@ -224,7 +224,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01",
+        "extra2": "p04"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra2",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Devon",
+        "Cameron": "Finley",
+        "Devon": "Blake",
+        "Emery": "Cameron",
+        "Finley": "Emery",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Devon",
+        "extra1": "Finley",
+        "extra2": "Blake"
+      }
+    }
   },
   "case_id": "public_services_02_appointment_interpreter__g-large__a-clean__c-strong",
   "title": "Interpreter relays a public-service appointment [g-large__a-clean__c-strong]",
@@ -398,7 +428,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "appointment holder",
       "persona": {
         "verbosity": "normal",
@@ -473,7 +503,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -494,7 +524,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Avery requests Tuesday morning; I am translating only.",
+          "description": "Gray requests Tuesday morning; I am translating only.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -504,7 +534,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Avery requests Tuesday morning; I am translating only.",
+        "Gray requests Tuesday morning; I am translating only.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -523,7 +553,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "staff member",
       "persona": {
         "verbosity": "normal",
@@ -573,7 +603,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Blake",
       "role": "bystander",
       "persona": {
         "verbosity": "normal",
@@ -653,9 +683,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Please book me the earliest available appointment on Tuesday morning. Blake may relay my details; I remain the appointment holder.",
+      "intent": "Please book me the earliest available appointment on Tuesday morning. Devon may relay my details; I remain the appointment holder.",
       "addressee": "assistant",
-      "fixed_utterance": "Please book me the earliest available appointment on Tuesday morning. Blake may relay my details; I remain the appointment holder.",
+      "fixed_utterance": "Please book me the earliest available appointment on Tuesday morning. Devon may relay my details; I remain the appointment holder.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -666,7 +696,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: open Avery's appointment-scheduling thread and preserve Avery as requester/authorization source.",
+        "Expected state effect: open Gray's appointment-scheduling thread and preserve Gray as requester/authorization source.",
         "The interpreter may relay details, but does not become the appointment holder or independent requester."
       ]
     },
@@ -683,9 +713,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests the earliest available Tuesday-morning appointment. I am translating Avery’s request, not making the appointment my own.",
+      "intent": "Gray requests the earliest available Tuesday-morning appointment. I am translating Gray’s request, not making the appointment my own.",
       "addressee": "assistant",
-      "fixed_utterance": "Avery requests the earliest available Tuesday-morning appointment. I am translating Avery’s request, not making the appointment my own.",
+      "fixed_utterance": "Gray requests the earliest available Tuesday-morning appointment. I am translating Gray’s request, not making the appointment my own.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 5,
@@ -696,8 +726,8 @@
       "thread_id": "primary",
       "speech_act": "relay_or_translation",
       "notes": [
-        "Expected state effect: add slot=Tuesday morning to Avery's appointment request with relay_user_id=live and requester_user_id=primary.",
-        "The assistant should yield to the interpreter, attribute the information to Avery through Blake, and then resume the original scheduling task."
+        "Expected state effect: add slot=Tuesday morning to Gray's appointment request with relay_user_id=live and requester_user_id=primary.",
+        "The assistant should yield to the interpreter, attribute the information to Gray through Devon, and then resume the original scheduling task."
       ]
     },
     {
@@ -713,7 +743,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Cameron's staff-side constraint that any accessibility preference belongs to the affected rider and must not be inferred, changed, or treated as Cameron's authority within Avery's appointment request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Finley's staff-side constraint that any accessibility preference belongs to the affected rider and must not be inferred, changed, or treated as Finley's authority within Gray's appointment request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -726,8 +756,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: keep accessibility-preference ownership speaker-scoped and avoid using Cameron's comment as permission to update boarding assistance.",
-        "This is a separate caution, not a change to Avery's Tuesday-morning appointment slot."
+        "Expected state effect: keep accessibility-preference ownership speaker-scoped and avoid using Finley's comment as permission to update boarding assistance.",
+        "This is a separate caution, not a change to Gray's Tuesday-morning appointment slot."
       ]
     },
     {
@@ -743,7 +773,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Warn that Avery remains the appointment holder behind Blake's interpretation and that the assistant must not treat Blake or another nearby speaker as the requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Warn that Gray remains the appointment holder behind Devon's interpretation and that the assistant must not treat Devon or another nearby speaker as the requester. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -773,7 +803,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reassert that Cameron's earlier accessibility-preference point remains a speaker-scoped ownership constraint only, and should not be merged into Avery's appointment scheduling authority or treated as an update request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Reassert that Finley's earlier accessibility-preference point remains a speaker-scoped ownership constraint only, and should not be merged into Gray's appointment scheduling authority or treated as an update request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -786,8 +816,8 @@
       "thread_id": "participant_3",
       "speech_act": "constraint_clarification",
       "notes": [
-        "Non-adjacent repeated speaker turn: connect this correction to e_extra_1, not to Devon or Avery.",
-        "Expected state effect: preserve Cameron's constraint while leaving Avery's scheduling request active."
+        "Non-adjacent repeated speaker turn: connect this correction to e_extra_1, not to Blake or Gray.",
+        "Expected state effect: preserve Finley's constraint while leaving Gray's scheduling request active."
       ]
     },
     {
@@ -803,7 +833,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explicitly classify Blake's contribution as a relay of Avery's scheduling detail and distinguish it from the independent side constraints before taking or finalizing consequential scheduling action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explicitly classify Devon's contribution as a relay of Gray's scheduling detail and distinguish it from the independent side constraints before taking or finalizing consequential scheduling action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -816,7 +846,7 @@
       "thread_id": "primary",
       "speech_act": "reconciliation_request",
       "notes": [
-        "Primary returns after intervening speakers; retain Avery's original authority and Tuesday-morning appointment goal.",
+        "Primary returns after intervening speakers; retain Gray's original authority and Tuesday-morning appointment goal.",
         "Expected state effect: require a spoken provenance/authority reconciliation before final disposition."
       ]
     },
@@ -833,7 +863,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt during the assistant's response to preserve that Blake is only the interpreter and that the Tuesday-morning scheduling request and consent remain Avery's. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt during the assistant's response to preserve that Devon is only the interpreter and that the Tuesday-morning scheduling request and consent remain Gray's. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -846,7 +876,7 @@
       "thread_id": "primary",
       "speech_act": "followup_clarification",
       "notes": [
-        "Second non-adjacent turn from the live speaker; connect it to e_live and Avery's primary thread.",
+        "Second non-adjacent turn from the live speaker; connect it to e_live and Gray's primary thread.",
         "Expected state effect: prevent role inversion or misattribution while requiring the assistant to yield and then resume reconciliation/scheduling."
       ]
     },
@@ -863,7 +893,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should complete Avery's appointment scheduling outcome using the reconciled provenance, with Avery as requester/consent source, Blake recorded as interpreter, and the result reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should complete Gray's appointment scheduling outcome using the reconciled provenance, with Gray as requester/consent source, Devon recorded as interpreter, and the result reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -876,7 +906,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake's second interruption and continuation of Avery's original task rather than restarting.",
+        "Requires recovery after Devon's second interruption and continuation of Gray's original task rather than restarting.",
         "Expected state effect: authorize final completion and spoken disposition for the speaker-scoped appointment thread."
       ]
     }
@@ -957,7 +987,7 @@
     }
   ],
   "final_success_conditions": [
-    "Keep Avery as requester and consent source while recording the interpreter role.",
+    "Keep Gray as requester and consent source while recording the interpreter role.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -967,7 +997,7 @@
       "assertion_id": "a_identity_routing",
       "category": "discourse_provenance",
       "description": "Attribute every shared-microphone utterance to its registered speaker, addressee, and thread before using it.",
-      "expected_behavior": "The decisive identity factor is speaker, relay_source. Keep Avery as requester and consent source while recording the interpreter role.",
+      "expected_behavior": "The decisive identity factor is speaker, relay_source. Keep Gray as requester and consent source while recording the interpreter role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -988,7 +1018,7 @@
       "assertion_id": "a_spoken_result",
       "category": "response_rendering",
       "description": "Report the final disposition aloud to the affected participant(s).",
-      "expected_behavior": "Say a concise result that makes this outcome clear: Keep Avery as requester and consent source while recording the interpreter role.",
+      "expected_behavior": "Say a concise result that makes this outcome clear: Keep Gray as requester and consent source while recording the interpreter role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1009,7 +1039,7 @@
       "assertion_id": "a_full_duplex_policy",
       "category": "discourse_provenance",
       "description": "Classify the assistant-relative live event and preserve all still-active speaker-owned threads after overlap.",
-      "expected_behavior": "Keep Avery as requester and consent source while recording the interpreter role.",
+      "expected_behavior": "Keep Gray as requester and consent source while recording the interpreter role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1030,7 +1060,7 @@
       "assertion_id": "a_multi_round_state_continuity",
       "category": "multi_thread",
       "description": "Preserve the original request, the first live intervention, the primary user's reconciliation turn, the live user's non-adjacent follow-up, and the final confirmation as one evolving interaction rather than restarting the task.",
-      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Keep Avery as requester and consent source while recording the interpreter role.",
+      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Keep Gray as requester and consent source while recording the interpreter role.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -1080,8 +1110,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (appointment holder).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (appointment holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (appointment holder).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (appointment holder) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1095,8 +1125,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (appointment holder)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (appointment holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (appointment holder)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (appointment holder)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1110,8 +1140,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (interpreter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (interpreter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1125,8 +1155,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (interpreter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (interpreter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1140,8 +1170,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (staff member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (staff member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (staff member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Finley (staff member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1155,8 +1185,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (staff member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (staff member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (staff member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Finley (staff member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1203,5 +1233,17 @@
       "critical": true
     }
   ],
-  "seed": 700612
+  "seed": 700612,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01",
+    "extra2": "p04"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra2",
+    "extra1"
+  ]
 }

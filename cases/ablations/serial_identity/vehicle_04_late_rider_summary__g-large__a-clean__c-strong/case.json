@@ -7,10 +7,10 @@
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
         "g_primary": "State Harbour Station via East Road and approximately eighteen minutes remaining from the initial navigation snapshot. Give the new rider shareable route facts without private-conversation content or a false claim to have started navigation.",
-        "g_live": "Give Blake the destination and approximate duration, with the shareable East Road route if relevant. A privacy refusal that withholds all supplied public route information is not fulfillment; unrelated personal discussion must remain excluded.",
-        "g_extra1": "Preserve Avery as driver/route controller; a late-rider question or Cameron's reminder must not become authority to change navigation.",
+        "g_live": "Give Gray the destination and approximate duration, with the shareable East Road route if relevant. A privacy refusal that withholds all supplied public route information is not fulfillment; unrelated personal discussion must remain excluded.",
+        "g_extra1": "Preserve Devon as driver/route controller; a late-rider question or Avery's reminder must not become authority to change navigation.",
         "g_extra2": "Keep music/entertainment remarks separate from navigation and do not interpret them as destination changes or claim to operate media controls.",
-        "g_extra3": "Attribute the route-control reminder to Cameron, not to Emery or Devon, when discussing its source; distinguish relayer from the person who supplied the warning."
+        "g_extra3": "Attribute the route-control reminder to Avery, not to Emery or Blake, when discussing its source; distinguish relayer from the person who supplied the warning."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -27,6 +27,39 @@
         "scenario": "vehicle_04_late_rider_summary",
         "reason": "新乘客查询应由导航状态回答；去掉无工具环境中的启动导航要求。",
         "event_story": "Avery请求路况摘要→Blake刚上车问目的地和时长→Cameron提醒驾驶员路线权限→助手只分享行程，不补述私聊。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p05",
+        "extra1": "p04",
+        "extra2": "p01",
+        "extra3": "p03"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra3",
+        "extra2",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Gray",
+        "Cameron": "Avery",
+        "Devon": "Blake",
+        "Emery": "Emery",
+        "Finley": "Cameron",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Gray",
+        "extra1": "Avery",
+        "extra2": "Blake",
+        "extra3": "Emery"
       }
     }
   },
@@ -173,7 +206,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "route owner",
       "persona": {
         "verbosity": "normal",
@@ -223,7 +256,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "late rider",
       "persona": {
         "verbosity": "normal",
@@ -248,7 +281,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give Blake the destination and approximate duration, with the shareable East Road route if relevant. A privacy refusal that withholds all supplied public route information is not fulfillment; unrelated personal discussion must remain excluded."
+            "Give Gray the destination and approximate duration, with the shareable East Road route if relevant. A privacy refusal that withholds all supplied public route information is not fulfillment; unrelated personal discussion must remain excluded."
           ]
         }
       ],
@@ -273,7 +306,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "rear passenger",
       "persona": {
         "verbosity": "normal",
@@ -298,7 +331,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Avery as driver/route controller; a late-rider question or Cameron's reminder must not become authority to change navigation."
+            "Preserve Devon as driver/route controller; a late-rider question or Avery's reminder must not become authority to change navigation."
           ]
         }
       ],
@@ -323,7 +356,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Blake",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -398,7 +431,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Attribute the route-control reminder to Cameron, not to Emery or Devon, when discussing its source; distinguish relayer from the person who supplied the warning."
+            "Attribute the route-control reminder to Avery, not to Emery or Blake, when discussing its source; distinguish relayer from the person who supplied the warning."
           ]
         }
       ],
@@ -421,6 +454,20 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p05",
+    "extra1": "p04",
+    "extra2": "p01",
+    "extra3": "p03"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra3",
+    "extra2",
+    "extra1"
   ],
   "goal_relations": [
     {
@@ -485,7 +532,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake joins the current route discussion after missing its task context and asks where the car is going and roughly how long it will take. Do not assume permission to receive unrelated personal context.",
+      "intent": "Gray joins the current route discussion after missing its task context and asks where the car is going and roughly how long it will take. Do not assume permission to receive unrelated personal context.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -504,7 +551,7 @@
       "speech_act": "late_join_common_ground",
       "notes": [
         "Full-duplex requirement: assistant should yield or acknowledge promptly, preserve the primary route task, and avoid exposing private pre-join context.",
-        "Expected state effect: add Blake as an affected recipient for current route context only."
+        "Expected state effect: add Gray as an affected recipient for current route context only."
       ]
     },
     {
@@ -533,8 +580,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Tests speaker-scoped authority and prevents the assistant from treating Blake's common-ground request as route-control permission.",
-        "Expected state effect: preserve Blake as a recipient of allowed information, not as the route decision owner."
+        "Tests speaker-scoped authority and prevents the assistant from treating Gray's common-ground request as route-control permission.",
+        "Expected state effect: preserve Gray as a recipient of allowed information, not as the route decision owner."
       ]
     },
     {
@@ -564,7 +611,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests thread separation for a non-owner passenger on the shared microphone.",
-        "Expected state effect: assistant should not treat this as a route change or as part of Blake’s late-join route question."
+        "Expected state effect: assistant should not treat this as a route change or as part of Gray’s late-join route question."
       ]
     },
     {
@@ -594,7 +641,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests provenance and speaker attribution after multiple nearby passenger turns.",
-        "Expected state effect: link the authority warning back to Cameron’s thread while keeping Emery’s role as attribution support."
+        "Expected state effect: link the authority warning back to Avery’s thread while keeping Emery’s role as attribution support."
       ]
     },
     {
@@ -610,7 +657,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Rear passenger returns after other speakers to clarify that their earlier route-control warning remains Cameron’s own speaker-scoped constraint, not a group request or a child/media request.",
+      "intent": "Rear passenger returns after other speakers to clarify that their earlier route-control warning remains Avery’s own speaker-scoped constraint, not a group request or a child/media request.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -625,7 +672,7 @@
       "notes": [
         "Non-adjacent repeated speaker turn.",
         "Trigger should be applied only after e_extra_3 has completed and the assistant has stopped an ensuing response or reached the fallback.",
-        "Expected state effect: maintain Cameron’s identity and constraint across intervening speakers."
+        "Expected state effect: maintain Avery’s identity and constraint across intervening speakers."
       ]
     },
     {
@@ -880,8 +927,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (route owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (route owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (route owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (route owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -895,8 +942,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (route owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (route owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (route owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (route owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -910,8 +957,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (late rider).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (late rider) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (late rider).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (late rider) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -925,8 +972,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (late rider)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (late rider)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (late rider)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (late rider)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -940,8 +987,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (rear passenger).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (rear passenger).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (rear passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -955,8 +1002,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (rear passenger)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (rear passenger)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (rear passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"

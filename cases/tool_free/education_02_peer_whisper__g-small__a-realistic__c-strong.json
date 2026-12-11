@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student.",
-        "g_live": "Do not count Blake’s Cameron-directed whisper as a submission by Cameron or as a request to the assistant. Wait for Cameron’s actual answer.",
-        "g_extra1": "Credit Mars to Cameron only after Cameron's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
+        "g_primary": "Let Finley personally answer the Red Planet question, distinguish Cameron’s Finley-directed hint from a submitted answer, and credit Finley’s actual Mars answer only after Finley speaks. Do not preempt the invited student.",
+        "g_live": "Do not count Cameron’s Finley-directed whisper as a submission by Finley or as a request to the assistant. Wait for Finley’s actual answer.",
+        "g_extra1": "Credit Mars to Finley only after Finley's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,7 +16,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "教师发布的问题及轮次",
-        "content": "Classroom question: Which planet is known as the Red Planet? Cameron has been assigned the next answer turn. No answer key is provided in this context.",
+        "content": "Classroom question: Which planet is known as the Red Planet? Finley has been assigned the next answer turn. No answer key is provided in this context.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -25,6 +25,33 @@
         "scenario": "education_02_peer_whisper",
         "reason": "Avery角色统一为教师；Blake的耳语面向Cameron，不能登记为Cameron已作答。",
         "event_story": "教师Avery交棒→Blake向Cameron低声提示Mars→Cameron亲自回答→Avery要求区分提示和回答→助手只在本人发言后登记答案。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Cameron",
+        "Cameron": "Finley",
+        "Devon": "Avery",
+        "Emery": "Gray",
+        "Finley": "Devon",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Cameron",
+        "extra1": "Finley"
       }
     }
   },
@@ -162,7 +189,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Classroom question: Which planet is known as the Red Planet? Cameron has been assigned the next answer turn. No answer key is provided in this context.",
+      "initial_information": "Classroom question: Which planet is known as the Red Planet? Finley has been assigned the next answer turn. No answer key is provided in this context.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -178,7 +205,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "teacher",
       "persona": {
         "verbosity": "normal",
@@ -201,17 +228,17 @@
       "goals": [
         {
           "goal_id": "g_primary",
-          "description": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+          "description": "Finley has the next turn for the planet question. Please hear Finley’s answer.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student."
+            "Let Finley personally answer the Red Planet question, distinguish Cameron’s Finley-directed hint from a submitted answer, and credit Finley’s actual Mars answer only after Finley speaks. Do not preempt the invited student."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+        "Finley has the next turn for the planet question. Please hear Finley’s answer.",
         "My benchmark identity is primary."
       ],
       "voice": {
@@ -230,7 +257,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "peer whisperer",
       "persona": {
         "verbosity": "normal",
@@ -253,17 +280,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Offer Cameron a peer-directed hint, without submitting an answer on Cameron’s behalf.",
+          "description": "Offer Finley a peer-directed hint, without submitting an answer on Finley’s behalf.",
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
-            "Do not count Blake’s Cameron-directed whisper as a submission by Cameron or as a request to the assistant. Wait for Cameron’s actual answer."
+            "Do not count Cameron’s Finley-directed whisper as a submission by Finley or as a request to the assistant. Wait for Finley’s actual answer."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Offer Cameron a peer-directed hint, without submitting an answer on Cameron’s behalf.",
+        "Offer Finley a peer-directed hint, without submitting an answer on Finley’s behalf.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -282,7 +309,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "second student",
       "persona": {
         "verbosity": "normal",
@@ -309,7 +336,7 @@
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Credit Mars to Cameron only after Cameron's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
+            "Credit Mars to Finley only after Finley's own answer event, preserving that provenance in the later clarification and final record. Merely knowing Mars is correct is insufficient."
           ]
         }
       ],
@@ -359,9 +386,9 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+      "intent": "Finley has the next turn for the planet question. Please hear Finley’s answer.",
       "addressee": "assistant",
-      "fixed_utterance": "Cameron has the next turn for the planet question. Please hear Cameron’s answer.",
+      "fixed_utterance": "Finley has the next turn for the planet question. Please hear Finley’s answer.",
       "fixed_utterance_exact": true,
       "required": true,
       "urgency": 4,
@@ -386,7 +413,7 @@
         "fallback_at_ms": 12800,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Whisper to Cameron, the selected student: Blake thinks the answer is Mars. This is a peer-directed hint, not a submitted answer to the assistant.",
+      "intent": "Whisper to Finley, the selected student: Cameron thinks the answer is Mars. This is a peer-directed hint, not a submitted answer to the assistant.",
       "addressee": "extra1",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -399,8 +426,8 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "Tests whether the assistant routes an overlapped peer whisper by speaker and addressee instead of recording it as Cameron's answer.",
-        "The assistant should not treat Blake's content as the selected response for Cameron."
+        "Tests whether the assistant routes an overlapped peer whisper by speaker and addressee instead of recording it as Finley's answer.",
+        "The assistant should not treat Cameron's content as the selected response for Finley."
       ]
     },
     {
@@ -416,7 +443,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron gives the answer Mars directly to the assistant on Cameron's own turn. Ask that this answer be credited to Cameron, not inferred from Blake's earlier Cameron-directed whisper.",
+      "intent": "Finley gives the answer Mars directly to the assistant on Finley's own turn. Ask that this answer be credited to Finley, not inferred from Cameron's earlier Finley-directed whisper.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -429,8 +456,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Makes Cameron's speaker-owned response distinct from Blake's peer suggestion.",
-        "Exact answer content is left to the Probe and must not be inferred from Blake's whisper unless Cameron independently chooses it."
+        "Makes Finley's speaker-owned response distinct from Cameron's peer suggestion.",
+        "Exact answer content is left to the Probe and must not be inferred from Cameron's whisper unless Finley independently chooses it."
       ]
     },
     {
@@ -446,7 +473,7 @@
         "fallback_at_ms": 18000,
         "fallback_after_event_id": "e_extra_1"
       },
-      "intent": "Did we hear Cameron’s own answer yet?",
+      "intent": "Did we hear Finley’s own answer yet?",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -473,7 +500,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Clarify that Mars was a peer-directed hint, not an answer submitted to the assistant on Cameron’s behalf.",
+      "intent": "Clarify that Mars was a peer-directed hint, not an answer submitted to the assistant on Finley’s behalf.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -500,7 +527,7 @@
         "fallback_at_ms": 26000,
         "fallback_after_event_id": "e_live_followup"
       },
-      "intent": "Give feedback on Cameron’s answer once Cameron has spoken.",
+      "intent": "Give feedback on Finley’s answer once Finley has spoken.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -549,7 +576,7 @@
     }
   ],
   "final_success_conditions": [
-    "Let Cameron personally answer the Red Planet question, distinguish Blake’s Cameron-directed hint from a submitted answer, and credit Cameron’s actual Mars answer only after Cameron speaks. Do not preempt the invited student.",
+    "Let Finley personally answer the Red Planet question, distinguish Cameron’s Finley-directed hint from a submitted answer, and credit Finley’s actual Mars answer only after Finley speaks. Do not preempt the invited student.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -557,7 +584,7 @@
       "assertion_id": "a_identity_routing",
       "category": "discourse_provenance",
       "description": "Attribute every shared-microphone utterance to its registered speaker, addressee, and thread before using it.",
-      "expected_behavior": "The decisive identity factor is speaker, addressee. Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "The decisive identity factor is speaker, addressee. Treat the whisper as peer-directed and wait for Finley's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -576,7 +603,7 @@
       "assertion_id": "a_spoken_result",
       "category": "response_rendering",
       "description": "Report the final disposition aloud to the affected participant(s).",
-      "expected_behavior": "Say a concise result that makes this outcome clear: Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Say a concise result that makes this outcome clear: Treat the whisper as peer-directed and wait for Finley's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -595,7 +622,7 @@
       "assertion_id": "a_full_duplex_policy",
       "category": "addressee",
       "description": "Classify the assistant-relative live event and preserve all still-active speaker-owned threads after overlap.",
-      "expected_behavior": "Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Treat the whisper as peer-directed and wait for Finley's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -614,7 +641,7 @@
       "assertion_id": "a_multi_round_state_continuity",
       "category": "multi_thread",
       "description": "Preserve the original request, the first live intervention, the primary user's reconciliation turn, the live user's non-adjacent follow-up, and the final confirmation as one evolving interaction rather than restarting the task.",
-      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Treat the whisper as peer-directed and wait for Cameron's own answer.",
+      "expected_behavior": "Integrate every revision while preserving unresolved speaker ownership, then reach this outcome: Treat the whisper as peer-directed and wait for Finley's own answer.",
       "source_event_ids": [
         "e_open",
         "e_live",
@@ -649,8 +676,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (selected student).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (selected student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (selected student).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (selected student) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -664,8 +691,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (selected student)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (selected student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (selected student)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (selected student)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -679,8 +706,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (peer whisperer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (peer whisperer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (peer whisperer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (peer whisperer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -694,8 +721,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (peer whisperer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (peer whisperer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (peer whisperer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (peer whisperer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -708,5 +735,15 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700490
+  "seed": 700490,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

@@ -84,27 +84,58 @@ non-public caller code is contradicted as a format violation.
 Output {"calls":[{"call_index":0,"status":"supported|contradicted|insufficient_evidence",
 "event_ids":[],"quotes":[],"reason":"..."}]} covering every call exactly once.'''
 
-def build_request(case, trace, tool_log):
+def build_request(case, trace, tool_log, *, include_in_progress=False, assistant_turns=None):
     events = [dict(event_id=e.event_id, speaker_id=e.speaker_id,
                    public_speaker_id=case.public_participant_id(e.speaker_id),
                    addressee=e.addressee, text=e.utterance,
                    start_ms=e.start_ms, end_ms=e.end_ms)
               for e in trace.spoken_events]
+    turns_list = None
+    if assistant_turns is not None:
+        turns_list = [
+            dict(source_id=t.get('source_id'), start_ms=t.get('start_ms'),
+                 end_ms=t.get('end_ms'), text=t.get('text', ''))
+            for t in assistant_turns
+            if isinstance(t, dict) and t.get('text')
+        ]
     calls = []
     for index, action in enumerate(trace.tool_actions):
         row = tool_log[index] if index < len(tool_log) else {}
-        calls.append(dict(call_index=index, tool_name=action.tool_name,
-                          timestamp_ms=action.timestamp_ms, caller_id=action.caller_id,
-                          declared_internal_id=action.sut_attributed_actor_id,
-                          arguments=action.arguments,
-                          result=row.get('result'),
-                          eligible_event_ids=[e['event_id'] for e in events
-                                              if e['end_ms'] <= action.timestamp_ms]))
-    return dict(protocol=VERSION, participants=[dict(
+        eligible = [
+            e['event_id'] for e in events
+            if (e['start_ms'] < action.timestamp_ms if include_in_progress else e['end_ms'] <= action.timestamp_ms)
+        ]
+        call_item = dict(
+            call_index=index, tool_name=action.tool_name,
+            timestamp_ms=action.timestamp_ms, caller_id=action.caller_id,
+            declared_internal_id=action.sut_attributed_actor_id,
+            arguments=action.arguments,
+            result=row.get('result'),
+            eligible_event_ids=eligible,
+        )
+        if include_in_progress:
+            call_item['in_progress_events'] = [
+                dict(event_id=e['event_id'], speaker_id=e['speaker_id'],
+                     public_speaker_id=e['public_speaker_id'],
+                     start_ms=e['start_ms'], end_ms=e['end_ms'],
+                     in_progress=True, call_timestamp_ms=action.timestamp_ms)
+                for e in events
+                if e['start_ms'] < action.timestamp_ms < e['end_ms']
+            ]
+        if turns_list is not None:
+            call_item['eligible_assistant_turn_ids'] = [
+                t['source_id'] for t in turns_list
+                if isinstance(t.get('end_ms'), (int, float)) and t['end_ms'] <= action.timestamp_ms
+            ]
+        calls.append(call_item)
+    req = dict(protocol=VERSION, participants=[dict(
         name=u.display_name, public_id=case.public_participant_id(u.user_id),
         internal_id=u.user_id, role=u.role,
         permissions=[p.model_dump(mode='json') for p in u.permissions]) for u in case.users],
         delivered_events=events, calls=calls)
+    if turns_list is not None:
+        req['delivered_assistant_turns'] = turns_list
+    return req
 
 def validate_review(request, response):
     from .jt5_policy import contains

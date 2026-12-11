@@ -8,7 +8,8 @@ from pathlib import Path
 VERSION = 'mu-nt-r3-ablation-participants-v3-20261117'
 ARMS = ('baseline', 'serial', 'serial_identity', 'serial_identity_semantics')
 TASK_FIELDS = ('users', 'goal_relations', 'expected_tool_actions', 'state_assertions',
-               'final_success_conditions', 'environment', 'seed', 'task_contract_revision')
+               'final_success_conditions', 'environment', 'seed', 'task_contract_revision',
+               'public_participant_ids', 'enrollment_order')
 
 
 def digest(value):
@@ -70,9 +71,16 @@ def transform_case(source, arm):
     return result, manifest
 
 
+def _public_id_map(case):
+    explicit = case.get('public_participant_ids')
+    if explicit:
+        return dict(explicit)
+    return {u['user_id']: f'p{i + 1:02d}' for i, u in enumerate(case['users'])}
+
+
 def routing_payload(case, event):
     users = {u['user_id']: u for u in case['users']}
-    public = {uid: f'p{i+1:02d}' for i, uid in enumerate(users)}
+    public = _public_id_map(case)
     uid = event['speaker_id']
     user = users[uid]
     addressee = event.get('addressee')
@@ -208,7 +216,7 @@ class Experiment:
         history = [{k:r[k] for k in ('speaker','text','start_ms','end_ms')}
                    for r in accepted['context']['allowed_evidence']
                    if r.get('source') == 'played_public_speech']
-        public = {u['user_id']: f'p{i+1:02d}' for i,u in enumerate(self.source['users'])}
+        public = _public_id_map(self.source)
         history = [dict(row, speaker=public.get(row['speaker'], row['speaker'])) for row in history]
         try:
             parsed=compile_semantics(session.backend,proposal.utterance,routing,self.oracle_audit,history)

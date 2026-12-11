@@ -278,6 +278,8 @@ class TickResult(BaseModel):
 
             # Calculate bytes played before interruption
             max_bytes = int(position_within_tick_ms * self.bytes_per_second / 1000)
+            if self.silence_byte == b"\x00":
+                max_bytes -= max_bytes % 2
 
             # Get audio up to interruption
             result = []

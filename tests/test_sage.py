@@ -20,6 +20,7 @@ class SageBridgeTests(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         cls.backend_class = module.SageNative
+        cls.noise_config = staticmethod(module.official_noise_filter_config)
 
     def make(self):
         backend = self.backend_class.__new__(self.backend_class)
@@ -63,6 +64,77 @@ class SageBridgeTests(unittest.TestCase):
         backend._submit("pending question", events)
         self.assertEqual(events[0]["type"], "sage_delegate_duplicate")
         self.assertEqual(backend.pending, [])
+
+    def test_completed_timers_do_not_exhaust_concurrent_slots(self):
+        backend = self.make()
+        for index in range(6):
+            events = []
+            backend._submit(f"Remind me in 1 second about item {index}", events)
+            backend.logical_ms += 1000
+            self.assertEqual(backend._ready()[0]["payload"]["status"], "ok")
+            self.assertEqual(backend.queries, set())
+
+    def test_completed_query_can_be_submitted_again(self):
+        backend = self.make()
+        query = "Remind me in 1 second to check the oven"
+        backend._submit(query, [])
+        backend.logical_ms += 1000
+        backend._ready()
+        events = []
+        backend._submit(query, events)
+        self.assertEqual(events[0]["type"], "sage_delegate_request")
+
+    def test_backend_completion_frees_slot_before_playback_finishes(self):
+        backend = self.make()
+        for index in range(4):
+            future = Future()
+            future.set_result({"payload": {"content": "answer"}, "event": "envelope"})
+            query = f"query {index}"
+            backend.queries.add(query)
+            backend.pending.append({"future": future, "query": query})
+        backend.output_until_ms = 10000
+        self.assertEqual(backend._ready(), [])
+        events = []
+        backend._submit("Remind me in 1 second to check the oven", events)
+        self.assertEqual(events[0]["type"], "sage_delegate_request")
+        self.assertEqual(len(backend.pending), 5)
+
+    def test_four_still_pending_queries_keep_the_official_limit(self):
+        backend = self.make()
+        for index in range(4):
+            backend._submit(f"Remind me in 10 seconds about item {index}", [])
+        backend._submit("Remind me in 10 seconds about the extra item", [])
+        self.assertEqual(backend.pending[-1]["payload"]["status"], "error")
+
+    def test_old_undelivered_result_does_not_release_a_repeated_active_query(self):
+        backend = self.make()
+        query = "Remind me in 1 second to check the oven"
+        backend._submit(query, [])
+        backend.logical_ms += 1000
+        backend.output_until_ms = 10000
+        self.assertEqual(backend._ready(), [])
+        backend._submit(query, [])
+        backend._release_completed_queries()
+        self.assertIn(query, backend.queries)
+        events = []
+        backend._submit(query, events)
+        self.assertEqual(events[0]["type"], "sage_delegate_duplicate")
+
+    def test_noise_model_is_required_instead_of_silent_webrtc_fallback(self):
+        from types import SimpleNamespace
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            spec = SimpleNamespace(submodule_search_locations=[str(root)])
+            with patch("importlib.util.find_spec", return_value=spec):
+                with self.assertRaises(FileNotFoundError):
+                    self.noise_config({"enable_input_noise_filter": True})
+                model = root / "data/silero_vad.onnx"
+                model.parent.mkdir()
+                model.write_bytes(b"fixture")
+                config = self.noise_config({"enable_input_noise_filter": True})
+                self.assertEqual(config["input_noise_speech_model"], str(model))
 
 
 if __name__ == "__main__":

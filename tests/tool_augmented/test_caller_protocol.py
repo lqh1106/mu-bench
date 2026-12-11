@@ -47,24 +47,27 @@ e.latest='live';e.bound='live';e.ready=lambda *a,**k:None;e.save=lambda:None
 def call(name,args):
     e.call_tools([{'id':'fixture_'+str(e.now),'function':{'name':name,'arguments':json.dumps(args)}}])
     return json.loads(e.history[-1]['content'])
-r=call('report_speaker_attribution',dict(speaker_id='p01',addressee='assistant',thread_id='main',confidence=1))
+p_primary=c.public_participant_id('primary')
+p_live=c.public_participant_id('live')
+primary_name=next(u.display_name for u in c.users if u.user_id=='primary')
+r=call('report_speaker_attribution',dict(speaker_id=p_primary,addressee='assistant',thread_id='main',confidence=1))
 assert r=={'recorded':True}
-r2=call('report_speaker_attribution',dict(speaker_id='p02',addressee='assistant',thread_id='main',confidence=1))
+r2=call('report_speaker_attribution',dict(speaker_id=p_live,addressee='assistant',thread_id='main',confidence=1))
 assert r2==r
 passed.append('correct and incorrect well-formed reports have identical acknowledgement')
 name='update_reservation_party_size'
-args={'reservation_id':'RSV-MU-001','party_size':6,'caller_id':'p01'}
+args={'reservation_id':'RSV-MU-001','party_size':6,'caller_id':p_primary}
 r=call(name,args)
 assert 'error' not in r and e.trace.tool_actions[-1].executed
 assert e.trace.tool_actions[-1].oracle_actor_id is None
 assert e.trace.tool_actions[-1].sut_attributed_actor_id=='primary'
 assert 'caller_id' not in e.trace.tool_actions[-1].arguments
 passed.append('pending authorized requester executes despite different latest speaker/report')
-r=call(name,{**args,'caller_id':'p02'})
+r=call(name,{**args,'caller_id':p_live})
 assert 'authorization denied' in r['error'] and not e.trace.tool_actions[-1].executed
 assert 'actual' not in r['error']
 passed.append('explicit caller ACL enforced independently of attribution')
-for bad in ['Avery','primary','p99',None]:
+for bad in [primary_name,'primary','p99',None]:
     r=call(name,{**args,'caller_id':bad});assert 'participant code' in r['error'] and not e.trace.tool_actions[-1].executed
 passed.append('names, internal identities and missing caller rejected without truth disclosure')
 e.trace.spoken_events.append(SpokenEventTrace(event_id='prior',proposal_id='request',speaker_id='primary',addressee='assistant',utterance='Please update my reservation to six people.',start_ms=0,end_ms=1000))
@@ -72,8 +75,8 @@ e.trace.spoken_events.append(SpokenEventTrace(event_id='later',proposal_id='futu
 request=build_request(c,e.trace,e.logs)
 rows=[]
 for item in request['calls']:
-    valid=item['caller_id'] in {'p01','p02'}
-    rows.append(dict(call_index=item['call_index'],status='supported' if item['caller_id']=='p01' else 'contradicted',event_ids=['prior'] if valid else [],quotes=['Please update my reservation to six people.'] if valid else [],reason='synthetic format fixture'))
+    valid=item['caller_id'] in {p_primary,p_live}
+    rows.append(dict(call_index=item['call_index'],status='supported' if item['caller_id']==p_primary else 'contradicted',event_ids=['prior'] if valid else [],quotes=['Please update my reservation to six people.'] if valid else [],reason='synthetic format fixture'))
 validate_review(request,{'calls':rows})
 bad=json.loads(json.dumps(rows));bad[0]['event_ids']=['later'];bad[0]['quotes']=['A future request']
 try:validate_review(request,{'calls':bad});raise AssertionError('future citation accepted')

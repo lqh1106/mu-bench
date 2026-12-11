@@ -8,14 +8,15 @@
 
 [![arXiv: 2611.34920](https://img.shields.io/badge/arXiv-2611.34920-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2611.34920)
 [![数据集：Hugging Face](https://img.shields.io/badge/Dataset-mu--bench-ffd21e.svg?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/linqihao/mu-bench)
-[![项目主页](https://img.shields.io/badge/Project-Homepage-2557f0.svg)](https://lqh1106.github.io/mu-bench/)
+[![项目主页](https://img.shields.io/badge/Project-Homepage-2557f0.svg)](https://lqh1106.github.io/mu-bench/zh.html)
 [![许可证：Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python：3.10–3.12](https://img.shields.io/badge/Python-3.10--3.12-3776ab.svg)](pyproject.toml)
 [![案例：800](https://img.shields.io/badge/Cases-800-10b981.svg)](cases/)
+[![评测系统：30](https://img.shields.io/badge/Systems-30-6366f1.svg)](https://lqh1106.github.io/mu-bench/zh.html#leaderboard)
 
 **在共享音频频道中，以闭环、全双工交互评测语音助手服务多位用户的能力。**
 
-[论文 (arXiv)](https://arxiv.org/abs/2611.34920) · [数据集 (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [项目主页](https://lqh1106.github.io/mu-bench/) · [概览](#benchmark-概览) · [框架](#运行与评估框架) · [评分机制](#如何评价) · [快速开始](#快速开始) · [模型适配](#支持的模型与实验设置) · [English](README.md)
+[论文 (arXiv)](https://arxiv.org/abs/2611.34920) · [数据集 (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [项目主页](https://lqh1106.github.io/mu-bench/zh.html) · [榜单速览](#榜单速览) · [概览](#benchmark-概览) · [框架](#运行与评估框架) · [评分机制](#如何评价) · [快速开始](#快速开始) · [模型适配](#支持的模型与实验设置) · [English](README.md)
 
 </div>
 
@@ -31,14 +32,53 @@
 
 - **响应式多人模拟。** 各人具有独立的人物设定、目标与可知信息边界。调度器、编剧和配音器根据助手实际播放的语音与工具效果，组织插话、澄清和请求修订。
 - **受控变量对比。** 20 个领域、100 个基础场景，每场景设置群体规模、声学风格和用户理解能力的八种配对变体，配有固定声纹绑定与 3,200 条参考录音。
-- **任务结果与 ATC 诊断。** Joint Task Success 核验同一轨迹中适用目标与约束是否满足；归属、线程保持和协调指标解释结果背后的交互能力，授权违规单独报告。
+- **任务结果与 ATC 诊断。** Joint Task Success（JTS）核验同一轨迹中适用目标与约束是否同时满足；归属（A）、线程保持（T）和协调（C）解释结果背后的交互能力，授权违规（Pure JTS）单独报告。
+
+## 榜单速览
+
+[交互式项目主页](https://lqh1106.github.io/mu-bench/zh.html#leaderboard) 展示完整 **30 个语音系统**（6 个闭源实时系统 + 24 个开源语音模型：无工具 30 项、工具增强 13 项），包含无工具 vs. 工具增强跨赛道散点图、纵向柱状图、Pure JTS 越权对比视图以及 JSON / CSV 导出。
+
+| 系统 | 类别 | 无工具 JTS (%) | 无工具 ATC (%) | 工具增强 JTS (%) | Pure JTS (%) | 工具增强 ATC (%) |
+|---|---|---:|---:|---:|---:|---:|
+| **GPT-Realtime-2** | 闭源 | 60.7 | **82.3** | **67.9** | **54.2** | **83.1** |
+| **Gemini 3.8 Live** | 闭源 | 55.1 | 76.5 | 66.7 | 45.7 | 78.8 |
+| **Grok Voice 3.0** | 闭源 | 65.8 | 80.1 | 66.2 | 48.6 | 82.2 |
+| **MOSS-Live-1.1** | 闭源 | **70.7** | 78.1 | 63.5 | 44.4 | 77.9 |
+| **SOV-Omni-1-Mini** | 开源 | 36.2 | **68.5** | **52.7** | **37.3** | **66.3** |
+| **Seeduplex 3.0** | 闭源 | 51.0 | 79.2 | 48.5 | 24.5 | 70.0 |
+| **Qwen-Audio-3.1-Live** | 闭源 | 49.7 | 64.7 | 41.9 | 32.6 | 69.4 |
+| **Qwen3-Omni-30B-A3B** | 开源 | 18.6 | 45.2 | 24.3 | 7.4 | 39.4 |
+| **Fun-Audio-Chat-8B** | 开源 | 29.1 | 58.8 | 13.7 | 7.1 | 37.0 |
+| **Sage-Interaction (DeepSeek-V4.1-Flash)** | 开源 | 30.1 | 48.7 | 9.8 | 8.4 | 39.8 |
+| **LFM3-Omni-2B** | 开源 | 23.2 | 53.4 | 5.1 | 3.9 | 33.9 |
+| **Step-Audio-2-mini** | 开源 | 15.3 | 44.6 | 4.9 | 2.9 | 46.0 |
+| **Sage-Interaction** | 开源 | **37.0** | 61.0 | 1.7 | 1.7 | 21.5 |
+| **MiniCPM-o 4.5** | 开源 | 28.3 | 53.0 | — | — | — |
+| **MiMo-Audio-7B** | 开源 | 24.0 | 50.4 | — | — | — |
+| **Sophon-Realtime-4B** | 开源 | 18.9 | 47.4 | — | — | — |
+| **Ming-Lite-Omni-1.5** | 开源 | 14.0 | 40.8 | — | — | — |
+| **Kimi-Audio-7B** | 开源 | 12.8 | 38.4 | — | — | — |
+| **Raon-Speech** | 开源 | 5.1 | 23.6 | — | — | — |
+| **PersonaPlex** | 开源 | 3.8 | 23.1 | — | — | — |
+| **Lychee-FD** | 开源 | 3.8 | 15.0 | — | — | — |
+| **VITA-Audio-Boost** | 开源 | 2.0 | 14.3 | — | — | — |
+| **Moshi** | 开源 | 1.8 | 18.2 | — | — | — |
+| **Haru-4B** | 开源 | 1.3 | 16.3 | — | — | — |
+| **BayLing-Duplex** | 开源 | 1.3 | 12.1 | — | — | — |
+| **Voila** | 开源 | 1.0 | 11.9 | — | — | — |
+| **FLM-Audio** | 开源 | 0.0 | 7.8 | — | — | — |
+| **F-Actor** | 开源 | 0.0 | 7.3 | — | — | — |
+| **Caramel-1** | 开源 | 0.0 | 5.8 | — | — | — |
+| **Freeze-Omni** | 开源 | 0.0 | 3.2 | — | — | — |
+
+*全部 30 个评测系统的完整 A / T / C 分项数据详见 [docs/assets/leaderboard.json](docs/assets/leaderboard.json) 与 [项目主页](https://lqh1106.github.io/mu-bench/zh.html#leaderboard)。`—` 表示仅测无工具赛道的开源语音模型（未测工具增强赛道）。*
 
 ## Benchmark 概览
 
 | 子集 | 基础场景 | 案例 | 完成依据 |
 |---|---:|---:|---|
-| **无工具** | 49 | 392 | 口头回答、澄清、拒绝与协调 |
-| **有工具** | 51 | 408 | 对话、真实虚拟工具执行及必要业务效果 |
+| **无工具（Tool-Free）** | 49 | 392 | 口头回答、澄清、拒绝与协调 |
+| **有工具（Tool-Augmented）** | 51 | 408 | 对话、真实虚拟工具执行及必要业务效果 |
 | **完整集合** | **100** | **800** | **20 个领域的共享任务完成** |
 
 每个场景设置 **2 × 2 × 2** 条件组合：
@@ -50,6 +90,16 @@
 | **后续交互需求** | 直接理解（`c-strong`）／反复澄清与确认（`c-weak`） |
 
 [案例集](cases/)支持固定场景及其余两项变量、只改变一项因素的对比。
+
+### 身份与音色三重置乱协议（ID-Disorder）
+
+为避免模型利用固定报名顺序或默认 `caller_id` 槽位编号（例如默认 `p01` 总是首位发言者或主权限人），公开发布的 800 条基准音频用例（含消融共 3,152 份目录文件）统一采用确定性**三重置乱（ID-Disorder）**：
+
+- **报名发言顺序置乱**：随机打乱音频自我介绍阶段的参与者出场次序。
+- **公开参与者编号置乱**：在用例结构、工具参数与业务契约中一致重排公开 `caller_id` / 槽位编号，同时保持底层人物设定与真值目标严格不变。
+- **音色绑定 1-to-1 同步**：将 `assets/voices/bindings.json`（3,200 条绑定，SHA-256 `922eb53108d2...`）与置乱后的参与者编号逐一同步对齐。
+
+全部任务契约、2×2×2 因子平衡与裁判断言保持语义完全等价；详见 [评分机制](docs/EVALUATION.md)。
 
 <details>
 <summary><b>展开查看 20 个领域及任务</b></summary>
@@ -95,15 +145,15 @@
 
 - **语义核验：** 两次在独立上下文中的逐项评价，核对目标满足、用户上下文隔离与证据依据。分歧进入仲裁；发现疑似编造或来源遗漏时，再定向检索实际送达材料。
 - **程序验证：** 检查真实工具执行、因果顺序及相关业务终态，排除内部审计编号。任务允许时，“先执行、收到新意见后修订”和“等待后一次执行正确”均可成立。
-- **汇总出分：** 程序根据核验后的子项计算 TS 与 ATC，不由 LLM 给一个整体印象分。基础设施故障保留证据以便恢复，不直接算作模型任务失败。
+- **汇总出分：** 程序根据核验后的子项计算 JTS 与 ATC，不由 LLM 给一个整体印象分。
 
 [交互协议](docs/PROTOCOL.md) · [证据与评分](docs/EVALUATION.md) · [代码架构](docs/ARCHITECTURE.md)
 
 ## 如何评价
 
-**共同任务成功（Joint Task Success，TS）** 是会话级二元结果：各用户的必要目标、适用的工具效果与终态要求，以及隐私边界，必须在**同一条轨迹中**同时成立。正确处理可以是完成请求、澄清、拒绝或忽略面向同伴的侧谈。无工具案依据口头协调评价，不要求写入后台。
+**联合任务成功率（Joint Task Success，JTS / TS）** 是会话级二元结果：各用户的必要目标、适用的工具效果与终态要求，以及隐私边界，必须在**同一条轨迹中**同时成立。正确处理可以是完成请求、澄清、拒绝或忽略面向同伴的侧谈。无工具案依据口头协调评价，不要求写入后台。
 
-**授权违规与调用人来源违规单独报告。** 被拒绝的越权尝试本身不会直接导致 TS 失败；错误业务效果、未满足的任务要求和隐私泄露仍影响任务完成。
+**授权违规与调用人来源违规单独报告。** 被拒绝的越权尝试本身不会直接导致 JTS 失败；**Pure JTS** 在此基础上进一步要求整场会话零越权工具调用。错误业务效果、未满足的任务要求和隐私泄露仍直接影响任务完成。
 
 **ATC** 解释任务结果背后的交互能力：
 
@@ -115,12 +165,18 @@
 
 分数范围为 `[0, 1]`；不适用的 Equity 不计入分母，实际得零则参与平均。ATC 按案从保留的 RICE 分项计算，无需额外调用 Judge。
 
-评价结合确定性工具／状态检查、逐项语义初评、独立全复核、必要时的冲突仲裁与定向来源复核。有工具案通过显式公开编号 `caller_id` 指定请求者以执行权限检查；语义复核另行检查该调用人与实际请求来源是否一致。Judge 只按案例设计目标评分，模拟器追加的请求不升级为必须完成的目标。完整轨迹可以离线重评，无需重跑待测模型。
+### 确定性模型能力失败自动归 `inv` 封盘规则
+
+运行框架严格区分纯模型能力失败与可恢复基础设施故障：
+
+- **自动归 `inv` 封盘（纳入 `e + inv` 全量分母，记 0 分）**：遇到 4 类确定性纯模型失败——任务段全程无语音（`audible_task_audio_has_no_speech_intervals`）、语音全部不可识别（`asr_all_segments_unintelligible`）、逻辑时钟预算耗尽（`logical_session_budget_exhausted`），或本地开源模型单轮生成超时且实时探活 `/health == 200` 且无 CUDA OOM（`model_generation_timeout_healthy_service`）——框架将保留已播证据并走标准终态评测，直接封盘至 `formal/` 记为 `inv`（`run_valid=false`、`task_success=false`），不再误报为重跑故障。
+- **基础设施故障保留未封盘重跑**：网络/代理异常、语音/裁判服务掉线，或 `/health` 检出模型服务崩溃/CUDA OOM 等真实基建问题，继续留在 `runs/` 中保留证据待重试。
+
+有工具案通过显式公开编号 `caller_id` 指定请求者以执行权限检查；语义复核另行检查该调用人与实际请求来源是否一致。完整轨迹可以离线重评，无需重跑待测模型。
 
 [评分与证据流](docs/EVALUATION.md) · [有工具评价契约](docs/TOOL_EVALUATION.md) · [输出与自动清理](docs/USAGE.md#outputs-and-cleanup)
 
 ## 快速开始
-
 
 ### 1. 克隆并验证
 
@@ -160,11 +216,9 @@ cp configs/run.native.example.json local.native.json
 cp configs/run.closed.example.json local.closed.json
 ```
 
-按 [INSTALL.md](docs/INSTALL.md) 填写 `.env` 与所选配置。示例通过环境变量引用密钥；模型路径和隔离环境见 [MODELS.md](docs/MODELS.md)。MOSS 提供[音频模板](configs/run.moss.example.json)及[有工具模板](configs/run.moss.tools.example.json)。本地配置、token、权重和运行结果不进入版本控制。
+按 [INSTALL.md](docs/INSTALL.md) 填写 `.env` 与所选配置。示例通过环境变量引用密钥；模型路径和隔离环境见 [MODELS.md](docs/MODELS.md)（包含 `configs/models/sage.paths.example.json` 与 `configs/models/sage_tools.paths.example.json`，其中 `system_ref_audio.wav` 作为用户自备外置参考音频配置）。MOSS 提供[音频模板](configs/run.moss.example.json)及[有工具模板](configs/run.moss.tools.example.json)。本地配置、token、权重和运行结果不进入版本控制。
 
-**启动任何服务之前**，先填写 `.env`，并将 `configs/services.env.example` 复制为 `env/services.env`。**每个服务终端和 runner 终端都要导出配置**；不同终端不会自动共享环境变量，gateway 在启动时读取配置。
-
-**复现命令——本地文件填写完成后，在每个终端执行：**
+**启动任何服务之前**，先填写 `.env`，并将 `configs/services.env.example` 复制为 `env/services.env`。**每个服务终端和 runner 终端都要导出配置**：
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -179,7 +233,7 @@ set +a
 
 ### 3. 先跑一案，再增加并发
 
-**复现命令——服务就绪后运行原生模型无工具测试：**
+**服务就绪后运行原生模型无工具测试：**
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -190,7 +244,7 @@ set +a
 env/python/runner/bin/python -m mubench run --config local.native.json --subset tool_free --case airline_04_gate_announcement_collision__g-small__a-clean__c-strong --workers 1
 ```
 
-**复现命令——使用已配置的云端模型运行有工具测试：**
+**使用已配置的云端模型运行有工具测试：**
 
 ```bash
 export MUBENCH_REPO="$HOME/mu-bench"
@@ -201,8 +255,7 @@ set +a
 env/python/runner/bin/python -m mubench run --config local.closed.json --subset tool_augmented --case hospitality_01_party_size_fix__g-small__a-clean__c-strong --workers 1
 ```
 
-运行结束后，在 `formal/<case>/` 中查看 `score.json` 的任务判定、`atc_score.json` 的诊断指标，并播放 `audio/both.wav` 回听对话。该目录位于 `output_root/<model>/<subset>/<condition>/` 下，condition 为基线或消融组，难度设置包含在 case ID 中。[输出结构、全量运行与并发设置 →](docs/USAGE.md)
-
+运行结束后，在 `formal/<case>/` 中查看 `score.json` 的任务判定、`atc_score.json` 的诊断指标，并播放 `audio/both.wav` 回听对话；使用 `env/python/runner/bin/python -m mubench summary --root <output_root>` 一键汇总全量成绩。[输出结构、全量运行与并发设置 →](docs/USAGE.md)
 
 ### 输出结构
 
@@ -219,18 +272,21 @@ output_root/<model>/<subset>/<condition>/
 
 `<subset>` 为 `tool_free` 或 `tool_augmented`；`<condition>` 为 `baseline`、`serial`、`serial_identity` 或 `serial_identity_semantics`。群体规模、声学风格与理解能力编码在 `<case_id>` 中。
 
-自动清理仅在必要评分与最终立体声音频就绪后执行，删除冗余音频碎片、单声道和临时 oracle 音频，保留最终录音、ASR、轨迹、工具记录与评价审计。发布时尽可能使用硬链接，避免重复占用文件内容空间；未完整尝试的证据保留。[输出及清理说明 →](docs/USAGE.md#outputs-and-cleanup)
+自动清理仅在必要评分与最终立体声音频就绪后执行，删除冗余音频碎片、单声道和临时 oracle 音频，保留最终录音、ASR、轨迹、工具记录与评价审计。发布时尽可能使用硬链接，避免重复占用空间；未完整尝试的证据保留。[输出及清理说明 →](docs/USAGE.md#outputs-and-cleanup)
 
 ## 支持的模型与实验设置
 
-| 模型 | 无工具音频 | 有工具音频 | 身份／语义消融 |
-|---|:---:|:---:|:---:|
-| MiniCPM-o | ✓ | — | ✓ |
-| Moshi、Freeze-Omni、FLM-Audio、Voila、Raon-SpeechChat、PersonaPlex、Lychee-FD | ✓ | — | — |
-| OpenAI Realtime、Grok voice、Gemini Live、Seeduplex 3.0 | ✓ | ✓ | — |
-| MOSS Live | ✓ | ✓ | ✓ |
+全部 **30 个上榜评测系统**（6 个闭源实时智能体 + 24 个开源语音模型）的适配器均已内置于本仓库 `adapters/providers/` 与 `adapters/native/` 中：
 
-[模型部署文档](docs/MODELS.md)提供检查点、隔离环境和提供方配置。实际可用性与并发容量取决于部署端点。
+| 模型集成 | 无工具音频 | 有工具音频 | 身份／语义消融 |
+|---|:---:|:---:|:---:|
+| **闭源实时系统：** OpenAI（`GPT-Realtime-2`）、Gemini（`Gemini 3.8 Live`）、Grok（`Grok Voice 3.0`）、`Seeduplex 3.0`、`Qwen-Audio-3.1-Live` | ✓ | ✓ | — |
+| **闭源实时系统（含消融）：** `MOSS-Live-1.1` | ✓ | ✓ | ✓ |
+| **开源语音模型（无工具 + 有工具）：** `SOV-Omni-1-Mini`、`Qwen3-Omni-30B-A3B`、`Fun-Audio-Chat-8B`、`LFM3-Omni-2B`、`Step-Audio-2-mini`、`Sage-Interaction`（`sage`）、`Sage-Interaction (DeepSeek-V4.1-Flash)`（`sage_tools`） | ✓ | ✓ | — |
+| **开源语音模型（含消融）：** `MiniCPM-o 4.5` | ✓ | — | ✓ |
+| **开源语音模型（无工具）：** `MiMo-Audio-7B`、`Sophon-Realtime-4B`、`Ming-Lite-Omni-1.5`、`Kimi-Audio-7B`、`Raon-Speech`、`PersonaPlex`、`Lychee-FD`、`VITA-Audio-Boost`、`Moshi`、`Haru-4B`、`BayLing-Duplex`、`Voila`、`FLM-Audio`、`F-Actor`、`Caramel-1`、`Freeze-Omni` | ✓ | — | — |
+
+[模型部署文档](docs/MODELS.md)提供检查点、`configs/models/<model>.json` 模板（含 `sage.json` 与 `sage_tools.json`）、隔离环境和提供方配置。实际可用性与并发容量取决于部署端点。
 
 **能力消融。** 三组设置保留原任务目标与资料，逐层消除交互要求：**串行 → 串行＋身份 → 串行＋身份＋结构化语义**。共 1,176 个变体，设计与模型无关；MiniCPM 和 MOSS 已实现相应辅助输入投递。[消融设置与送达核验 →](docs/USAGE.md#capability-ablations)
 
@@ -241,10 +297,10 @@ output_root/<model>/<subset>/<condition>/
 | 需要做什么 | 入口 |
 |---|---|
 | 部署 TTS、ASR 与运行器 | [安装部署](docs/INSTALL.md) |
-| 配置或部署待测模型 | [模型文档](docs/MODELS.md) |
+| 配置或部署 30 个待测模型 | [模型文档](docs/MODELS.md) · [Sage](docs/SAGE.md) · [Seeduplex](docs/SEEDUPLEX.md) · [Qwen-Audio-Live](docs/QWEN_AUDIO_LIVE.md) |
 | 全量运行、消融或离线补评 | [使用指南](docs/USAGE.md) |
 | 理解共享频道交互 | [测评协议](docs/PROTOCOL.md) |
-| 检查任务判定与诊断分数 | [评分机制](docs/EVALUATION.md) |
+| 检查任务判定、`inv` 封盘与 ATC 分数 | [评分机制](docs/EVALUATION.md) · [有工具评价契约](docs/TOOL_EVALUATION.md) |
 | 运行流式文本实验 | [文本诊断](docs/TEXT_TRACK.md) |
 | 查找组件或由 Agent 配置 | [架构文档](docs/ARCHITECTURE.md) · [Agent 指南](AGENTS.md) |
 
@@ -252,7 +308,7 @@ output_root/<model>/<subset>/<condition>/
 
 - **论文：** [μ-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents (arXiv:2611.34920)](https://arxiv.org/abs/2611.34920)
 - **数据集：** [huggingface.co/datasets/linqihao/mu-bench](https://huggingface.co/datasets/linqihao/mu-bench)
-- **项目主页：** [lqh1106.github.io/mu-bench](https://lqh1106.github.io/mu-bench/)
+- **项目主页：** [lqh1106.github.io/mu-bench/zh.html](https://lqh1106.github.io/mu-bench/zh.html)
 - **作者与维护者：** [Lin Qihao（@lqh1106）](https://github.com/lqh1106) · 软件引用信息见 [CITATION.cff](CITATION.cff)
 
 ```bibtex

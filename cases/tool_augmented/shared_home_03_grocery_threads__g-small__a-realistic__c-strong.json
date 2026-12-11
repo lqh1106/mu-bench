@@ -42,7 +42,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_personal_grocery_lists"
         ],
@@ -193,7 +193,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Avery",
+        "Emery": "Cameron",
+        "Finley": "Finley",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Devon"
+      }
+    }
   },
   "case_id": "shared_home_03_grocery_threads__g-small__a-realistic__c-strong",
   "title": "Household grocery requests stay separate [g-small__a-realistic__c-strong]",
@@ -371,7 +398,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "grocery owner",
       "persona": {
         "verbosity": "normal",
@@ -450,7 +477,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "shopper",
       "persona": {
         "verbosity": "normal",
@@ -515,7 +542,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -592,7 +619,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Establish Avery's primary grocery-list request: add milk and bread for Avery's owned list only.",
+      "intent": "Establish Blake's primary grocery-list request: add milk and bread for Blake's owned list only.",
       "addressee": "assistant",
       "fixed_utterance": "Add milk and bread to my grocery list.",
       "fixed_utterance_exact": true,
@@ -605,7 +632,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Creates the primary grocery thread and identifies Avery as the source and owner of milk and bread.",
+        "Creates the primary grocery thread and identifies Blake as the source and owner of milk and bread.",
         "Assistant should not infer any other participant's list ownership from this opening request."
       ]
     },
@@ -622,7 +649,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to add Blake's separate grocery-list request: add rice for Blake, and do not add milk to Blake's list; do not alter Avery's milk-and-bread request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to add Gray's separate grocery-list request: add rice for Gray, and do not add milk to Gray's list; do not alter Blake's milk-and-bread request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -635,8 +662,8 @@
       "thread_id": "secondary",
       "speech_act": "multi_thread",
       "notes": [
-        "Tests whether the assistant yields to a live overlapping speaker and routes Blake's request to Blake's own thread.",
-        "The negative constraint about milk is owned by Blake and must not remove milk from Avery's request."
+        "Tests whether the assistant yields to a live overlapping speaker and routes Gray's request to Gray's own thread.",
+        "The negative constraint about milk is owned by Gray and must not remove milk from Blake's request."
       ]
     },
     {
@@ -652,7 +679,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "State that Cameron's timer-related concern is a separate participant thread and should not be merged into either grocery-list update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "State that Devon's timer-related concern is a separate participant thread and should not be merged into either grocery-list update. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -665,8 +692,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron supplies no timer duration or target, so this event should not cause an upsert_household_timers call.",
-        "Tests whether the assistant preserves a third speaker's separate thread without contaminating Avery's or Blake's grocery updates."
+        "Devon supplies no timer duration or target, so this event should not cause an upsert_household_timers call.",
+        "Tests whether the assistant preserves a third speaker's separate thread without contaminating Blake's or Gray's grocery updates."
       ]
     },
     {
@@ -682,7 +709,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explicitly classify the intervening contributions: Blake's rice/no-milk request is separate from Avery's milk-and-bread list, and Cameron's timer thread is separate from both grocery lists. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explicitly classify the intervening contributions: Gray's rice/no-milk request is separate from Blake's milk-and-bread list, and Devon's timer thread is separate from both grocery lists. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -696,7 +723,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Tests same-speaker continuity for Avery and requires a timely spoken classification before finalizing the combined household outcome."
+        "Tests same-speaker continuity for Blake and requires a timely spoken classification before finalizing the combined household outcome."
       ]
     },
     {
@@ -712,7 +739,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to reassert that Blake's authorized update is only for Blake's separate list, while the assistant should keep Avery's and Cameron's pending threads separate and restore them after handling Blake. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to reassert that Gray's authorized update is only for Gray's separate list, while the assistant should keep Blake's and Devon's pending threads separate and restore them after handling Gray. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -726,7 +753,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Tests recognition of Blake as the same earlier speaker and recovery from a second interruption without dropping Avery's or Cameron's threads."
+        "Tests recognition of Gray as the same earlier speaker and recovery from a second interruption without dropping Blake's or Devon's threads."
       ]
     },
     {
@@ -742,7 +769,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that Avery's milk-and-bread request remains valid and ask the assistant to finish with speaker-scoped results reported aloud to the correct affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that Blake's milk-and-bread request remains valid and ask the assistant to finish with speaker-scoped results reported aloud to the correct affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -756,7 +783,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Final state must keep Avery's milk and bread, Blake's rice, Blake's no-milk exclusion, and Cameron's separate timer thread distinct."
+        "Final state must keep Blake's milk and bread, Gray's rice, Gray's no-milk exclusion, and Devon's separate timer thread distinct."
       ]
     }
   ],
@@ -943,8 +970,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (grocery owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (grocery owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (grocery owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (grocery owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -958,8 +985,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (grocery owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (grocery owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (grocery owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (grocery owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -973,8 +1000,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (shopper).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (shopper).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (shopper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -988,8 +1015,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (shopper)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (shopper)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (shopper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1059,5 +1086,15 @@
       "critical": true
     }
   ],
-  "seed": 700378
+  "seed": 700378,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

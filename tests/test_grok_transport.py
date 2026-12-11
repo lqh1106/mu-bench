@@ -136,4 +136,48 @@ class GrokTransportTests(unittest.IsolatedAsyncioTestCase):
   a=self.adapter();await self.created(a,'old');await self.event(a,{'type':'input_audio_buffer.speech_started','audio_start_ms':0,'item_id':'u'});self.assertNotIn('old',a._active_response_ids);self.assertIn('old',a._suppressed_response_ids)
   result=await self.event(a,{'type':'response.output_audio.delta','response_id':'old','item_id':'late','delta':'AAAA'});self.assertFalse(result.agent_audio_chunks);self.assertTrue(any(x['type']=='conversation.item.delete' for x in a.provider.ws.sent));self.assertFalse(any(x['type']=='response.cancel' for x in a.provider.ws.sent))
 
+
+ async def test_live_server_silent_drop_releases_after_grace_without_forging_ack(self):
+  a=self.adapter();await self.truncate(a,item='vad-cut',end=2889)
+  a.provider._wire_receive_sequence+=1
+  a._current_logical_time_ms=2800;a._check_truncate_ack_timeout()
+  self.assertTrue(a.pending_truncate_acks)
+  a._current_logical_time_ms=3000;a._check_truncate_ack_timeout()
+  self.assertFalse(a.pending_truncate_acks);self.assertFalse(a._grok_confirmed_truncates)
+  ev=next(r for r in a.audit_records if r['kind']=='grok_truncate_unacked_server_already_shorter')
+  self.assertFalse(ev['forged_ack']);self.assertFalse(ev['server_history_alignment_verified'])
+  await self.truncate(a,item='vad-cut',end=2889)
+  self.assertEqual(sum(r['type']=='conversation.item.truncate' for r in a.provider.ws.sent),1)
+  self.assertEqual(a.audit_records[-1]['prior_state'],'unacked_server_shorter')
+
+ async def test_valid_ack_before_grace_still_confirms_with_wire_traffic(self):
+  a=self.adapter();await self.truncate(a,item='ok-item',end=1200)
+  a.provider._wire_receive_sequence+=2;a._current_logical_time_ms=1000;a._check_truncate_ack_timeout()
+  self.assertTrue(a.pending_truncate_acks)
+  await self.truncated(a,item='ok-item',end=1200)
+  self.assertFalse(a.pending_truncate_acks);self.assertIn(('ok-item',0,1200),a._grok_confirmed_truncates)
+
 if __name__=='__main__':unittest.main()
+
+
+def test_grok_send_audio_surfaces_receive_error_and_close_code():
+    import asyncio
+    from types import SimpleNamespace
+    from websockets.protocol import State
+    from adapters.providers.grok.adapter import GrokLogicalProvider, GrokProtocolError
+
+    provider = GrokLogicalProvider(
+        realtime_url="wss://api.x.ai/v1/realtime",
+        realtime_key="xai-test-key",
+        model="grok-voice-3.0",
+    )
+    provider.ws = SimpleNamespace(state=State.CLOSED, close_code=1011, close_reason="keepalive ping timeout")
+    provider._receive_error = "ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout"
+    try:
+        asyncio.run(provider.send_audio(b"\x00" * 160))
+        raise AssertionError("expected GrokProtocolError")
+    except GrokProtocolError as exc:
+        msg = str(exc)
+        assert "send_audio" in msg
+        assert "1011" in msg
+        assert "keepalive ping timeout" in msg

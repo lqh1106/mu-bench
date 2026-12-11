@@ -28,8 +28,14 @@ adapters/
     grok/
     gemini/
     moss/
+    seeduplex/              Doubao Seeduplex 3.0 native duplex audio & tools
+    qwen_audio_live/        Qwen-Audio-3.1-Live native realtime audio & tools
     chat/                   streaming text diagnostic transport
-  native/<model>/           loaders and backend-specific stateful-service overrides
+  native/
+    _s3_companion_base.py   shared companion HTTP server with /health OOM telemetry
+    sage_tools/             Sage Tool-Augmented / Tool-Free runners & service wrapper
+    cascade/                Cascade Qwen3-8B diagnostic runner & loader
+    <model>/                loaders, companion servers and stateful-service overrides
 services/                   ASR, TTS, gateway and native-model service launchers
 ```
 
@@ -50,3 +56,8 @@ The per-model GPU backend directories contain only different native implementati
 ## Outputs
 
 The configured output root contains model-, subset- and condition-specific runs and accepted results. Preserved evidence includes case contracts, participant tables, delivered conversation, tool logs, judge stages, scores and final audio. See [Evaluation](EVALUATION.md) for evidence requirements and [Installation](INSTALL.md) for service configuration.
+
+
+## Health telemetry & self-contained packaging
+
+All tracked runtime entrypoints, native adapters (`adapters/native/*`), and Sage/Cascade wrappers (`adapters/native/sage_tools/`, `adapters/native/cascade/`) resolve strictly inside the repository root without relying on any gitignored `env/` files or cluster-specific absolute paths. Open-weight services (`runtime/core/hardened_openweight_service.py`, `adapters/native/sage_tools/service_wrapper.py`, and `adapters/native/_s3_companion_base.py`) expose `cuda_oom_detected`, `oom_count`, `last_error_type`, and `last_actor_exit_code` on `GET /health` so generation timeouts can be rigorously distinguished from GPU OOM or worker crashes (`runtime/core/src/experiments/mu_bench/logical_time/model_capability_inv.py`).

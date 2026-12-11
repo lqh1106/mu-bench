@@ -66,7 +66,14 @@ class JSONBackend:
         if content.startswith('```'):
             content='\n'.join(content.splitlines()[1:-1]).strip()
             if content.startswith('json'):content=content[4:].strip()
-        return json.loads(content)
+        try:
+            return json.loads(content)
+        except json.JSONDecodeError:
+            brace = content.find("{")
+            if brace < 0:
+                raise
+            obj_dec, _ = json.JSONDecoder().raw_decode(content, brace)
+            return obj_dec
 
 class TextStream:
     def __init__(self,api,history,tools):self.api=api;self.history=history;self.tools=tools

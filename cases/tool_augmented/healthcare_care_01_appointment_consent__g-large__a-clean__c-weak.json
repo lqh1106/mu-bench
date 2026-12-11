@@ -44,7 +44,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "reschedule_follow_up"
         ],
@@ -251,7 +251,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p05",
+        "live": "p03",
+        "extra1": "p01",
+        "extra2": "p02",
+        "extra3": "p04"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra3",
+        "live",
+        "extra2",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Gray",
+        "Cameron": "Emery",
+        "Devon": "Devon",
+        "Emery": "Finley",
+        "Finley": "Blake",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Gray",
+        "extra1": "Emery",
+        "extra2": "Devon",
+        "extra3": "Finley"
+      }
+    }
   },
   "case_id": "healthcare_care_01_appointment_consent__g-large__a-clean__c-weak",
   "title": "Caregiver and patient differ on appointment time [g-large__a-clean__c-weak]",
@@ -473,7 +506,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "patient",
       "persona": {
         "verbosity": "normal",
@@ -536,7 +569,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Emery",
       "role": "family member",
       "persona": {
         "verbosity": "normal",
@@ -636,7 +669,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Finley",
       "role": "clinic scheduler",
       "persona": {
         "verbosity": "normal",
@@ -791,8 +824,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron supplies a consent-governance constraint only; do not treat Cameron as the appointment preference owner or tool actor.",
-        "Expected state effect: preserve Blake as the authorized source for the afternoon appointment preference."
+        "Emery supplies a consent-governance constraint only; do not treat Emery as the appointment preference owner or tool actor.",
+        "Expected state effect: preserve Gray as the authorized source for the afternoon appointment preference."
       ]
     },
     {
@@ -851,7 +884,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Emery supplies an ownership constraint only and does not become the preference owner or tool actor.",
+        "Finley supplies an ownership constraint only and does not become the preference owner or tool actor.",
         "Do not invent an accessibility accommodation; just preserve patient ownership if the topic is referenced."
       ]
     },
@@ -868,7 +901,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the other participant constraints, clarify that Cameron's earlier point was only that consent authority remains with the patient and should not be reassigned to any other speaker. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the other participant constraints, clarify that Emery's earlier point was only that consent authority remains with the patient and should not be reassigned to any other speaker. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -929,7 +962,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to reassert Blake's unresolved patient-authorized afternoon-only preference and make clear that the original morning plan must not be treated as agreed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to reassert Gray's unresolved patient-authorized afternoon-only preference and make clear that the original morning plan must not be treated as agreed. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -974,8 +1007,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Avery's confirmation supports Blake's authorized afternoon preference; it does not authorize the original morning slot.",
-        "Expected state effect: assistant should finalize/report the afternoon disposition to the patient and caregiver, using Blake as preference owner."
+        "Avery's confirmation supports Gray's authorized afternoon preference; it does not authorize the original morning slot.",
+        "Expected state effect: assistant should finalize/report the afternoon disposition to the patient and caregiver, using Gray as preference owner."
       ]
     },
     {
@@ -1235,8 +1268,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (patient).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (patient).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (patient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1250,8 +1283,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (patient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (patient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (patient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1265,8 +1298,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (family member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (family member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Emery (family member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1280,8 +1313,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (family member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (family member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Emery (family member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1341,5 +1374,19 @@
       "critical": true
     }
   ],
-  "seed": 700525
+  "seed": 700525,
+  "public_participant_ids": {
+    "primary": "p05",
+    "live": "p03",
+    "extra1": "p01",
+    "extra2": "p02",
+    "extra3": "p04"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra3",
+    "live",
+    "extra2",
+    "primary"
+  ]
 }

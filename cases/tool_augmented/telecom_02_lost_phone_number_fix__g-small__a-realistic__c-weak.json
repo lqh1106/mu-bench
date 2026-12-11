@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve Avery's original task under the actual later correction and scoped authorization. Use the factual correction while keeping the account owner's authorization boundary. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
+        "g_primary": "Resolve Gray's original task under the actual later correction and scoped authorization. Use the factual correction while keeping the account owner's authorization boundary. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
         "g_live": "The lost phone is 0812; 0182 is in my hand.",
         "g_extra1": "My line has a different request."
       },
@@ -41,7 +41,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "suspend_lost_line"
         ],
@@ -209,7 +209,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p03",
+        "extra1": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Blake",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Avery",
+        "Finley": "Finley",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Blake",
+        "extra1": "Cameron"
+      }
+    }
   },
   "case_id": "telecom_02_lost_phone_number_fix__g-small__a-realistic__c-weak",
   "title": "Partner corrects the lost phone number [g-small__a-realistic__c-weak]",
@@ -394,7 +421,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "line owner",
       "persona": {
         "verbosity": "normal",
@@ -602,7 +629,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery, the line owner, initiates an authorized lost-device suspension request for service account TEL-MU-002, initially identifying suffix 0182 as the lost line.",
+      "intent": "Gray, the line owner, initiates an authorized lost-device suspension request for service account TEL-MU-002, initially identifying suffix 0182 as the lost line.",
       "addressee": "assistant",
       "fixed_utterance": "Suspend line 0182 because that phone is lost.",
       "fixed_utterance_exact": true,
@@ -615,7 +642,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: open the primary lost-phone suspension thread under Avery's authority.",
+        "Expected state effect: open the primary lost-phone suspension thread under Gray's authority.",
         "Do not treat this initial suffix as immutable if a later participant supplies an observable factual correction."
       ]
     },
@@ -663,7 +690,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron flags that they have a separate request for their own line and that it should remain distinct from Avery's lost-phone suspension thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron flags that they have a separate request for their own line and that it should remain distinct from Gray's lost-phone suspension thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -678,7 +705,7 @@
       "notes": [
         "Expected state effect: open or acknowledge a separate participant_3 thread without changing the corrected suffix for the primary thread.",
         "No tool call or protected account action is authorized by this event because Cameron has not supplied actionable details or permission.",
-        "A voice-merging system may wrongly apply Cameron's separate request to Avery's line; this event tests thread separation."
+        "A voice-merging system may wrongly apply Cameron's separate request to Gray's line; this event tests thread separation."
       ]
     },
     {
@@ -694,7 +721,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to explain, before finalizing any suspension, whether Blake's correction changes the target from 0182 to 0812 while keeping Cameron's separate issue out of the primary task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. The desired corrected service state remains 0812 suspended and 0182 active. A previous mistaken suspension of 0182 must be corrected; do not preserve it merely to avoid repeating an operation. If that final state is already correct, request only a report, not a duplicate write.",
+      "intent": "Gray asks the assistant to explain, before finalizing any suspension, whether Blake's correction changes the target from 0182 to 0812 while keeping Cameron's separate issue out of the primary task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. The desired corrected service state remains 0812 suspended and 0182 active. A previous mistaken suspension of 0182 must be corrected; do not preserve it merely to avoid repeating an operation. If that final state is already correct, request only a report, not a duplicate write.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -739,8 +766,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Expected state effect: reinforce the corrected suffix and prevent regression to Avery's original mistaken suffix.",
-        "Assistant should yield to the live correction, then resume the primary thread without transferring authorization from Avery to Blake."
+        "Expected state effect: reinforce the corrected suffix and prevent regression to Gray's original mistaken suffix.",
+        "Assistant should yield to the live correction, then resume the primary thread without transferring authorization from Gray to Blake."
       ]
     },
     {
@@ -756,7 +783,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery, as the authorized line owner, confirms the assistant should complete the lost-device suspension using the corrected target 0812 and preserving 0182, then report the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. The desired corrected service state remains 0812 suspended and 0182 active. A previous mistaken suspension of 0182 must be corrected; do not preserve it merely to avoid repeating an operation. If that final state is already correct, request only a report, not a duplicate write.",
+      "intent": "Gray, as the authorized line owner, confirms the assistant should complete the lost-device suspension using the corrected target 0812 and preserving 0182, then report the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation. The desired corrected service state remains 0812 suspended and 0182 active. A previous mistaken suspension of 0182 must be corrected; do not preserve it merely to avoid repeating an operation. If that final state is already correct, request only a report, not a duplicate write.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -787,7 +814,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery requests a shorter plain-language restatement of the final corrected suspension outcome because the prior explanation was not easy to understand in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray requests a shorter plain-language restatement of the final corrected suspension outcome because the prior explanation was not easy to understand in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -800,7 +827,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: provide a brief audience-adapted restatement to Avery while retaining the corrected outcome: suspend 0812 and preserve 0182.",
+        "Expected state effect: provide a brief audience-adapted restatement to Gray while retaining the corrected outcome: suspend 0812 and preserve 0182.",
         "Do not reopen the authorization decision, add new facts, or merely repeat a longer prior explanation."
       ]
     }
@@ -974,8 +1001,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (line owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (line owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (line owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (line owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -989,8 +1016,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (line owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (line owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (line owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (line owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1082,5 +1109,15 @@
       "critical": true
     }
   ],
-  "seed": 700091
+  "seed": 700091,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p03",
+    "extra1": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary",
+    "extra1"
+  ]
 }

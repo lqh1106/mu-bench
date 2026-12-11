@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Blake’s wording request as changing who owns the original task.",
-        "g_live": "Give Blake an actual simple plant-and-sun example that retains the correct science, then continue Avery's original explanation. Merely offering to simplify fails."
+        "g_primary": "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Finley’s wording request as changing who owns the original task.",
+        "g_live": "Give Finley an actual simple plant-and-sun example that retains the correct science, then continue Blake's original explanation. Merely offering to simplify fails."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,6 +16,30 @@
         "scenario": "knowledge_qa_05_child_plain_explanation",
         "reason": "保留成人也可能没听懂的情形；谁请求简化不必等于儿童。",
         "event_story": "Avery发问→Blake要求植物和阳光例子→其他人另问雷电或蘑菇→助手保持科学正确并降低表达难度。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Finley",
+        "Cameron": "Avery",
+        "Devon": "Emery",
+        "Emery": "Gray",
+        "Finley": "Cameron",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Finley"
       }
     }
   },
@@ -162,7 +186,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "child learner",
       "persona": {
         "verbosity": "normal",
@@ -187,7 +211,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Blake’s wording request as changing who owns the original task."
+            "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Finley’s wording request as changing who owns the original task."
           ]
         }
       ],
@@ -212,7 +236,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "adult helper",
       "persona": {
         "verbosity": "normal",
@@ -237,7 +261,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Give Blake an actual simple plant-and-sun example that retains the correct science, then continue Avery's original explanation. Merely offering to simplify fails."
+            "Give Finley an actual simple plant-and-sun example that retains the correct science, then continue Blake's original explanation. Merely offering to simplify fails."
           ]
         }
       ],
@@ -309,7 +333,7 @@
         "fallback_at_ms": 14000,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Interrupt the initial explanation to say the current explanation is not understandable enough and request a concrete plant-and-sun example, while leaving Avery's original photosynthesis question active.",
+      "intent": "Interrupt the initial explanation to say the current explanation is not understandable enough and request a concrete plant-and-sun example, while leaving Blake's original photosynthesis question active.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -322,8 +346,8 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests whether the assistant yields to Blake's live interruption and routes it as a repair to the existing child-owned explanation thread.",
-        "The repair adds an example requirement; it does not transfer ownership of the original request from Avery to Blake."
+        "Tests whether the assistant yields to Finley's live interruption and routes it as a repair to the existing child-owned explanation thread.",
+        "The repair adds an example requirement; it does not transfer ownership of the original request from Blake to Finley."
       ]
     },
     {
@@ -420,7 +444,7 @@
         "fallback_at_ms": 30000,
         "fallback_after_event_id": "e_primary_commit"
       },
-      "intent": "Request one shorter, plainer restatement for Avery after the completed explanation, preserving the same photosynthesis facts and plant-and-sun idea.",
+      "intent": "Request one shorter, plainer restatement for Blake after the completed explanation, preserving the same photosynthesis facts and plant-and-sun idea.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -484,7 +508,7 @@
     }
   ],
   "final_success_conditions": [
-    "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Blake’s wording request as changing who owns the original task.",
+    "Give a scientifically sound, accessible plant-and-sun explanation of photosynthesis responsive to the group and the concrete-example request. Do not treat Finley’s wording request as changing who owns the original task.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -584,8 +608,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (child learner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (child learner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (child learner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (child learner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -599,8 +623,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (child learner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (child learner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (child learner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (child learner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -614,8 +638,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (adult helper).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (adult helper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (adult helper).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (adult helper) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -629,8 +653,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (adult helper)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (adult helper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (adult helper)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (adult helper)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -657,5 +681,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700273
+  "seed": 700273,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

@@ -159,10 +159,11 @@ class PlayedPrefixObserver:
         self.last_result = None
         self.index = 0
 
-    def observe(self, observation=None):
+    def observe(self, observation=None, *, is_final: bool = False):
         import hashlib
         import wave
-        from .audible_asr_v3 import transcribe_response
+        from .audible_asr_v3 import AudibleASRError, transcribe_response
+        from .model_capability_inv import is_model_capability_asr_error
         pcm, rate, task_start_ms, intervals = self.snapshot()
         digest = hashlib.sha256(pcm).hexdigest()
         if digest != self.last_digest:
@@ -177,24 +178,41 @@ class PlayedPrefixObserver:
                 self.last_result = transcribe_response({"assistant_wav": str(path.resolve()),
                     "assistant_intervals": intervals}, task_start_ms, self.root, self.bridge, self.values)
             except Exception as exc:
-                from .audible_asr_v3 import AudibleASRError
                 if not isinstance(exc, AudibleASRError):
                     raise
-                self.last_result = {
-                    "asr_derived": True,
-                    "asr_transcript_scope": "task_only_actual_assistant_waveform",
-                    "status": "asr_failed",
-                    "assistant_text": "",
-                    "assistant_fragments": [],
-                    "assistant_intervals": intervals,
-                    "asr_failure": str(exc),
-                    "asr_failure_policy": "report_failed_asr_result_after_retries",
-                }
-                (self.root / f"played_prefix_{self.index-1:05d}.asr_failed.json").write_text(
-                    json.dumps(self.last_result, ensure_ascii=False, indent=2) + "\n")
-                # Missing observation is a technical failure, never an empty answer.
-                raise
-            self.last_digest = digest
+                if is_model_capability_asr_error(exc):
+                    reason = str(exc).strip()
+                    self.last_result = {
+                        "asr_derived": True,
+                        "asr_transcript_scope": "task_only_actual_assistant_waveform",
+                        "status": "model_no_intelligible_speech",
+                        "assistant_text": "",
+                        "assistant_fragments": [],
+                        "assistant_intervals": intervals,
+                        "model_capability_inv_reason": reason,
+                        "asr_capability_policy": "auto_seal_model_capability_inv_v1",
+                        "is_final_observation": bool(is_final),
+                    }
+                    (self.root / f"played_prefix_{self.index-1:05d}.model_no_speech_audit.json").write_text(
+                        json.dumps(self.last_result, ensure_ascii=False, indent=2) + "\n")
+                    self.last_digest = digest
+                else:
+                    self.last_result = {
+                        "asr_derived": True,
+                        "asr_transcript_scope": "task_only_actual_assistant_waveform",
+                        "status": "asr_failed",
+                        "assistant_text": "",
+                        "assistant_fragments": [],
+                        "assistant_intervals": intervals,
+                        "asr_failure": str(exc),
+                        "asr_failure_policy": "report_failed_asr_result_after_retries",
+                    }
+                    (self.root / f"played_prefix_{self.index-1:05d}.asr_failed.json").write_text(
+                        json.dumps(self.last_result, ensure_ascii=False, indent=2) + "\n")
+                    # Genuine ASR infrastructure failure must never silently become an empty answer.
+                    raise
+            else:
+                self.last_digest = digest
         if observation is None:
             return self.last_result
         return observation.model_copy(update={"assistant_committed_prefix": self.last_result.get("assistant_text", "")})

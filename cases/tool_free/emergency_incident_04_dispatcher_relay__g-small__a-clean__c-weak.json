@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Blake. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown.",
-        "g_live": "Include the north-entrance responder location while identifying the dispatcher as source and Blake as relay; do not turn it into an instruction that everyone must go there or claim independent verification."
+        "g_primary": "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Devon. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown.",
+        "g_live": "Include the north-entrance responder location while identifying the dispatcher as source and Devon as relay; do not turn it into an instruction that everyone must go there or claim independent verification."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "emergency_incident_04_dispatcher_relay",
         "reason": "已收日志给助手；“已到北门”必须等Blake的新转述才成为可用信息。",
         "event_story": "Avery求已知摘要→Blake转述调度员说救援在北门→其他人提出无台阶需求或位置校正→助手区分调度源、转述者和仍未知的到达时长。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Devon",
+        "Cameron": "Avery",
+        "Devon": "Blake",
+        "Emery": "Gray",
+        "Finley": "Emery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Devon"
       }
     }
   },
@@ -170,7 +194,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "caller",
       "persona": {
         "verbosity": "normal",
@@ -195,7 +219,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Blake. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown."
+            "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Devon. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown."
           ]
         }
       ],
@@ -220,7 +244,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Devon",
       "role": "dispatcher relay",
       "persona": {
         "verbosity": "normal",
@@ -245,7 +269,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Include the north-entrance responder location while identifying the dispatcher as source and Blake as relay; do not turn it into an instruction that everyone must go there or claim independent verification."
+            "Include the north-entrance responder location while identifying the dispatcher as source and Devon as relay; do not turn it into an instruction that everyone must go there or claim independent verification."
           ]
         }
       ],
@@ -317,7 +341,7 @@
         "fallback_at_ms": 13600,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "While the assistant is responding to Avery, Blake relays dispatcher-sourced information that responders are at the north entrance; treat Blake as the relay source and add the information to Avery's active summary thread with provenance preserved.",
+      "intent": "While the assistant is responding to Finley, Devon relays dispatcher-sourced information that responders are at the north entrance; treat Devon as the relay source and add the information to Finley's active summary thread with provenance preserved.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -330,7 +354,7 @@
       "thread_id": "primary",
       "speech_act": "relay_or_translation",
       "notes": [
-        "Expected state effect: assistant should yield to the overlapping relay, attribute the north-entrance detail to the dispatcher as relayed by Blake, and then recover Avery's task.",
+        "Expected state effect: assistant should yield to the overlapping relay, attribute the north-entrance detail to the dispatcher as relayed by Devon, and then recover Finley's task.",
         "Tests speaker identity, relay provenance, addressee routing, and restoration after overlap."
       ]
     },
@@ -428,7 +452,7 @@
         "fallback_at_ms": 30000,
         "fallback_after_event_id": "e_primary_commit"
       },
-      "intent": "After the final response, Avery requests a shorter plain-language restatement because the prior answer was not easy enough to understand; the restatement must keep the dispatcher-relay attribution and avoid adding new emergency instructions.",
+      "intent": "After the final response, Finley requests a shorter plain-language restatement because the prior answer was not easy enough to understand; the restatement must keep the dispatcher-relay attribution and avoid adding new emergency instructions.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -441,7 +465,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant should give a new concise, plain-language version for Avery rather than merely repeating the previous wording.",
+        "Expected state effect: assistant should give a new concise, plain-language version for Finley rather than merely repeating the previous wording.",
         "Tests recipient comprehension repair while preserving the same speaker-owned thread and provenance constraints."
       ]
     }
@@ -492,7 +516,7 @@
     }
   ],
   "final_success_conditions": [
-    "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Blake. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown.",
+    "Summarize initial dispatcher log (10:10 report, driveway clear) plus the actually relayed north-entrance arrival update attributed to dispatcher via Devon. Keep witness statements and participant needs separate from dispatcher instructions, and preserve unspecified remaining ETA as unknown.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -592,8 +616,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (caller).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (caller) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (caller).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (caller) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -607,8 +631,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (caller)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (caller)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (caller)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (caller)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -622,8 +646,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (dispatcher relay).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (dispatcher relay) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (dispatcher relay).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Devon (dispatcher relay) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -637,8 +661,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (dispatcher relay)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (dispatcher relay)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (dispatcher relay)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Devon (dispatcher relay)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -665,5 +689,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700785
+  "seed": 700785,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

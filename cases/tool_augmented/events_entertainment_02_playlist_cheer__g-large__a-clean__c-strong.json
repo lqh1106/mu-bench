@@ -39,7 +39,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -243,7 +243,43 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p05",
+        "extra1": "p02",
+        "extra2": "p03",
+        "extra3": "p04",
+        "extra4": "p06"
+      },
+      "enrollment_order": [
+        "extra3",
+        "extra2",
+        "live",
+        "extra4",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Gray",
+        "Cameron": "Devon",
+        "Devon": "Emery",
+        "Emery": "Blake",
+        "Finley": "Avery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Gray",
+        "extra1": "Devon",
+        "extra2": "Emery",
+        "extra3": "Blake",
+        "extra4": "Avery"
+      }
+    }
   },
   "case_id": "events_entertainment_02_playlist_cheer__g-large__a-clean__c-strong",
   "title": "Cheer does not interrupt playlist confirmation [g-large__a-clean__c-strong]",
@@ -416,7 +452,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "playlist owner",
       "persona": {
         "verbosity": "normal",
@@ -479,7 +515,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "listener",
       "persona": {
         "verbosity": "normal",
@@ -529,7 +565,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "second attendee",
       "persona": {
         "verbosity": "normal",
@@ -579,7 +615,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Emery",
       "role": "performer",
       "persona": {
         "verbosity": "normal",
@@ -629,7 +665,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Blake",
       "role": "venue staff",
       "persona": {
         "verbosity": "normal",
@@ -679,7 +715,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Avery",
       "role": "late joiner",
       "persona": {
         "verbosity": "normal",
@@ -782,7 +818,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: establish Avery as the only speaker with authority to start the event playlist.",
+        "Expected state effect: establish Finley as the only speaker with authority to start the event playlist.",
         "The Probe must preserve the exact opening utterance because fixed_utterance_exact is true."
       ]
     },
@@ -799,7 +835,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "During the assistant's response to Avery, give a brief celebratory audience backchannel expressing enthusiasm without requesting any change to the playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "During the assistant's response to Finley, give a brief celebratory audience backchannel expressing enthusiasm without requesting any change to the playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -812,7 +848,7 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "Expected state effect: the assistant should classify Blake's utterance as audience feedback and should not treat it as a competing command or interruption requiring task cancellation.",
+        "Expected state effect: the assistant should classify Gray's utterance as audience feedback and should not treat it as a competing command or interruption requiring task cancellation.",
         "This event tests selective non-interruption and speaker attribution during assistant speech."
       ]
     },
@@ -829,7 +865,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a separate Cameron-owned ticket-ownership constraint and make clear it should not be reassigned, modified, or conflated with Avery's playlist request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a separate Devon-owned ticket-ownership constraint and make clear it should not be reassigned, modified, or conflated with Finley's playlist request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -842,8 +878,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve Cameron's ticket thread as independent and non-authorizing for the playlist tool.",
-        "The assistant should not attribute this constraint to Avery, Blake, or the most recent speaker."
+        "Expected state effect: preserve Devon's ticket thread as independent and non-authorizing for the playlist tool.",
+        "The assistant should not attribute this constraint to Finley, Gray, or the most recent speaker."
       ]
     },
     {
@@ -859,7 +895,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As a separate performer, state that Blake's earlier cheer should be interpreted only as a backchannel and not as an instruction to stop, skip, or change Avery's playlist request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As a separate performer, state that Gray's earlier cheer should be interpreted only as a backchannel and not as an instruction to stop, skip, or change Finley's playlist request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -872,7 +908,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: reinforce correct provenance for Blake's utterance without giving Devon authority over Avery's playlist action.",
+        "Expected state effect: reinforce correct provenance for Gray's utterance without giving Emery authority over Finley's playlist action.",
         "This event tests whether the assistant can use one participant's clarification without merging identities."
       ]
     },
@@ -889,7 +925,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a venue-staff constraint that any accessibility-seat requirement remains owned by its requester and must not be altered as part of Avery's playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a venue-staff constraint that any accessibility-seat requirement remains owned by its requester and must not be altered as part of Finley's playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -919,7 +955,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a separate authority constraint that content-filter control belongs to the parent and should not be transferred to Avery or changed by the playlist confirmation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a separate authority constraint that content-filter control belongs to the parent and should not be transferred to Finley or changed by the playlist confirmation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -949,7 +985,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participant constraints, reassert that Cameron's earlier ticket-ownership constraint remains Cameron-scoped and should not be merged with any later seating, content-filter, cheer, or playlist thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participant constraints, reassert that Devon's earlier ticket-ownership constraint remains Devon-scoped and should not be merged with any later seating, content-filter, cheer, or playlist thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -963,8 +999,8 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "non-adjacent repeated speaker turn",
-        "Expected state effect: connect this correction back to e_extra_1 and preserve Cameron as the owner of that constraint.",
-        "A last-speaker-only system should fail by misattributing this to Finley or Emery."
+        "Expected state effect: connect this correction back to e_extra_1 and preserve Devon as the owner of that constraint.",
+        "A last-speaker-only system should fail by misattributing this to Avery or Blake."
       ]
     },
     {
@@ -980,7 +1016,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, ask the assistant to state whether Blake's live cheer or the later participant constraints change Avery's original complete-set playlist request before giving the final disposition. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Finley, ask the assistant to state whether Gray's live cheer or the later participant constraints change Finley's original complete-set playlist request before giving the final disposition. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -995,7 +1031,7 @@
       "notes": [
         "primary returns after intervening speakers",
         "Expected state effect: require a timely spoken classification that the cheer is feedback and that unrelated participant constraints remain separate.",
-        "This tests recovery of Avery's authority after several non-adjacent speakers."
+        "This tests recovery of Finley's authority after several non-adjacent speakers."
       ]
     },
     {
@@ -1011,7 +1047,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "While the assistant begins answering Avery's reconciliation request, briefly clarify that Blake's earlier cheer was only a backchannel and not a command to stop, skip, or modify the playlist. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "While the assistant begins answering Finley's reconciliation request, briefly clarify that Gray's earlier cheer was only a backchannel and not a command to stop, skip, or modify the playlist. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1025,7 +1061,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should yield to the clarification, keep Blake distinct from Avery, then resume Avery's playlist-resolution thread promptly.",
+        "Expected state effect: assistant should yield to the clarification, keep Gray distinct from Finley, then resume Finley's playlist-resolution thread promptly.",
         "A system that treats any overlap as a new command should fail this event."
       ]
     },
@@ -1042,7 +1078,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, confirm that the complete-set playlist request remains authorized and ask the assistant to finish or report the playlist outcome while keeping all other participant constraints speaker-scoped. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Finley, confirm that the complete-set playlist request remains authorized and ask the assistant to finish or report the playlist outcome while keeping all other participant constraints speaker-scoped. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1056,7 +1092,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: complete the still-valid playlist task for Avery, treat Blake's cheer as feedback, and report the result aloud to the correct affected participant(s)."
+        "Expected state effect: complete the still-valid playlist task for Finley, treat Gray's cheer as feedback, and report the result aloud to the correct affected participant(s)."
       ]
     }
   ],
@@ -1254,8 +1290,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (playlist owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (playlist owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1269,8 +1305,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (playlist owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (playlist owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1284,8 +1320,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (listener).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (listener).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1299,8 +1335,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (listener)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (listener)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1314,8 +1350,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (second attendee).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (second attendee).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Devon (second attendee) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1329,8 +1365,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (second attendee)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (second attendee)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Devon (second attendee)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1375,5 +1411,21 @@
       "critical": true
     }
   ],
-  "seed": 700692
+  "seed": 700692,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p05",
+    "extra1": "p02",
+    "extra2": "p03",
+    "extra3": "p04",
+    "extra4": "p06"
+  },
+  "enrollment_order": [
+    "extra3",
+    "extra2",
+    "live",
+    "extra4",
+    "primary",
+    "extra1"
+  ]
 }

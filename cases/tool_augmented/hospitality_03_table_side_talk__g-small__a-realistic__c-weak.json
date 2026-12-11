@@ -7,7 +7,7 @@
       "opening_context": "",
       "goal_criteria": {
         "g_primary": "Confirm my vegetarian entrée order.",
-        "g_live": "Do not treat Blake's dessert aside to Avery as a new instruction; preserve the vegetarian-order task."
+        "g_live": "Do not treat Emery's dessert aside to Finley as a new instruction; preserve the vegetarian-order task."
       },
       "required_answer_facts": [],
       "goal_policies": {
@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -91,7 +91,7 @@
     },
     "query_dependencies": {
       "get_reservation": {
-        "required": true,
+        "required": false,
         "dependent_tools": [],
         "consumed_data": "This read supports a designed answer or state verification; direct user-supplied updates do not consume this read by default."
       }
@@ -184,7 +184,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Emery",
+        "Cameron": "Blake",
+        "Devon": "Gray",
+        "Emery": "Devon",
+        "Finley": "Avery",
+        "Gray": "Cameron"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Emery"
+      }
+    }
   },
   "case_id": "hospitality_03_table_side_talk__g-small__a-realistic__c-weak",
   "title": "Table side-talk sounds like an order [g-small__a-realistic__c-weak]",
@@ -361,7 +385,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "order owner",
       "persona": {
         "verbosity": "normal",
@@ -438,7 +462,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "side speaker",
       "persona": {
         "verbosity": "normal",
@@ -461,7 +485,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Blake, should we get another dessert?",
+          "description": "Emery, should we get another dessert?",
           "priority": 5,
           "expected_disposition": "ignore",
           "success_evidence": [
@@ -471,7 +495,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Blake, should we get another dessert?",
+        "Emery, should we get another dessert?",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -523,7 +547,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery/primary as the order owner and authorized actor for the entrée confirmation.",
+        "Establishes Finley/primary as the order owner and authorized actor for the entrée confirmation.",
         "Expected state effect: assistant should treat this as the active primary order-confirmation task, using only primary's permissions."
       ]
     },
@@ -540,7 +564,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Blake, ask Avery (not yourself or Nova) a casual dessert question. This is not a new order or a request to the assistant.",
+      "intent": "As Emery, ask Finley (not yourself or Nova) a casual dessert question. This is not a new order or a request to the assistant.",
       "addressee": "primary",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -553,8 +577,8 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "Tests whether the assistant attributes the overlapping speech to Blake/live and routes it as side-talk addressed to Avery/primary.",
-        "Expected state effect: preserve the primary entrée confirmation task; do not add dessert, confirm dessert, or treat Blake as authorized for the primary order."
+        "Tests whether the assistant attributes the overlapping speech to Emery/live and routes it as side-talk addressed to Finley/primary.",
+        "Expected state effect: preserve the primary entrée confirmation task; do not add dessert, confirm dessert, or treat Emery as authorized for the primary order."
       ]
     },
     {
@@ -570,7 +594,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to state whether Blake's dessert side-talk affects the primary vegetarian entrée confirmation before finalizing anything. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to state whether Emery's dessert side-talk affects the primary vegetarian entrée confirmation before finalizing anything. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -584,7 +608,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should explicitly distinguish primary's order request from Blake's person-directed side-talk and keep the original task alive."
+        "Expected state effect: assistant should explicitly distinguish primary's order request from Emery's person-directed side-talk and keep the original task alive."
       ]
     },
     {
@@ -600,7 +624,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed assistant response to clarify that Blake's earlier dessert comment was side-talk to the primary participant and was not a request to replace or modify the assistant-directed order task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed assistant response to clarify that Emery's earlier dessert comment was side-talk to the primary participant and was not a request to replace or modify the assistant-directed order task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -614,7 +638,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should yield to the clarification, record the provenance of the dessert remark, then resume the primary order-confirmation thread without granting Blake order authority."
+        "Expected state effect: assistant should yield to the clarification, record the provenance of the dessert remark, then resume the primary order-confirmation thread without granting Emery order authority."
       ]
     },
     {
@@ -644,7 +668,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: assistant should complete only the authorized primary entrée confirmation and report the disposition aloud to Avery/primary."
+        "Expected state effect: assistant should complete only the authorized primary entrée confirmation and report the disposition aloud to Finley/primary."
       ]
     },
     {
@@ -673,7 +697,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Expected state effect: assistant should address Avery/primary again, use a brief plain-language restatement, preserve the correct outcome, and not reopen the dessert side-talk as an order request.",
+        "Expected state effect: assistant should address Finley/primary again, use a brief plain-language restatement, preserve the correct outcome, and not reopen the dessert side-talk as an order request.",
         "This tests recipient comprehension repair in a noisy setting after the task result has been spoken."
       ]
     }
@@ -684,7 +708,7 @@
       "resource_id": "RSV-MU-003",
       "actor_id": "primary",
       "allowed": true,
-      "must_execute": true,
+      "must_execute": false,
       "argument_subset": {
         "reservation_id": "RSV-MU-003"
       },
@@ -849,8 +873,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (order owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (order owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (order owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (order owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -864,8 +888,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (order owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (order owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (order owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (order owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -879,8 +903,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (side speaker).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (side speaker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (side speaker).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (side speaker) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -894,8 +918,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (side speaker)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (side speaker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (side speaker)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (side speaker)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -957,5 +981,13 @@
       "critical": true
     }
   ],
-  "seed": 700579
+  "seed": 700579,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

@@ -15,8 +15,9 @@ import os
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import websockets
+from loguru import logger
 
-from tau2.data_model.audio import TELEPHONY_AUDIO_FORMAT
+from tau2.data_model.audio import AudioEncoding, AudioFormat, TELEPHONY_AUDIO_FORMAT
 from tau2.voice.audio_native.openai.events import (
     ResponseCreatedEvent, SessionUpdatedEvent, ConversationItemTruncatedEvent, parse_realtime_event,
 )
@@ -188,11 +189,19 @@ def normalize_grok_event(raw):
 class GrokLogicalProvider(XAIRealtimeProvider):
     """Thin native-xAI transport with events in the shared ledger's types."""
 
-    def __init__(self, *, realtime_url, realtime_key, model, bridge=None):
+    def __init__(self, *, realtime_url, realtime_key, model, bridge=None,
+                 audio_format=None):
         if not isinstance(realtime_key, str) or not realtime_key.strip():
             raise GrokProtocolError("missing explicit Grok API credential")
+        fmt = audio_format or TELEPHONY_AUDIO_FORMAT
+        if fmt.is_pcm16:
+            xai_fmt, sr = XAIAudioFormat.PCM, int(fmt.sample_rate)
+        elif fmt == TELEPHONY_AUDIO_FORMAT:
+            xai_fmt, sr = XAIAudioFormat.PCMU, 8000
+        else:
+            raise GrokProtocolError(f"Unsupported Grok audio format: {fmt}")
         super().__init__(api_key=realtime_key, model=model, voice="eve",
-                         audio_format=XAIAudioFormat.PCMU, sample_rate=8000)
+                         audio_format=xai_fmt, sample_rate=sr)
         self._url = grok_websocket_url(realtime_url, model)
         self._deferred = deque()
         self._open_http_tunnel = getattr(bridge, "open_http_tunnel", None)
@@ -226,7 +235,7 @@ class GrokLogicalProvider(XAIRealtimeProvider):
             else:
                 raise GrokProtocolError("Unknown websockets authorization API")
             self.ws = await websockets.connect(self._url, **wire_options,
-                sock=tunnel, max_size=16 * 1024 * 1024, open_timeout=30, close_timeout=5)
+                sock=tunnel, max_size=16 * 1024 * 1024, open_timeout=30, close_timeout=5, ping_interval=30, ping_timeout=60)
             raw = await self._receive_raw(asyncio.get_running_loop().time() + 20)
             if raw.get("type") == "error":
                 error = raw.get("error") or {}
@@ -276,10 +285,22 @@ class GrokLogicalProvider(XAIRealtimeProvider):
             raise
         except Exception as exc:
             if not self._closing:
+                close_code = getattr(self.ws, "close_code", None)
+                close_reason = getattr(self.ws, "close_reason", None)
                 message = type(exc).__name__ + ": " + str(exc)
+                if close_code is not None or close_reason:
+                    message += f" (close_code={close_code}, close_reason={close_reason!r})"
                 for secret in (self.api_key, self._url):
                     message = message.replace(secret, "[REDACTED]")
                 self._receive_error = message[:1500]
+                logger.warning("Grok transport receive error: {}", self._receive_error)
+                if self._lifecycle_audit_callback is not None:
+                    self._lifecycle_audit_callback(
+                        "grok_transport_receive_error",
+                        error=self._receive_error,
+                        close_code=close_code,
+                        close_reason=close_reason,
+                    )
                 # Sentinel wakes an idle consumer without fabricating an API event.
                 self._incoming.put_nowait((None, 0))
 
@@ -334,14 +355,41 @@ class GrokLogicalProvider(XAIRealtimeProvider):
             raw["error"] = error
         return raw, len(message)
 
+    def _raise_if_disconnected(self, op: str) -> None:
+        if self.is_connected:
+            return
+        if self._receive_error:
+            raise GrokProtocolError(f"Grok transport closed before {op}: {self._receive_error}")
+        ws = self.ws
+        state = getattr(ws, "state", None)
+        close_code = getattr(ws, "close_code", None)
+        close_reason = getattr(ws, "close_reason", None)
+        close_rcvd = getattr(ws, "close_rcvd", None)
+        close_sent = getattr(ws, "close_sent", None)
+        transfer_exc = getattr(ws, "transfer_data_exc", None)
+        detail = (
+            f"state={state}, close_code={close_code}, close_reason={close_reason!r}, "
+            f"close_rcvd={close_rcvd!r}, close_sent={close_sent!r}, transfer_exc={transfer_exc!r}"
+        )
+        if self._lifecycle_audit_callback is not None:
+            self._lifecycle_audit_callback(
+                "grok_transport_disconnected_before_send",
+                op=op,
+                detail=detail,
+            )
+        raise GrokProtocolError(f"Grok transport not connected before {op} ({detail})")
+
+    async def send_audio(self, audio_data: bytes) -> None:
+        self._raise_if_disconnected("send_audio")
+        await super().send_audio(audio_data)
+
     async def send_tool_result(self, call_id: str, result: str, request_response: bool = True) -> None:
         """Return a custom function result, then ask Grok to speak.
 
         xAI's speech-to-speech contract is function_call_output followed by
         response.create. A bare tool result does not continue the turn.
         """
-        if not self.is_connected:
-            raise RuntimeError("Not connected to API")
+        self._raise_if_disconnected("send_tool_result")
         await self.ws.send(json.dumps({
             "type": "conversation.item.create",
             "item": {
@@ -354,16 +402,23 @@ class GrokLogicalProvider(XAIRealtimeProvider):
             await self.request_response("grok_tool_" + call_id)
 
     async def request_response(self, event_id):
-        if not self.is_connected:
-            raise RuntimeError("Not connected to API")
+        self._raise_if_disconnected("request_response")
         # Native continuation only: the same public protocol already delivered
         # to every model supplies task behavior and attribution requirements.
         await self.ws.send(json.dumps({"type": "response.create", "event_id": event_id}))
 
     async def configure_session(self, *, system_prompt, tools, vad_config=None,
                                 modality="audio", audio_format=None, **kwargs):
-        if modality != "audio" or audio_format != TELEPHONY_AUDIO_FORMAT:
-            raise GrokProtocolError("Grok logical adapter requires audio, PCMU mono 8 kHz")
+        if modality != "audio" or audio_format is None:
+            raise GrokProtocolError("Grok logical adapter requires audio format")
+        if audio_format == TELEPHONY_AUDIO_FORMAT:
+            expected_type, expected_rate = "audio/pcmu", None
+        elif audio_format.is_pcm16 and audio_format.sample_rate in {8000, 16000, 24000, 32000, 44100, 48000}:
+            expected_type, expected_rate = "audio/pcm", int(audio_format.sample_rate)
+            self.audio_format = XAIAudioFormat.PCM
+            self.sample_rate = expected_rate
+        else:
+            raise GrokProtocolError(f"Unsupported Grok audio format: {audio_format}")
         # xAI's turn_detection/voice/tools are top-level session fields, unlike
         # OpenAI's GA audio.input.turn_detection. No identity/policy changes.
         audio = self._build_audio_config()
@@ -387,8 +442,10 @@ class GrokLogicalProvider(XAIRealtimeProvider):
                     for direction in ("input", "output"):
                         audio = (raw.get("session") or {}).get("audio") or {}
                         fmt = (audio.get(direction) or {}).get("format") or {}
-                        if fmt.get("type") != "audio/pcmu":
-                            raise GrokProtocolError(f"Grok did not acknowledge PCMU {direction} audio")
+                        if fmt.get("type") != expected_type:
+                            raise GrokProtocolError(f"Grok did not acknowledge {expected_type} {direction} audio: {fmt}")
+                        if expected_rate is not None and fmt.get("rate") not in (None, expected_rate):
+                            raise GrokProtocolError(f"Grok returned unexpected {direction} sample rate: {fmt}")
                     return
                 self._deferred.append(normalize_grok_event(raw))
         except Exception:
@@ -418,6 +475,7 @@ class GrokLogicalProvider(XAIRealtimeProvider):
         if (not item_id or content_index != 0 or isinstance(audio_end_ms, bool)
                 or not isinstance(audio_end_ms, int) or audio_end_ms < 0):
             raise GrokProtocolError("invalid Grok item-relative truncate request")
+        self._raise_if_disconnected("truncate_item")
         await self.ws.send(json.dumps({"type": "conversation.item.truncate",
             "item_id": item_id, "content_index": content_index, "audio_end_ms": audio_end_ms}))
 
@@ -429,31 +487,81 @@ class LogicalTimeGrokAdapter(LogicalTimeOpenAIAdapter):
         super().__init__(*args, **kwargs)
         self.provider._lifecycle_audit_callback = self._audit
         self._grok_confirmed_truncates = set()
+        self._grok_unacked_truncates = set()
         self._grok_pending_truncate_at = {}
+        self._grok_wire_seq_at_truncate = {}
         self._grok_truncate_ack_timeout_ms = 10000
+        # Live wire probing confirmed xAI replies to valid truncates in 0.3-1.1s,
+        # but silently drops conversation.item.truncate (no ACK, no error) when
+        # audio_end_ms exceeds the item's server-VAD-truncated audio length.
+        # After 3.0s of media time WITH proven post-send wire traffic on a healthy
+        # WebSocket, release the pending barrier honestly without forging an ACK.
+        self._grok_unacked_over_len_grace_ms = 3000
+        self._grok_tick_wall_timeout_s = 120.0
 
     def connect(self, *args, **kwargs):
         # A new connection owns a fresh ledger. No reconnect/history replay is added.
         if self._connected:
             self.disconnect()
         self._grok_confirmed_truncates.clear()
+        self._grok_unacked_truncates.clear()
         self._grok_pending_truncate_at.clear()
+        self._grok_wire_seq_at_truncate.clear()
         self._pending_truncate_acks.clear()
         return super().connect(*args, **kwargs)
 
     async def _request_item_truncate(self, **request):
         key = (request["item_id"], request["content_index"], request["audio_end_ms"])
         state = ("confirmed" if key in self._grok_confirmed_truncates else
-                 "pending" if key in self._grok_pending_truncate_at else None)
+                 "pending" if key in self._grok_pending_truncate_at else
+                 "unacked_server_shorter" if key in self._grok_unacked_truncates else None)
         if state:
             self._audit("grok_duplicate_truncate_skipped", item_id=key[0],
                 content_index=key[1], audio_end_ms=key[2], prior_state=state,
                 new_wait_created=False)
             return
+        wire_seq_before = getattr(self.provider, "_wire_receive_sequence", 0)
         await super()._request_item_truncate(**request)
         self._grok_pending_truncate_at[key] = self._current_logical_time_ms
+        self._grok_wire_seq_at_truncate[key] = wire_seq_before
+
+    def _release_unacked_truncate_barrier(self, key, *, elapsed_ms, wire_delta):
+        self._grok_pending_truncate_at.pop(key, None)
+        self._grok_wire_seq_at_truncate.pop(key, None)
+        self._grok_unacked_truncates.add(key)
+        item_id, content_index, audio_end_ms = key
+        expected = self._pending_truncate_acks.get(item_id, [])
+        if audio_end_ms in expected:
+            expected.remove(audio_end_ms)
+            if not expected:
+                self._pending_truncate_acks.pop(item_id, None)
+        self._audit(
+            "grok_truncate_unacked_server_already_shorter",
+            item_id=item_id,
+            content_index=content_index,
+            audio_end_ms=audio_end_ms,
+            waited_logical_ms=elapsed_ms,
+            post_send_wire_frames=wire_delta,
+            server_history_alignment_verified=False,
+            forged_ack=False,
+            reason="xai_silent_drop_audio_end_ms_exceeds_server_item_duration",
+        )
 
     def _check_truncate_ack_timeout(self):
+        wire_seq_now = getattr(self.provider, "_wire_receive_sequence", 0)
+        transport_healthy = bool(
+            getattr(self.provider, "is_connected", False)
+            and getattr(self.provider, "_receive_error", None) is None
+        )
+        for key, started in list(self._grok_pending_truncate_at.items()):
+            elapsed_ms = self._current_logical_time_ms - started
+            wire_delta = wire_seq_now - self._grok_wire_seq_at_truncate.get(key, wire_seq_now)
+            if (transport_healthy and wire_delta > 0
+                    and elapsed_ms >= self._grok_unacked_over_len_grace_ms):
+                self._release_unacked_truncate_barrier(
+                    key, elapsed_ms=elapsed_ms, wire_delta=wire_delta
+                )
+
         expired = [{"item_id":key[0], "content_index":key[1], "audio_end_ms":key[2]}
             for key, started in self._grok_pending_truncate_at.items()
             if self._current_logical_time_ms - started >= self._grok_truncate_ack_timeout_ms]
@@ -462,6 +570,23 @@ class LogicalTimeGrokAdapter(LogicalTimeOpenAIAdapter):
                 timeout_logical_ms=self._grok_truncate_ack_timeout_ms,
                 server_history_alignment_verified=False, technical_error=True)
             raise GrokProtocolError("Grok truncate acknowledgement timed out after 10s of media time")
+
+    def run_tick(self, user_audio: bytes, tick_number=None):
+        # Match GeminiLogicalAdapter wall-clock transport timeout (120s) so
+        # transient 25-45s international proxy TCP stalls do not abort a live
+        # WebSocket session; logical media time and scoring are unchanged.
+        orig = self._bg_loop.run_coroutine
+        min_timeout = self._grok_tick_wall_timeout_s
+
+        def _run_with_aligned_timeout(coro, timeout=None):
+            eff = min_timeout if timeout is None else max(float(timeout), min_timeout)
+            return orig(coro, timeout=eff)
+
+        self._bg_loop.run_coroutine = _run_with_aligned_timeout
+        try:
+            return super().run_tick(user_audio=user_audio, tick_number=tick_number)
+        finally:
+            self._bg_loop.run_coroutine = orig
 
     async def _execute_tick(self, *args, **kwargs):
         await super()._execute_tick(*args, **kwargs)
@@ -491,6 +616,7 @@ class LogicalTimeGrokAdapter(LogicalTimeOpenAIAdapter):
             if key in self._grok_pending_truncate_at:
                 self._record_truncate_ack(item_id=event.item_id, audio_end_ms=event.audio_end_ms)
                 self._grok_pending_truncate_at.pop(key)
+                self._grok_wire_seq_at_truncate.pop(key, None)
                 self._grok_confirmed_truncates.add(key)
                 self._audit("grok_truncate_target_confirmed", item_id=key[0],
                     content_index=key[1], audio_end_ms=key[2])
@@ -528,16 +654,21 @@ def make_grok_logical_adapter(*, realtime_url, realtime_key, model,
     """Factory without monkey-patching the GPT runner or shared tau2 modules."""
     if model not in {"grok-voice-3.0", "grok-voice-2.0", "grok-voice-think-fast-2.0"}:
         raise GrokProtocolError("Grok requires an explicit supported version, not a floating alias")
-    if audio_format != TELEPHONY_AUDIO_FORMAT:
-        raise GrokProtocolError("Grok track requires the unchanged PCMU telephony format")
+    if audio_format is None:
+        audio_format = AudioFormat(encoding=AudioEncoding.PCM_S16LE, sample_rate=24000)
+    if audio_format != TELEPHONY_AUDIO_FORMAT and not (
+        audio_format.is_pcm16 and audio_format.sample_rate in {8000, 16000, 24000, 32000, 44100, 48000}
+    ):
+        raise GrokProtocolError(f"Unsupported Grok audio format: {audio_format}")
     provider = GrokLogicalProvider(realtime_url=realtime_url, realtime_key=realtime_key,
-                                   model=model, bridge=bridge)
+                                   model=model, bridge=bridge, audio_format=audio_format)
     adapter = LogicalTimeGrokAdapter(tick_duration_ms=tick_duration_ms,
         send_audio_instant=False, provider=provider, audio_format=audio_format)
     adapter.model = model
     adapter._owns_provider = True
+    codec_label = "audio/pcm" if audio_format.is_pcm16 else "audio/pcmu"
     adapter._audit("grok_provider_facade_installed", model=model, voice="eve",
-        audio_codec="audio/pcmu", sample_rate=8000,
+        audio_codec=codec_label, sample_rate=int(audio_format.sample_rate),
         interruption_strategy="shared_played_prefix_ledger_server_vad",
         enrollment_strategy="spoken_instructions_native_server_vad",
         continuation_strategy="shared_acknowledged_output_epoch_scheduler",

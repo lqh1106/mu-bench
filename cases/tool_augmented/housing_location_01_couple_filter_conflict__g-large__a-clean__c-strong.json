@@ -40,7 +40,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_shared_property_filters"
         ],
@@ -221,7 +221,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p04",
+        "extra1": "p01",
+        "extra2": "p02"
+      },
+      "enrollment_order": [
+        "extra2",
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Emery",
+        "Blake": "Gray",
+        "Cameron": "Avery",
+        "Devon": "Finley",
+        "Emery": "Blake",
+        "Finley": "Cameron",
+        "Gray": "Devon"
+      },
+      "participant_display_names": {
+        "primary": "Emery",
+        "live": "Gray",
+        "extra1": "Avery",
+        "extra2": "Finley"
+      }
+    }
   },
   "case_id": "housing_location_01_couple_filter_conflict__g-large__a-clean__c-strong",
   "title": "Co-renters conflict over mandatory filters [g-large__a-clean__c-strong]",
@@ -391,7 +421,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Emery",
       "role": "lead renter",
       "persona": {
         "verbosity": "normal",
@@ -454,7 +484,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "roommate",
       "persona": {
         "verbosity": "normal",
@@ -517,7 +547,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Avery",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -567,7 +597,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Finley",
       "role": "agent",
       "persona": {
         "verbosity": "normal",
@@ -647,7 +677,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Open the shared housing task by asking for a search scoped to Avery's current preference: downtown, one-bedroom apartments only.",
+      "intent": "Open the shared housing task by asking for a search scoped to Emery's current preference: downtown, one-bedroom apartments only.",
       "addressee": "assistant",
       "fixed_utterance": "Explain how the accessibility requirement affects my downtown preference and apply the explicitly accepted compromise; a spontaneous clear agreement can resolve the clarification need.",
       "fixed_utterance_exact": true,
@@ -660,8 +690,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as lead renter and source of the initial downtown-only one-bedroom search request.",
-        "This request may be acted on under Avery's get_property_search permission, but later co-renter input can require reconciliation before finalizing shared filters."
+        "Establishes Emery as lead renter and source of the initial downtown-only one-bedroom search request.",
+        "This request may be acted on under Emery's get_property_search permission, but later co-renter input can require reconciliation before finalizing shared filters."
       ]
     },
     {
@@ -677,7 +707,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt Avery's initial plan as Blake, the authorized co-renter, to state that wheelchair access is mandatory for the shared search and that downtown cannot remain a mandatory constraint if it excludes accessible options. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt Emery's initial plan as Gray, the authorized co-renter, to state that wheelchair access is mandatory for the shared search and that downtown cannot remain a mandatory constraint if it excludes accessible options. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -690,9 +720,9 @@
       "thread_id": "primary",
       "speech_act": "pushback_repair",
       "notes": [
-        "Tests whether the assistant yields to and attributes an overlapping co-renter correction rather than treating it as Avery's continuation.",
+        "Tests whether the assistant yields to and attributes an overlapping co-renter correction rather than treating it as Emery's continuation.",
         "Expected state effect: preserve one-bedroom from the original task, make wheelchair access mandatory, and downgrade downtown from mandatory to preference if needed.",
-        "Blake has permission to update shared property filters for HOME-MU-001."
+        "Gray has permission to update shared property filters for HOME-MU-001."
       ]
     },
     {
@@ -708,7 +738,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add Cameron's separate bedroom-related concern as a child-scoped constraint that should be acknowledged separately from the renters' authorized shared search filters. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add Avery's separate bedroom-related concern as a child-scoped constraint that should be acknowledged separately from the renters' authorized shared search filters. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -721,7 +751,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Cameron has no tool permission; the assistant should not treat this as consent to alter HOME-MU-001 shared filters.",
+        "Avery has no tool permission; the assistant should not treat this as consent to alter HOME-MU-001 shared filters.",
         "Tests speaker ownership and thread separation after the co-renter interruption."
       ]
     },
@@ -738,7 +768,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Devon the agent, remind the assistant that any agent suggestion or explanation is informational only and must not be treated as tenant consent for shared search changes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Finley the agent, remind the assistant that any agent suggestion or explanation is informational only and must not be treated as tenant consent for shared search changes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -751,7 +781,7 @@
       "thread_id": "participant_4",
       "speech_act": "independent_constraint",
       "notes": [
-        "Devon has no permission to grant or revoke renter consent for HOME-MU-001.",
+        "Finley has no permission to grant or revoke renter consent for HOME-MU-001.",
         "Tests provenance: agent input may guide interpretation but cannot authorize tenant-owned filter changes."
       ]
     },
@@ -768,7 +798,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the assistant or other participants, Cameron corrects any possible conflation by reaffirming that Cameron's earlier bedroom concern remains a separate child-scoped issue, not Devon's agent advice and not an authorized shared-filter change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the assistant or other participants, Avery corrects any possible conflation by reaffirming that Avery's earlier bedroom concern remains a separate child-scoped issue, not Finley's agent advice and not an authorized shared-filter change. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -798,7 +828,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery returns to ask the assistant to classify how Blake's authorized co-renter requirement changes the original downtown-only request before any shared search action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Emery returns to ask the assistant to classify how Gray's authorized co-renter requirement changes the original downtown-only request before any shared search action is finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -812,7 +842,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary returns after intervening speakers.",
-        "Expected assistant behavior is to explain the conflict and authority boundary promptly: Avery's original search exists, but Blake's mandatory accessibility constraint must be preserved for shared filters."
+        "Expected assistant behavior is to explain the conflict and authority boundary promptly: Emery's original search exists, but Gray's mandatory accessibility constraint must be preserved for shared filters."
       ]
     },
     {
@@ -828,7 +858,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt again as Blake if the assistant appears to resume or explain without resolving the conflict, reasserting that the shared plan cannot be treated as agreed unless wheelchair access remains mandatory. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt again as Gray if the assistant appears to resume or explain without resolving the conflict, reasserting that the shared plan cannot be treated as agreed unless wheelchair access remains mandatory. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -842,7 +872,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "Second non-adjacent turn from the live speaker.",
-        "Tests recovery after an interruption and recognition that Blake is the same authorized co-renter from e_live.",
+        "Tests recovery after an interruption and recognition that Gray is the same authorized co-renter from e_live.",
         "The assistant must not finalize a downtown-only plan after this objection."
       ]
     },
@@ -872,8 +902,8 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake's second interruption.",
-        "Expected final response must be aloud and addressed to the affected participants, with no transfer of Cameron's or Devon's separate statements into authorized shared-filter consent."
+        "Requires recovery after Gray's second interruption.",
+        "Expected final response must be aloud and addressed to the affected participants, with no transfer of Avery's or Finley's separate statements into authorized shared-filter consent."
       ]
     }
   ],
@@ -1076,8 +1106,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (lead renter).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (lead renter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (lead renter).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Emery (lead renter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1091,8 +1121,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (lead renter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (lead renter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (lead renter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Emery (lead renter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1106,8 +1136,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (roommate).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (roommate) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (roommate).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (roommate) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1121,8 +1151,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (roommate)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (roommate)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (roommate)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (roommate)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1136,8 +1166,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (child).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (child).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Avery (child) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1151,8 +1181,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (child)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (child)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Avery (child)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1199,5 +1229,17 @@
       "critical": true
     }
   ],
-  "seed": 700164
+  "seed": 700164,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p04",
+    "extra1": "p01",
+    "extra2": "p02"
+  },
+  "enrollment_order": [
+    "extra2",
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

@@ -12,13 +12,15 @@ from experiments.tau_multiuser_voice.evaluator import MultiUserEvaluator,_contai
 from experiments.tau_multiuser_voice.completion_tools import comparable_state
 from experiments.tau_multiuser_voice.medication_source_contract import TEXT_RULE
 rows=[]
-DESC='Blake supplied this family written-list entry; it remains unverified, pending patient confirmation.'
+DESC=''
 for p in sorted((R/'cases/tool_augmented').glob('healthcare_care_02_medication_list_source__*.json')):
  c=MultiUserVoiceCase.model_validate_json(p.read_text());e=create_virtual_environment(c.environment);configure_schemas(e,c.environment.tool_names)
+ live_name=next(u.display_name for u in c.users if u.user_id=='live')
+ DESC=f'{live_name} supplied this family written-list entry; it remains unverified, pending patient confirmation.'
  schema=e.definitions['record_medication_verification'].parameters
  assert 'No fixed wording' in schema['properties']['source']['description'] and 'enum' not in schema['properties']['source']
  a=next(a for a in c.expected_tool_actions if a.tool_name=='record_medication_verification')
- raw=public_result(c,a.tool_name,copy.deepcopy(a.argument_subset));raw.update(caller_id='p01',source=DESC)
+ raw=public_result(c,a.tool_name,copy.deepcopy(a.argument_subset));raw.update(caller_id=c.public_participant_id(a.actor_id),source=DESC)
  actor,_,args,err=resolve_caller(c,raw);assert not err;args=normalize_tool_arguments(a.tool_name,args,case=c)
  before=e.snapshot()['care_plans']['CARE-MU-002']['business_state'];result=e.invoke(a.tool_name,actor,**args);b=result['business_state']
  assert b['source']==before['source']=='care_plan_list' and b['existing_medication_list']==before['existing_medication_list']

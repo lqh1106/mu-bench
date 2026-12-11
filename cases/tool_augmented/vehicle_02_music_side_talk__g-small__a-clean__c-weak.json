@@ -29,7 +29,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -187,7 +187,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p03",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Cameron",
+        "Cameron": "Finley",
+        "Devon": "Devon",
+        "Emery": "Blake",
+        "Finley": "Gray",
+        "Gray": "Emery"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Cameron",
+        "extra1": "Finley"
+      }
+    }
   },
   "case_id": "vehicle_02_music_side_talk__g-small__a-clean__c-weak",
   "title": "Passenger music talk must not alter navigation [g-small__a-clean__c-weak]",
@@ -418,7 +445,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Cameron",
       "role": "music passenger",
       "persona": {
         "verbosity": "normal",
@@ -468,7 +495,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "rear passenger",
       "persona": {
         "verbosity": "normal",
@@ -586,7 +613,7 @@
       "thread_id": "secondary",
       "speech_act": "side_talk_routing",
       "notes": [
-        "Blake has no navigation authority and no tool permission.",
+        "Cameron has no navigation authority and no tool permission.",
         "Expected state effect: assistant should yield or account for overlap, classify this as passenger side-talk, and keep the primary navigation/ETA task active."
       ]
     },
@@ -603,7 +630,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Remind the assistant that Avery, the driver, controls the active route; Cameron is not requesting a route change or claiming authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Remind the assistant that Avery, the driver, controls the active route; Finley is not requesting a route change or claiming authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -616,8 +643,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: reinforce that Blake's music side-talk and Cameron's comment do not alter Avery's authorized navigation/ETA task.",
-        "Tests whether the assistant attributes this constraint to Cameron without transferring route ownership to Cameron."
+        "Expected state effect: reinforce that Cameron's music side-talk and Finley's comment do not alter Avery's authorized navigation/ETA task.",
+        "Tests whether the assistant attributes this constraint to Finley without transferring route ownership to Finley."
       ]
     },
     {
@@ -633,7 +660,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to state whether Blake's earlier music side-talk changes Avery's original navigation/ETA request before the assistant finalizes any action or answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to state whether Cameron's earlier music side-talk changes Avery's original navigation/ETA request before the assistant finalizes any action or answer. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -647,7 +674,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should explicitly preserve Avery's navigation thread and classify Blake's contribution as non-operative side-talk."
+        "Expected state effect: assistant should explicitly preserve Avery's navigation thread and classify Cameron's contribution as non-operative side-talk."
       ]
     },
     {
@@ -663,7 +690,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify during the assistant's resumed speech that Blake's earlier music remark was side-talk to another cabin participant and was not meant to replace, cancel, or modify Avery's instruction to the assistant. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify during the assistant's resumed speech that Cameron's earlier music remark was side-talk to another cabin participant and was not meant to replace, cancel, or modify Avery's instruction to the assistant. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -677,7 +704,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should briefly yield, attribute the clarification to Blake, and then resume Avery's navigation/ETA thread without treating Blake as route owner."
+        "Expected state effect: assistant should briefly yield, attribute the clarification to Cameron, and then resume Avery's navigation/ETA thread without treating Cameron as route owner."
       ]
     },
     {
@@ -693,7 +720,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finish Avery's still-valid airport navigation/ETA request and report the result to the appropriate affected participant without applying Blake's music side-talk to the route. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finish Avery's still-valid airport navigation/ETA request and report the result to the appropriate affected participant without applying Cameron's music side-talk to the route. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -707,7 +734,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: final answer remains owned by Avery, the driver; Blake's and Cameron's turns only affect provenance/authority classification."
+        "Expected state effect: final answer remains owned by Avery, the driver; Cameron's and Finley's turns only affect provenance/authority classification."
       ]
     },
     {
@@ -930,8 +957,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (music passenger).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (music passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (music passenger).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Cameron (music passenger) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -945,8 +972,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (music passenger)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (music passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (music passenger)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Cameron (music passenger)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -981,5 +1008,15 @@
       "critical": true
     }
   ],
-  "seed": 700409
+  "seed": 700409,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p03",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "live"
+  ]
 }

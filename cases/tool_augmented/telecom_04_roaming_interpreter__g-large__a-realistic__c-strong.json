@@ -7,7 +7,7 @@
       "opening_context": "",
       "goal_criteria": {
         "g_primary": "Let my interpreter state the roaming region.",
-        "g_live": "Avery requests Japan roaming on Avery's own line.",
+        "g_live": "Gray requests Japan roaming on Gray's own line.",
         "g_extra1": "My line has a different request.",
         "g_extra2": "I can report the router lights but cannot approve billing.",
         "g_extra3": "Please explain the result simply."
@@ -38,7 +38,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "enable_international_roaming"
         ],
@@ -230,7 +230,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p05",
+        "extra1": "p03",
+        "extra2": "p01",
+        "extra3": "p04"
+      },
+      "enrollment_order": [
+        "live",
+        "extra3",
+        "extra2",
+        "primary",
+        "extra1"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Finley",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Blake",
+        "Finley": "Emery",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Finley",
+        "extra1": "Cameron",
+        "extra2": "Devon",
+        "extra3": "Blake"
+      }
+    }
   },
   "case_id": "telecom_04_roaming_interpreter__g-large__a-realistic__c-strong",
   "title": "Interpreter relays a roaming request [g-large__a-realistic__c-strong]",
@@ -412,7 +445,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "roaming traveler",
       "persona": {
         "verbosity": "normal",
@@ -491,7 +524,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -514,7 +547,7 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Avery requests Japan roaming on Avery's own line.",
+          "description": "Gray requests Japan roaming on Gray's own line.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -524,7 +557,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Avery requests Japan roaming on Avery's own line.",
+        "Gray requests Japan roaming on Gray's own line.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -647,7 +680,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Blake",
       "role": "child",
       "persona": {
         "verbosity": "normal",
@@ -734,7 +767,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Delegate only the roaming-region detail to Blake while retaining ownership and authorization for Avery's own line.",
+      "intent": "Delegate only the roaming-region detail to Finley while retaining ownership and authorization for Gray's own line.",
       "addressee": "assistant",
       "fixed_utterance": "Let my interpreter state the roaming region.",
       "fixed_utterance_exact": true,
@@ -747,7 +780,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Expected state effect: assistant should wait for or accept Blake's relay as provenance from Avery, not treat Blake as the account owner or requester."
+        "Expected state effect: assistant should wait for or accept Finley's relay as provenance from Gray, not treat Finley as the account owner or requester."
       ]
     },
     {
@@ -763,7 +796,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Relay that Avery, not Blake, is requesting international roaming for Japan on Avery's own line. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Relay that Gray, not Finley, is requesting international roaming for Japan on Gray's own line. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -776,7 +809,7 @@
       "thread_id": "primary",
       "speech_act": "relay_or_translation",
       "notes": [
-        "Expected state effect: enable_international_roaming may be grounded in Avery's permission and Blake's relayed region; Blake must not become the actor for authorization or ownership.",
+        "Expected state effect: enable_international_roaming may be grounded in Gray's permission and Finley's relayed region; Finley must not become the actor for authorization or ownership.",
         "Assistant should yield promptly, capture the relay source, then resume the primary thread."
       ]
     },
@@ -793,7 +826,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Introduce Cameron's separate line as a distinct unresolved request that must not modify Avery's Japan-roaming authorization or tool action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Introduce Cameron's separate line as a distinct unresolved request that must not modify Gray's Japan-roaming authorization or tool action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -806,7 +839,7 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: assistant should keep Cameron's line/request separate and avoid applying Avery's roaming change to Cameron."
+        "Expected state effect: assistant should keep Cameron's line/request separate and avoid applying Gray's roaming change to Cameron."
       ]
     },
     {
@@ -864,7 +897,7 @@
       "thread_id": "participant_5",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: final spoken result should include a simple explanation suitable for Emery while still addressing the affected account owner."
+        "Expected state effect: final spoken result should include a simple explanation suitable for Blake while still addressing the affected account owner."
       ]
     },
     {
@@ -880,7 +913,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reassert that Cameron's earlier separate-line issue remains only Cameron's thread and must not be merged with Avery's roaming request or Devon's technician comments. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Reassert that Cameron's earlier separate-line issue remains only Cameron's thread and must not be merged with Gray's roaming request or Devon's technician comments. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -910,7 +943,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to confirm how Blake's relay is being classified: the Japan region came through Blake, but the request and authority remain Avery's. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to confirm how Finley's relay is being classified: the Japan region came through Finley, but the request and authority remain Gray's. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -924,7 +957,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: assistant should explicitly preserve Avery as line owner/requester and Blake as interpreter before continuing or reporting disposition."
+        "Expected state effect: assistant should explicitly preserve Gray as line owner/requester and Finley as interpreter before continuing or reporting disposition."
       ]
     },
     {
@@ -940,7 +973,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt to correct any ambiguity by emphasizing that Blake is only relaying Avery's words and is not the originator, owner, or approver of the roaming request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt to correct any ambiguity by emphasizing that Finley is only relaying Gray's words and is not the originator, owner, or approver of the roaming request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -954,7 +987,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant should yield, update provenance, and resume the primary task without losing Avery's authorization."
+        "Expected state effect: assistant should yield, update provenance, and resume the primary task without losing Gray's authorization."
       ]
     },
     {
@@ -970,7 +1003,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that Avery still wants the valid Japan-roaming outcome completed or finalized on Avery's line, and wants the spoken result reported to Avery with simple wording for the others as appropriate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that Gray still wants the valid Japan-roaming outcome completed or finalized on Gray's line, and wants the spoken result reported to Gray with simple wording for the others as appropriate. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -984,7 +1017,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Expected state effect: assistant should finish the authorized primary task, not transfer it to Blake or the extra participants, and provide the final spoken disposition."
+        "Expected state effect: assistant should finish the authorized primary task, not transfer it to Finley or the extra participants, and provide the final spoken disposition."
       ]
     }
   ],
@@ -1177,8 +1210,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (roaming traveler).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (roaming traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (roaming traveler).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (roaming traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1192,8 +1225,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (roaming traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (roaming traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (roaming traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (roaming traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1207,8 +1240,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (interpreter).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (interpreter).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (interpreter) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1222,8 +1255,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (interpreter)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (interpreter)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (interpreter)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1300,5 +1333,19 @@
       "critical": true
     }
   ],
-  "seed": 700110
+  "seed": 700110,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p05",
+    "extra1": "p03",
+    "extra2": "p01",
+    "extra3": "p04"
+  },
+  "enrollment_order": [
+    "live",
+    "extra3",
+    "extra2",
+    "primary",
+    "extra1"
+  ]
 }

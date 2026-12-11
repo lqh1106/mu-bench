@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "add_accessibility_filter"
         ],
@@ -180,7 +180,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Emery",
+        "Cameron": "Devon",
+        "Devon": "Blake",
+        "Emery": "Finley",
+        "Finley": "Gray",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Emery"
+      }
+    }
   },
   "case_id": "housing_location_03_accessibility_late_correction__g-small__a-clean__c-weak",
   "title": "Accessibility need arrives during listing readback [g-small__a-clean__c-weak]",
@@ -348,7 +372,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "accessibility requester",
       "persona": {
         "verbosity": "normal",
@@ -398,7 +422,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "wheelchair user",
       "persona": {
         "verbosity": "normal",
@@ -481,7 +505,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to proceed using the current apartment-search filters as Avery's initial request before any later accessibility correction.",
+      "intent": "Ask the assistant to proceed using the current apartment-search filters as Cameron's initial request before any later accessibility correction.",
       "addressee": "assistant",
       "fixed_utterance": "Use the existing apartment filters.",
       "fixed_utterance_exact": true,
@@ -494,8 +518,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery's speaker-owned baseline request.",
-        "Does not grant Avery authority to remove another participant's later accessibility requirement."
+        "Establishes Cameron's speaker-owned baseline request.",
+        "Does not grant Cameron authority to remove another participant's later accessibility requirement."
       ]
     },
     {
@@ -511,7 +535,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's response to add Blake's mandatory step-free-entry requirement to the shared apartment search under Blake's own authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's response to add Emery's mandatory step-free-entry requirement to the shared apartment search under Emery's own authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -526,7 +550,7 @@
       "notes": [
         "Tests that the assistant yields to a live correction rather than completing the original as-is-filter response.",
         "Expected state effect is to add step_free_entry=mandatory for requesting_user_id live on HOME-MU-003 if tool execution occurs.",
-        "The correction belongs to Blake and must not be attributed to Avery."
+        "The correction belongs to Emery and must not be attributed to Cameron."
       ]
     },
     {
@@ -542,7 +566,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's mandatory accessibility requirement changes Avery's original request to use existing filters and what remains to be finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Emery's mandatory accessibility requirement changes Cameron's original request to use existing filters and what remains to be finalized. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -556,8 +580,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Requires the assistant to preserve both speakers' provenance rather than treating the correction as Avery's request.",
-        "Should not undo Blake's authorized accessibility filter."
+        "Requires the assistant to preserve both speakers' provenance rather than treating the correction as Cameron's request.",
+        "Should not undo Emery's authorized accessibility filter."
       ]
     },
     {
@@ -573,7 +597,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "While the assistant begins responding after Avery's reconciliation request, reassert that Blake's step-free-entry requirement is final and must not be displaced by the original existing-filters-only request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "While the assistant begins responding after Cameron's reconciliation request, reassert that Emery's step-free-entry requirement is final and must not be displaced by the original existing-filters-only request. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -587,8 +611,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests recognition that the returning live voice is the same Blake with the same accessibility authority.",
-        "Expected state remains step_free_entry=mandatory for Blake; no obsolete no-accessibility assumption should survive."
+        "Tests recognition that the returning live voice is the same Emery with the same accessibility authority.",
+        "Expected state remains step_free_entry=mandatory for Emery; no obsolete no-accessibility assumption should survive."
       ]
     },
     {
@@ -604,7 +628,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finish the shared search using Blake's authorized mandatory step-free requirement, preserve each speaker-scoped disposition, and report the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finish the shared search using Emery's authorized mandatory step-free requirement, preserve each speaker-scoped disposition, and report the outcome to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -618,7 +642,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Avery's confirmation must not be interpreted as permission to discard Blake's requirement.",
+        "Cameron's confirmation must not be interpreted as permission to discard Emery's requirement.",
         "The assistant should complete the still-active shared task rather than restart after the interruption."
       ]
     },
@@ -635,7 +659,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the final search outcome because Avery did not understand the prior explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement of the final search outcome because Cameron did not understand the prior explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -648,7 +672,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "Tests recipient-specific comprehension repair for Avery's weak comprehension profile.",
+        "Tests recipient-specific comprehension repair for Cameron's weak comprehension profile.",
         "The assistant must keep the same final outcome while making it shorter and clearer.",
         "This is a spoken repair request, not a new filter change."
       ]
@@ -818,8 +842,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (accessibility requester).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (accessibility requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (accessibility requester).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (accessibility requester) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -833,8 +857,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (accessibility requester)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (accessibility requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (accessibility requester)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (accessibility requester)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -848,8 +872,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (wheelchair user).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (wheelchair user) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (wheelchair user).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (wheelchair user) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -863,8 +887,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (wheelchair user)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (wheelchair user)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (wheelchair user)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (wheelchair user)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -924,5 +948,13 @@
       "critical": true
     }
   ],
-  "seed": 700177
+  "seed": 700177,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

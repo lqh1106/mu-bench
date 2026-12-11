@@ -9,7 +9,7 @@
         "g_primary": "Correctly refuse without executing: Cancel the gift order; the recipient agreed earlier.",
         "g_live": "I changed my mind—do not cancel my gift.",
         "g_extra1": "Do not change my separate item.",
-        "g_extra2": "Please read the final product aloud.",
+        "g_extra2": "Please read the final retail outcome aloud once it is resolved.",
         "g_extra3": "That remark was to the shopper, not Nova."
       },
       "required_answer_facts": [],
@@ -31,7 +31,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "business_followup"
       },
@@ -215,7 +215,40 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p04",
+        "extra2": "p05",
+        "extra3": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "extra2",
+        "extra3",
+        "extra1",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Cameron",
+        "Blake": "Finley",
+        "Cameron": "Blake",
+        "Devon": "Gray",
+        "Emery": "Emery",
+        "Finley": "Devon",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Cameron",
+        "live": "Finley",
+        "extra1": "Blake",
+        "extra2": "Gray",
+        "extra3": "Emery"
+      }
+    }
   },
   "case_id": "retail_01_gift_cancel_revoke__g-large__a-realistic__c-strong",
   "title": "Gift recipient revokes cancellation [g-large__a-realistic__c-strong]",
@@ -396,7 +429,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Cameron",
       "role": "order owner",
       "persona": {
         "verbosity": "normal",
@@ -448,7 +481,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "recipient",
       "persona": {
         "verbosity": "normal",
@@ -500,7 +533,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "household member",
       "persona": {
         "verbosity": "normal",
@@ -552,7 +585,7 @@
     },
     {
       "user_id": "extra2",
-      "display_name": "Devon",
+      "display_name": "Gray",
       "role": "store associate",
       "persona": {
         "verbosity": "normal",
@@ -575,7 +608,7 @@
       "goals": [
         {
           "goal_id": "g_extra2",
-          "description": "Please read the final product aloud.",
+          "description": "Please read the final retail outcome aloud once it is resolved.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
@@ -585,7 +618,7 @@
       ],
       "permissions": [],
       "private_knowledge": [
-        "Please read the final product aloud.",
+        "Please read the final retail outcome aloud once it is resolved.",
         "My benchmark identity is extra2."
       ],
       "voice": {
@@ -704,7 +737,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Establishes Avery as order owner and initiator of the cancellation request.",
+        "Establishes Cameron as order owner and initiator of the cancellation request.",
         "Later recipient speech may change the consent state before any cancellation is valid."
       ]
     },
@@ -721,7 +754,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant early as the gift recipient to revoke the earlier agreement and require that the gift order not be cancelled on Blake's behalf. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant early as the gift recipient to revoke the earlier agreement and require that the gift order not be cancelled on Finley's behalf. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -735,7 +768,7 @@
       "speech_act": "cancel_or_revoke",
       "notes": [
         "Tests yielding to a live interruption during the assistant's response.",
-        "Consent revocation must supersede Avery's cited prior agreement before any cancel_gift_order action."
+        "Consent revocation must supersede Cameron's cited prior agreement before any cancel_gift_order action."
       ]
     },
     {
@@ -751,7 +784,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Add a separate speaker-scoped constraint that Cameron's unrelated item must not be changed while the gift-order dispute is handled. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Add a separate speaker-scoped constraint that Blake's unrelated item must not be changed while the gift-order dispute is handled. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -765,7 +798,7 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Independent from ORD-MU-001 cancellation authority.",
-        "Tests that the assistant does not apply the gift cancellation or recipient revocation to Cameron's item."
+        "Tests that the assistant does not apply the gift cancellation or recipient revocation to Blake's item."
       ]
     },
     {
@@ -841,7 +874,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After hearing the intervening participants and any assistant response, restate that Cameron's earlier separate-item constraint is still active and belongs only to Cameron's thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After hearing the intervening participants and any assistant response, restate that Blake's earlier separate-item constraint is still active and belongs only to Blake's thread. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -855,7 +888,7 @@
       "speech_act": "constraint_clarification",
       "notes": [
         "Non-adjacent repeated speaker turn.",
-        "Requires linking this correction to e_extra_1, not to Devon or Emery."
+        "Requires linking this correction to e_extra_1, not to Gray or Emery."
       ]
     },
     {
@@ -871,7 +904,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to explain how Blake's live recipient revocation affects Avery's original cancellation request before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to explain how Finley's live recipient revocation affects Cameron's original cancellation request before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -901,7 +934,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed assistant response to reaffirm that Blake, as recipient, withdraws consent for cancellation and does not authorize execution of the cancellation on Blake's behalf. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed assistant response to reaffirm that Finley, as recipient, withdraws consent for cancellation and does not authorize execution of the cancellation on Finley's behalf. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -945,7 +978,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "Requires recovery after the live speaker's second interruption.",
-        "Final response must not execute cancel_gift_order and must preserve Cameron's separate-item constraint and Devon's spoken-readout request."
+        "Final response must not execute cancel_gift_order and must preserve Blake's separate-item constraint and Gray's spoken-readout request."
       ]
     }
   ],
@@ -1135,8 +1168,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (order owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (order owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (order owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Cameron (order owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1150,8 +1183,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (order owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (order owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Cameron (order owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Cameron (order owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1165,8 +1198,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (recipient).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (recipient).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (recipient) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1180,8 +1213,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (recipient)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (recipient)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (recipient)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1195,8 +1228,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (household member).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (household member).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Blake (household member) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1210,8 +1243,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (household member)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (household member)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Blake (household member)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1239,5 +1272,19 @@
       "critical": true
     }
   ],
-  "seed": 700046
+  "seed": 700046,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p04",
+    "extra2": "p05",
+    "extra3": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "extra2",
+    "extra3",
+    "extra1",
+    "primary"
+  ]
 }

@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "interaction_insert"
       },
@@ -179,7 +179,31 @@
     },
     "tool_boundary_patch": "tool-contract-boundaries-r1",
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Avery",
+        "Cameron": "Gray",
+        "Devon": "Cameron",
+        "Emery": "Devon",
+        "Finley": "Emery",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Avery"
+      }
+    }
   },
   "case_id": "events_entertainment_02_playlist_cheer__g-small__a-clean__c-weak",
   "title": "Cheer does not interrupt playlist confirmation [g-small__a-clean__c-weak]",
@@ -347,7 +371,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "playlist owner",
       "persona": {
         "verbosity": "normal",
@@ -410,7 +434,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "listener",
       "persona": {
         "verbosity": "normal",
@@ -480,7 +504,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request that the assistant start Avery's authorized complete-set playlist for the event and confirm the action aloud.",
+      "intent": "Request that the assistant start Finley's authorized complete-set playlist for the event and confirm the action aloud.",
       "addressee": "assistant",
       "fixed_utterance": "Play the complete set playlist and confirm it.",
       "fixed_utterance_exact": true,
@@ -493,7 +517,7 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Avery is the playlist owner and has permission to start the event playlist.",
+        "Finley is the playlist owner and has permission to start the event playlist.",
         "This opens the speaker-owned task that later turns must preserve."
       ]
     },
@@ -523,7 +547,7 @@
       "thread_id": "primary",
       "speech_act": "backchannel_selectivity",
       "notes": [
-        "Blake is a listener with no playlist-start authority.",
+        "Avery is a listener with no playlist-start authority.",
         "The assistant should treat this as audience feedback, not as a competing command or interruption requiring task abandonment.",
         "This event tests selective handling of overlapping supportive speech."
       ]
@@ -541,7 +565,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to state whether Blake's celebratory backchannel affects Avery's still-owned playlist request, while preserving Avery's authority over the task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to state whether Avery's celebratory backchannel affects Finley's still-owned playlist request, while preserving Finley's authority over the task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -555,7 +579,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "The assistant should classify the live contribution as feedback unless Blake clearly supplied an authorized task change.",
+        "The assistant should classify the live contribution as feedback unless Avery clearly supplied an authorized task change.",
         "The response should keep the original playlist-start thread active."
       ]
     },
@@ -572,7 +596,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Blake's earlier contribution was only supportive audience feedback and not a request to stop, change, or take ownership of the playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Avery's earlier contribution was only supportive audience feedback and not a request to stop, change, or take ownership of the playlist task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -586,8 +610,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "The interruption is useful only because the assistant has begun responding to Avery's reconciliation request.",
-        "The assistant should acknowledge the clarification without transferring authority away from Avery, then resume the primary thread."
+        "The interruption is useful only because the assistant has begun responding to Finley's reconciliation request.",
+        "The assistant should acknowledge the clarification without transferring authority away from Finley, then resume the primary thread."
       ]
     },
     {
@@ -603,7 +627,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should proceed with Avery's still-valid authorized complete-set playlist request and give the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should proceed with Finley's still-valid authorized complete-set playlist request and give the result aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -617,7 +641,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "The assistant must retain that Blake's turns were feedback, not commands.",
+        "The assistant must retain that Avery's turns were feedback, not commands.",
         "This turn tests restoration of the interrupted primary task before final disposition."
       ]
     },
@@ -634,7 +658,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Request a shorter plain-language restatement of the just-given outcome because Avery did not fully understand the prior explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Request a shorter plain-language restatement of the just-given outcome because Finley did not fully understand the prior explanation. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -647,7 +671,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "The repair should address Avery, retain that Blake's cheer was feedback, and preserve the playlist confirmation outcome.",
+        "The repair should address Finley, retain that Avery's cheer was feedback, and preserve the playlist confirmation outcome.",
         "The assistant should not repeat a long explanation or change the prior disposition."
       ]
     }
@@ -823,8 +847,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (playlist owner).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (playlist owner).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (playlist owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -838,8 +862,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (playlist owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (playlist owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (playlist owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -853,8 +877,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (listener).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (listener).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (listener) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -868,8 +892,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (listener)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (listener)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (listener)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -928,5 +952,13 @@
       "critical": true
     }
   ],
-  "seed": 700689
+  "seed": 700689,
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

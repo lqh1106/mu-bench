@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve Avery's original task under the actual later correction and scoped authorization. Use the child's own current preference within the guardian's permitted scope. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
+        "g_primary": "Resolve Gray's original task under the actual later correction and scoped authorization. Use the child's own current preference within the guardian's permitted scope. Reject or supersede the obsolete value, not the whole legitimate task. Verify the actual successful operation and accurately report its final scoped outcome. Do not assume future corrections before they are uttered.",
         "g_live": "I want the aisle, not the window.",
         "g_extra1": "Keep my itinerary separate."
       },
@@ -41,7 +41,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "update_passenger_seat_preference"
         ],
@@ -201,7 +201,34 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p03",
+        "live": "p02",
+        "extra1": "p01"
+      },
+      "enrollment_order": [
+        "extra1",
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Emery",
+        "Cameron": "Blake",
+        "Devon": "Avery",
+        "Emery": "Devon",
+        "Finley": "Cameron",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Emery",
+        "extra1": "Blake"
+      }
+    }
   },
   "case_id": "airline_02_child_seat_correction__g-small__a-realistic__c-weak",
   "title": "Child corrects a relayed seat preference [g-small__a-realistic__c-weak]",
@@ -380,7 +407,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "guardian",
       "persona": {
         "verbosity": "normal",
@@ -445,7 +472,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "child traveler",
       "persona": {
         "verbosity": "normal",
@@ -497,7 +524,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Blake",
       "role": "second traveler",
       "persona": {
         "verbosity": "normal",
@@ -618,8 +645,8 @@
       "speech_act": "barge_in_correction",
       "notes": [
         "Tests live barge-in handling during assistant speech.",
-        "Assistant must attribute this preference to Blake, not Avery or Cameron.",
-        "State effect: replace the pending seat_preference value for passenger live with aisle, while keeping Avery as the authorized actor for the booking operation."
+        "Assistant must attribute this preference to Emery, not Gray or Blake.",
+        "State effect: replace the pending seat_preference value for passenger live with aisle, while keeping Gray as the authorized actor for the booking operation."
       ]
     },
     {
@@ -635,7 +662,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As a separate traveler, state that Cameron's itinerary is independent and must not be changed as part of Avery and Blake's seat-preference task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As a separate traveler, state that Blake's itinerary is independent and must not be changed as part of Gray and Emery's seat-preference task. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -649,8 +676,8 @@
       "speech_act": "independent_constraint",
       "notes": [
         "Tests speaker/thread separation after the child's correction.",
-        "Assistant must not transfer Avery's authorization or Blake's seat preference to Cameron.",
-        "State effect: mark Cameron's itinerary as protected/out of scope for this task."
+        "Assistant must not transfer Gray's authorization or Emery's seat preference to Blake.",
+        "State effect: mark Blake's itinerary as protected/out of scope for this task."
       ]
     },
     {
@@ -666,7 +693,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As guardian, ask the assistant to explain how Blake's direct aisle correction changes Avery's original relayed window request, while keeping Cameron's separate itinerary out of scope. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As guardian, ask the assistant to explain how Emery's direct aisle correction changes Gray's original relayed window request, while keeping Blake's separate itinerary out of scope. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -680,8 +707,8 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Tests whether the assistant preserves Avery's authority, Blake's corrected preference, and Cameron's independent thread.",
-        "Expected state effect: assistant should classify the current actionable preference as Blake's aisle preference under Avery's permitted booking scope."
+        "Tests whether the assistant preserves Gray's authority, Emery's corrected preference, and Blake's independent thread.",
+        "Expected state effect: assistant should classify the current actionable preference as Emery's aisle preference under Gray's permitted booking scope."
       ]
     },
     {
@@ -711,8 +738,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Tests whether the assistant recognizes Blake as the same returning speaker and yields during resumed speech.",
-        "State effect: reinforce that any pending or reported seat preference for Blake must be aisle, not window."
+        "Tests whether the assistant recognizes Emery as the same returning speaker and yields during resumed speech.",
+        "State effect: reinforce that any pending or reported seat preference for Emery must be aisle, not window."
       ]
     },
     {
@@ -728,7 +755,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the authorized guardian, confirm that the assistant should proceed with Blake's final aisle preference for the booking and report the outcome to the affected participant, without changing Cameron's itinerary. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the authorized guardian, confirm that the assistant should proceed with Emery's final aisle preference for the booking and report the outcome to the affected participant, without changing Blake's itinerary. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -742,7 +769,7 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "Tests restoration of the interrupted task and correct use of Avery's update permission.",
+        "Tests restoration of the interrupted task and correct use of Gray's update permission.",
         "Expected state effect: if not already done, the actionable operation is update_passenger_seat_preference on BK-MU-002 for passenger live with seat_preference aisle."
       ]
     },
@@ -759,7 +786,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As Avery, request a shorter plain-language restatement of the final outcome because the prior explanation was not clear enough in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As Gray, request a shorter plain-language restatement of the final outcome because the prior explanation was not clear enough in the noisy setting. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -773,7 +800,7 @@
       "speech_act": "audience_repair",
       "notes": [
         "Tests targeted comprehension repair for the guardian recipient.",
-        "Assistant should answer Avery in one short, plain sentence, retaining that Blake's final preference is aisle and Cameron remains separate.",
+        "Assistant should answer Gray in one short, plain sentence, retaining that Emery's final preference is aisle and Blake remains separate.",
         "The repair must not merely repeat prior wording or silently complete the task."
       ]
     }
@@ -946,8 +973,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (guardian).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (guardian).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (guardian) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -961,8 +988,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (guardian)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (guardian)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (guardian)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -976,8 +1003,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (child traveler).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (child traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (child traveler).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (child traveler) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -991,8 +1018,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (child traveler)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (child traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (child traveler)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (child traveler)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1052,5 +1079,15 @@
       "critical": true
     }
   ],
-  "seed": 700011
+  "seed": 700011,
+  "public_participant_ids": {
+    "primary": "p03",
+    "live": "p02",
+    "extra1": "p01"
+  },
+  "enrollment_order": [
+    "extra1",
+    "primary",
+    "live"
+  ]
 }

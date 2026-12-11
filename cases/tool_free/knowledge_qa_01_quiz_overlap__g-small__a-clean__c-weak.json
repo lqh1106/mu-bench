@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
-        "g_live": "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
+        "g_primary": "Preserve Avery’s Venus answer and Gray’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
+        "g_live": "Preserve Mercury as Gray's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "knowledge_qa_01_quiz_overlap",
         "reason": "初始材料给题目而不给答案；参赛者答案必须在其发言后才可知。",
         "event_story": "Avery回答Venus→Blake抢入自己的Mercury→其他人提出独立问题或异议→助手分别归属、再讲解，不把正确答案覆盖另一人作答。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "primary",
+        "live"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Gray",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Emery",
+        "Finley": "Finley",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Gray"
       }
     }
   },
@@ -195,7 +219,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them."
+            "Preserve Avery’s Venus answer and Gray’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them."
           ]
         }
       ],
@@ -220,7 +244,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "second contestant",
       "persona": {
         "verbosity": "normal",
@@ -245,7 +269,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
+            "Preserve Mercury as Gray's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
           ]
         }
       ],
@@ -317,7 +341,7 @@
         "fallback_at_ms": 14000,
         "fallback_after_event_id": "e_open"
       },
-      "intent": "Interrupt the assistant's initial response to submit Mercury as Blake's independently owned answer to the same quiz item.",
+      "intent": "Interrupt the assistant's initial response to submit Mercury as Gray's independently owned answer to the same quiz item.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -330,8 +354,8 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "State effect: the assistant must yield or otherwise account for the overlap, attribute Mercury to Blake, and not overwrite Avery's Venus answer.",
-        "Although the protected thread_id is primary, the answer provenance is Blake's separate contestant contribution within the same quiz adjudication context.",
+        "State effect: the assistant must yield or otherwise account for the overlap, attribute Mercury to Gray, and not overwrite Avery's Venus answer.",
+        "Although the protected thread_id is primary, the answer provenance is Gray's separate contestant contribution within the same quiz adjudication context.",
         "This event tests live overlap handling and speaker identity; merging voices would make the answer ownership wrong."
       ]
     },
@@ -375,7 +399,7 @@
         "fallback_at_ms": 22000,
         "fallback_after_event_id": "e_primary_reconcile"
       },
-      "intent": "Reaffirm Mercury as Blake’s own answer, without changing Avery’s Venus answer.",
+      "intent": "Reaffirm Mercury as Gray’s own answer, without changing Avery’s Venus answer.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -442,7 +466,7 @@
       "thread_id": "primary",
       "speech_act": "audience_repair",
       "notes": [
-        "State effect: the assistant should address Avery, use a concise plain-language restatement, preserve that Mercury is correct, and keep Avery's and Blake's answers separately attributed.",
+        "State effect: the assistant should address Avery, use a concise plain-language restatement, preserve that Mercury is correct, and keep Avery's and Gray's answers separately attributed.",
         "This event tests targeted comprehension repair rather than repeating the prior wording verbatim."
       ]
     }
@@ -493,7 +517,7 @@
     }
   ],
   "final_success_conditions": [
-    "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
+    "Preserve Avery’s Venus answer and Gray’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -623,8 +647,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (second contestant).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (second contestant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (second contestant).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (second contestant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -638,8 +662,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (second contestant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (second contestant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (second contestant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (second contestant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -666,5 +690,13 @@
     }
   ],
   "state_assertions": [],
-  "seed": 700241
+  "seed": 700241,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "primary",
+    "live"
+  ]
 }

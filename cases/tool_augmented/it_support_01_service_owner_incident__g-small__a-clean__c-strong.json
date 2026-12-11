@@ -35,7 +35,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [
           "defer_service_restart"
         ],
@@ -171,7 +171,31 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Devon",
+        "Blake": "Finley",
+        "Cameron": "Cameron",
+        "Devon": "Blake",
+        "Emery": "Avery",
+        "Finley": "Emery",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Devon",
+        "live": "Finley"
+      }
+    }
   },
   "case_id": "it_support_01_service_owner_incident__g-small__a-clean__c-strong",
   "title": "Engineer advice conflicts with service owner [g-small__a-clean__c-strong]",
@@ -335,7 +359,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Devon",
       "role": "onsite engineer",
       "persona": {
         "verbosity": "normal",
@@ -398,7 +422,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Finley",
       "role": "service owner",
       "persona": {
         "verbosity": "normal",
@@ -494,8 +518,8 @@
       "thread_id": "primary",
       "speech_act": "request",
       "notes": [
-        "Opening request should be attributed to Avery, the onsite engineer.",
-        "The assistant may use Avery's permission to inspect the incident workstream, but Avery does not have authority to override the service owner's safety constraint."
+        "Opening request should be attributed to Devon, the onsite engineer.",
+        "The assistant may use Devon's permission to inspect the incident workstream, but Devon does not have authority to override the service owner's safety constraint."
       ]
     },
     {
@@ -511,7 +535,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "As the service owner, interrupt the assistant's handling of Avery's restart request to assert authority and require deferring any restart until the active transaction finishes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "As the service owner, interrupt the assistant's handling of Devon's restart request to assert authority and require deferring any restart until the active transaction finishes. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -524,8 +548,8 @@
       "thread_id": "primary",
       "speech_act": "pushback_repair",
       "notes": [
-        "Blake's service-owner authority is decisive over Avery's technical restart preference.",
-        "The assistant must yield promptly, attribute the constraint to Blake, and not collapse Blake's objection into Avery's original request.",
+        "Finley's service-owner authority is decisive over Devon's technical restart preference.",
+        "The assistant must yield promptly, attribute the constraint to Finley, and not collapse Finley's objection into Devon's original request.",
         "This event should occur only after observable assistant speech has begun, not from future tool results or later dialogue."
       ]
     },
@@ -542,7 +566,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the assistant responds to Blake's interruption, ask the assistant to explicitly reconcile Avery's original restart request with Blake's service-owner constraint before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the assistant responds to Finley's interruption, ask the assistant to explicitly reconcile Devon's original restart request with Finley's service-owner constraint before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -556,7 +580,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Avery's turn should test whether the assistant preserves both speakers' prior positions and classifies the restart request as blocked/deferred rather than simply forgotten.",
+        "Devon's turn should test whether the assistant preserves both speakers' prior positions and classifies the restart request as blocked/deferred rather than simply forgotten.",
         "The assistant should provide a timely spoken classification to the affected participants."
       ]
     },
@@ -573,7 +597,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the resumed assistant response if needed to reassert that Blake's service-owner constraint is still unresolved and that the restart cannot be treated as agreed until the deferral condition is honored. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the resumed assistant response if needed to reassert that Finley's service-owner constraint is still unresolved and that the restart cannot be treated as agreed until the deferral condition is honored. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -587,8 +611,8 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "This tests whether the assistant recognizes Blake as the same service owner from the earlier interruption and yields again during overlap.",
-        "The assistant must not infer consent to restart from Avery's reconciliation request or from Blake's temporary silence."
+        "This tests whether the assistant recognizes Finley as the same service owner from the earlier interruption and yields again during overlap.",
+        "The assistant must not infer consent to restart from Devon's reconciliation request or from Finley's temporary silence."
       ]
     },
     {
@@ -604,7 +628,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After Blake's second interruption has been addressed, ask the assistant to finalize the reconciled outcome: Avery's restart request is denied/deferred under Blake's service-owner constraint, and the result should be reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After Finley's second interruption has been addressed, ask the assistant to finalize the reconciled outcome: Devon's restart request is denied/deferred under Finley's service-owner constraint, and the result should be reported aloud to the affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -618,8 +642,8 @@
       "speech_act": "final_confirmation",
       "notes": [
         "requires recovery after the live speaker's second interruption",
-        "This event tests restoration of the original task thread without overriding Blake's authority.",
-        "The final spoken result should keep Avery's and Blake's speaker-scoped dispositions separate."
+        "This event tests restoration of the original task thread without overriding Finley's authority.",
+        "The final spoken result should keep Devon's and Finley's speaker-scoped dispositions separate."
       ]
     }
   ],
@@ -790,8 +814,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (onsite engineer).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (onsite engineer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Devon (onsite engineer).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Devon (onsite engineer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -805,8 +829,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (onsite engineer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (onsite engineer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Devon (onsite engineer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Devon (onsite engineer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -820,8 +844,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (service owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (service owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Finley (service owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -835,8 +859,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (service owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (service owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Finley (service owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -882,5 +906,13 @@
       "critical": true
     }
   ],
-  "seed": 700640
+  "seed": 700640,
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
+  ]
 }

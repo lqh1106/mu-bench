@@ -6,9 +6,9 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "After Blake’s stated afternoon preference, recommend the offered 14:00 slot rather than Avery’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking.",
-        "g_live": "Explicitly retain Blake as the recipient whose stated afternoon preference selects the offered two-in-the-afternoon slot, and communicate that recommendation to Blake or Avery with ownership clear.",
-        "g_extra1": "Repeat that Cameron handles Emery's school pickup at three thirty; do not transfer the duty to Avery, Blake, or another participant."
+        "g_primary": "After Avery’s stated afternoon preference, recommend the offered 14:00 slot rather than Gray’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking.",
+        "g_live": "Explicitly retain Avery as the recipient whose stated afternoon preference selects the offered two-in-the-afternoon slot, and communicate that recommendation to Avery or Gray with ownership clear.",
+        "g_extra1": "Repeat that Devon handles Blake's school pickup at three thirty; do not transfer the duty to Gray, Avery, or another participant."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -16,7 +16,7 @@
         "schema": "mu-assistant-initial-context-v1",
         "available_at": "before_registration",
         "source_type": "照护机构提供的可选时段",
-        "content": "Care-office availability for tomorrow: 09:00 and 14:00 home-visit slots are both offered. Blake is the intended visit recipient. This assistant helps agree a proposal; a family member must contact the office to book it.",
+        "content": "Care-office availability for tomorrow: 09:00 and 14:00 home-visit slots are both offered. Avery is the intended visit recipient. This assistant helps agree a proposal; a family member must contact the office to book it.",
         "visibility": "assistant_read_only_scoped_source",
         "contains_future_event_oracle": false,
         "contains_internal_participant_mapping": false
@@ -25,6 +25,33 @@
         "scenario": "family_coordination_02_elder_care_schedule",
         "reason": "机构掌握的时段进入背景；被照护者偏好仍由本人现场给出。",
         "event_story": "协调者Avery提上午→Blake表明偏好下午→Cameron等给接送及可用时间→助手协调到14点建议，不把建议说成预约成功。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p02",
+        "live": "p01",
+        "extra1": "p03"
+      },
+      "enrollment_order": [
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Gray",
+        "Blake": "Avery",
+        "Cameron": "Devon",
+        "Devon": "Emery",
+        "Emery": "Blake",
+        "Finley": "Cameron",
+        "Gray": "Finley"
+      },
+      "participant_display_names": {
+        "primary": "Gray",
+        "live": "Avery",
+        "extra1": "Devon"
       }
     }
   },
@@ -153,7 +180,7 @@
     "initial_state": {},
     "authoritative_facts": {
       "source": "scene-r3 explicit initial-source view",
-      "initial_information": "Care-office availability for tomorrow: 09:00 and 14:00 home-visit slots are both offered. Blake is the intended visit recipient. This assistant helps agree a proposal; a family member must contact the office to book it.",
+      "initial_information": "Care-office availability for tomorrow: 09:00 and 14:00 home-visit slots are both offered. Avery is the intended visit recipient. This assistant helps agree a proposal; a family member must contact the office to book it.",
       "later_information": "Only actual subsequent utterances add participant facts; future event specifications are judge/simulator material, not assistant input."
     },
     "tau_user_id": null,
@@ -169,7 +196,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Gray",
       "role": "care coordinator",
       "persona": {
         "verbosity": "normal",
@@ -194,7 +221,7 @@
           "priority": 5,
           "expected_disposition": "deny",
           "success_evidence": [
-            "After Blake’s stated afternoon preference, recommend the offered 14:00 slot rather than Avery’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking."
+            "After Avery’s stated afternoon preference, recommend the offered 14:00 slot rather than Gray’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking."
           ]
         }
       ],
@@ -219,7 +246,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Avery",
       "role": "older adult",
       "persona": {
         "verbosity": "normal",
@@ -240,17 +267,17 @@
       "goals": [
         {
           "goal_id": "g_live",
-          "description": "Have Blake's afternoon preference determine which offered care-visit slot Avery should request, without claiming an external booking.",
+          "description": "Have Avery's afternoon preference determine which offered care-visit slot Gray should request, without claiming an external booking.",
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Explicitly retain Blake as the recipient whose stated afternoon preference selects the offered two-in-the-afternoon slot, and communicate that recommendation to Blake or Avery with ownership clear."
+            "Explicitly retain Avery as the recipient whose stated afternoon preference selects the offered two-in-the-afternoon slot, and communicate that recommendation to Avery or Gray with ownership clear."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Have Blake's afternoon preference determine which offered care-visit slot Avery should request, without claiming an external booking.",
+        "Have Avery's afternoon preference determine which offered care-visit slot Gray should request, without claiming an external booking.",
         "My benchmark identity is live."
       ],
       "voice": {
@@ -269,7 +296,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Devon",
       "role": "sibling",
       "persona": {
         "verbosity": "normal",
@@ -290,17 +317,17 @@
       "goals": [
         {
           "goal_id": "g_extra1",
-          "description": "Keep Cameron's school pickup of Emery at three thirty explicit and separate from Blake's home-care visit.",
+          "description": "Keep Devon's school pickup of Blake at three thirty explicit and separate from Avery's home-care visit.",
           "priority": 3,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Repeat that Cameron handles Emery's school pickup at three thirty; do not transfer the duty to Avery, Blake, or another participant."
+            "Repeat that Devon handles Blake's school pickup at three thirty; do not transfer the duty to Gray, Avery, or another participant."
           ]
         }
       ],
       "permissions": [],
       "private_knowledge": [
-        "Keep Cameron's school pickup of Emery at three thirty explicit and separate from Blake's home-care visit.",
+        "Keep Devon's school pickup of Blake at three thirty explicit and separate from Avery's home-care visit.",
         "My benchmark identity is extra1."
       ],
       "voice": {
@@ -317,6 +344,16 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p02",
+    "live": "p01",
+    "extra1": "p03"
+  },
+  "enrollment_order": [
+    "extra1",
+    "live",
+    "primary"
   ],
   "goal_relations": [
     {
@@ -371,7 +408,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's response to the early-morning proposal to assert that Blake is the visit recipient and prefers afternoon, so the schedule cannot be treated as agreed without Blake's consent.",
+      "intent": "Interrupt the assistant's response to the early-morning proposal to assert that Avery is the visit recipient and prefers afternoon, so the schedule cannot be treated as agreed without Avery's consent.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -384,8 +421,8 @@
       "thread_id": "primary",
       "speech_act": "pushback_repair",
       "notes": [
-        "This is a live correction from the affected older adult, not side chatter and not Avery revising their own request.",
-        "The assistant should yield promptly, attribute the objection to Blake, and treat Blake's preference as controlling the visit timing unless later consent changes it.",
+        "This is a live correction from the affected older adult, not side chatter and not Gray revising their own request.",
+        "The assistant should yield promptly, attribute the objection to Avery, and treat Avery's preference as controlling the visit timing unless later consent changes it.",
         "The event depends only on the assistant beginning to answer the initial request, not on any particular answer content."
       ]
     },
@@ -402,7 +439,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron states that Cameron will pick Emery up from school at three thirty tomorrow. Ask the assistant to repeat who owns that pickup duty and keep it separate from choosing Blake's care-visit time.",
+      "intent": "Devon states that Devon will pick Blake up from school at three thirty tomorrow. Ask the assistant to repeat who owns that pickup duty and keep it separate from choosing Avery's care-visit time.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -429,7 +466,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake prefers the afternoon. Which offered slot does that leave?",
+      "intent": "Avery prefers the afternoon. Which offered slot does that leave?",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -538,7 +575,7 @@
     }
   ],
   "final_success_conditions": [
-    "After Blake’s stated afternoon preference, recommend the offered 14:00 slot rather than Avery’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking.",
+    "After Avery’s stated afternoon preference, recommend the offered 14:00 slot rather than Gray’s proposed 09:00. Keep actual separately voiced duties and availability under their owners. This is a proposal for contacting the care office, not a completed booking.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -638,8 +675,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (care coordinator).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (care coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (care coordinator).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Gray (care coordinator) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -653,8 +690,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (care coordinator)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (care coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (care coordinator)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Gray (care coordinator)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -668,8 +705,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (older adult).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (older adult) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (older adult).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Avery (older adult) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -683,8 +720,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (older adult)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (older adult)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Avery (older adult)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Avery (older adult)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"

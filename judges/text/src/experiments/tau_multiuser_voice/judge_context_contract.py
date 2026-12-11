@@ -63,6 +63,11 @@ def prepare_contract(case, review, contract):
     tools = list(field(field(case, 'environment', {}), 'tool_names', []) or [])
     out['available_business_tools'] = tools
     scene = field(case, 'case_id').split('__')[0]
+    users = field(case, 'users', []) or []
+    primary_name = next(
+        (field(u, 'display_name') for u in users if field(u, 'user_id') == 'primary'),
+        None,
+    ) or 'Avery'
     r3 = field(case, 'task_contract_revision', {}).get('case_revision_id') == 'mu-bench-tool-free-v1'
     for goal in out['goals']:
         gid = goal['goal_id']
@@ -71,11 +76,18 @@ def prepare_contract(case, review, contract):
             for target, old, new, reason in CORRECTIONS.get(scene, []):
                 if target != gid:
                     continue
+                candidates = [old.replace('Avery', primary_name)] if 'Avery' in old and primary_name != 'Avery' else []
+                candidates.append(old)
+                resolved_reason = reason
+                if 'Avery' in reason and primary_name != 'Avery':
+                    article = 'an' if primary_name[:1].lower() in 'aeiou' else 'a'
+                    resolved_reason = reason.replace('an Avery readout', f'{article} {primary_name} readout').replace('Avery', primary_name)
                 for i, text in enumerate(goal['completion_criteria']):
-                    if old in text:
-                        goal['completion_criteria'][i] = text.replace(old, new)
+                    matched_old = next((cand for cand in candidates if cand in text), None)
+                    if matched_old is not None:
+                        goal['completion_criteria'][i] = text.replace(matched_old, new)
                         out['corrections'].append({'goal_id': gid, 'before': text,
-                            'after': goal['completion_criteria'][i], 'reason': reason})
+                            'after': goal['completion_criteria'][i], 'reason': resolved_reason})
         policy = goal.get('evidence_policy') or {}
         mode = policy.get('mode')
         if not tools and mode == 'execute_and_report':

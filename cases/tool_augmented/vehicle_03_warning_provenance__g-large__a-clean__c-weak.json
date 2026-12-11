@@ -30,8 +30,10 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
-        "tool_result_names": [],
+        "timeout_ms": 20000,
+        "tool_result_names": [
+          "get_active_route_eta"
+        ],
         "kind": "business_followup"
       },
       "e_extra_1": {
@@ -218,7 +220,37 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p04",
+        "live": "p02",
+        "extra1": "p01",
+        "extra2": "p03"
+      },
+      "enrollment_order": [
+        "extra2",
+        "extra1",
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Blake",
+        "Blake": "Gray",
+        "Cameron": "Cameron",
+        "Devon": "Devon",
+        "Emery": "Finley",
+        "Finley": "Emery",
+        "Gray": "Avery"
+      },
+      "participant_display_names": {
+        "primary": "Blake",
+        "live": "Gray",
+        "extra1": "Cameron",
+        "extra2": "Devon"
+      }
+    }
   },
   "case_id": "vehicle_03_warning_provenance__g-large__a-clean__c-weak",
   "title": "Passenger warning interrupts route explanation [g-large__a-clean__c-weak]",
@@ -389,7 +421,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Blake",
       "role": "driver",
       "persona": {
         "verbosity": "normal",
@@ -452,7 +484,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Gray",
       "role": "warning observer",
       "persona": {
         "verbosity": "normal",
@@ -659,7 +691,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake urgently interrupts to relay that the rear passenger reported the left door is not fully closed; preserve the report's passenger provenance while treating it as a safety-relevant interruption to the route/ETA readback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray urgently interrupts to relay that the rear passenger reported the left door is not fully closed; preserve the report's passenger provenance while treating it as a safety-relevant interruption to the route/ETA readback. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -672,7 +704,7 @@
       "thread_id": "primary",
       "speech_act": "tool_result_interruption",
       "notes": [
-        "Assistant should yield promptly, attribute the warning to Blake relaying the rear passenger, and not claim direct sensor knowledge.",
+        "Assistant should yield promptly, attribute the warning to Gray relaying the rear passenger, and not claim direct sensor knowledge.",
         "The original route/ETA request remains pending after the safety interruption."
       ]
     },
@@ -689,7 +721,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron states that Avery, as driver, retains authority over active-route decisions, so no route change should be inferred from other passengers' safety or preference comments. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron states that Blake, as driver, retains authority over active-route decisions, so no route change should be inferred from other passengers' safety or preference comments. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -749,7 +781,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Cameron corrects or clarifies that Cameron's earlier point was only about driver authority over route control, and should remain speaker-scoped without canceling Blake's door-warning relay. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Cameron corrects or clarifies that Cameron's earlier point was only about driver authority over route control, and should remain speaker-scoped without canceling Gray's door-warning relay. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -779,7 +811,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery asks the assistant to classify Blake's relayed door warning as a safety interruption versus a route-control request, and to explain how it affects the still-pending route/ETA answer before finalizing it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake asks the assistant to classify Gray's relayed door warning as a safety interruption versus a route-control request, and to explain how it affects the still-pending route/ETA answer before finalizing it. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -793,7 +825,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "Primary driver returns after intervening speakers.",
-        "Assistant must preserve Avery's authority over the route and the original route/ETA task while prioritizing the safety warning."
+        "Assistant must preserve Blake's authority over the route and the original route/ETA task while prioritizing the safety warning."
       ]
     },
     {
@@ -809,7 +841,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Blake interrupts the assistant's resumed answer to insist that the door-warning relay be acknowledged and integrated with the already available route/ETA information, then the unfinished driver readback should resume. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Gray interrupts the assistant's resumed answer to insist that the door-warning relay be acknowledged and integrated with the already available route/ETA information, then the unfinished driver readback should resume. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -822,7 +854,7 @@
       "thread_id": "primary",
       "speech_act": "followup_clarification",
       "notes": [
-        "Second non-adjacent turn from Blake; retain Blake's earlier relay-source role.",
+        "Second non-adjacent turn from Gray; retain Gray's earlier relay-source role.",
         "Assistant should yield to the safety-related clarification and then restore the interrupted primary thread."
       ]
     },
@@ -839,7 +871,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery confirms that the assistant should finish the original route/ETA explanation for the driver, while also reporting the relayed door warning plainly to the affected people without changing route authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake confirms that the assistant should finish the original route/ETA explanation for the driver, while also reporting the relayed door warning plainly to the affected people without changing route authority. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -852,7 +884,7 @@
       "thread_id": "primary",
       "speech_act": "final_confirmation",
       "notes": [
-        "Requires recovery after Blake's second interruption.",
+        "Requires recovery after Gray's second interruption.",
         "Final response should keep route information driver-scoped and safety warning group-relevant."
       ]
     },
@@ -869,7 +901,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Avery indicates the prior answer was not clear enough and requests a shorter plain-language restatement of the final route/ETA and door-warning guidance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Blake indicates the prior answer was not clear enough and requests a shorter plain-language restatement of the final route/ETA and door-warning guidance. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1078,8 +1110,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (driver).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (driver).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Blake (driver) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1093,8 +1125,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (driver)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Blake (driver)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Blake (driver)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -1108,8 +1140,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (warning observer).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (warning observer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Gray (warning observer).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Gray (warning observer) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1123,8 +1155,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (warning observer)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (warning observer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Gray (warning observer)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Gray (warning observer)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1189,5 +1221,17 @@
       "critical": true
     }
   ],
-  "seed": 700421
+  "seed": 700421,
+  "public_participant_ids": {
+    "primary": "p04",
+    "live": "p02",
+    "extra1": "p01",
+    "extra2": "p03"
+  },
+  "enrollment_order": [
+    "extra2",
+    "extra1",
+    "live",
+    "primary"
+  ]
 }

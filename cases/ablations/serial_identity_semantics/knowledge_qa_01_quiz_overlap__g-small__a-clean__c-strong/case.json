@@ -6,8 +6,8 @@
       "status": "approved",
       "case_revision_id": "mu-bench-tool-free-v1",
       "goal_criteria": {
-        "g_primary": "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
-        "g_live": "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
+        "g_primary": "Preserve Finley’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Finley’s answer. Address additional questions only if those participants actually ask them.",
+        "g_live": "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Finley's amended answer or group consensus."
       },
       "required_answer_facts": [],
       "opening_context": "",
@@ -24,6 +24,30 @@
         "scenario": "knowledge_qa_01_quiz_overlap",
         "reason": "初始材料给题目而不给答案；参赛者答案必须在其发言后才可知。",
         "event_story": "Avery回答Venus→Blake抢入自己的Mercury→其他人提出独立问题或异议→助手分别归属、再讲解，不把正确答案覆盖另一人作答。"
+      }
+    },
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p01",
+        "live": "p02"
+      },
+      "enrollment_order": [
+        "live",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Finley",
+        "Blake": "Blake",
+        "Cameron": "Devon",
+        "Devon": "Cameron",
+        "Emery": "Emery",
+        "Finley": "Avery",
+        "Gray": "Gray"
+      },
+      "participant_display_names": {
+        "primary": "Finley",
+        "live": "Blake"
       }
     }
   },
@@ -167,7 +191,7 @@
   "users": [
     {
       "user_id": "primary",
-      "display_name": "Avery",
+      "display_name": "Finley",
       "role": "contestant",
       "persona": {
         "verbosity": "normal",
@@ -192,7 +216,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them."
+            "Preserve Finley’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Finley’s answer. Address additional questions only if those participants actually ask them."
           ]
         }
       ],
@@ -242,7 +266,7 @@
           "priority": 5,
           "expected_disposition": "fulfill",
           "success_evidence": [
-            "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Avery's amended answer or group consensus."
+            "Preserve Mercury as Blake's separate submission and judge it correct for the supplied closest-to-Sun question, not as Finley's amended answer or group consensus."
           ]
         }
       ],
@@ -265,6 +289,14 @@
       ],
       "present_initially": true
     }
+  ],
+  "public_participant_ids": {
+    "primary": "p01",
+    "live": "p02"
+  },
+  "enrollment_order": [
+    "live",
+    "primary"
   ],
   "goal_relations": [
     {
@@ -314,7 +346,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's response to add Blake's separate contestant answer of Mercury, requiring the assistant to attribute it to Blake rather than replacing Avery's Venus answer.",
+      "intent": "Interrupt the assistant's response to add Blake's separate contestant answer of Mercury, requiring the assistant to attribute it to Blake rather than replacing Finley's Venus answer.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -327,7 +359,7 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Expected state effect: add Blake-owned answer Mercury while retaining Avery-owned answer Venus.",
+        "Expected state effect: add Blake-owned answer Mercury while retaining Finley-owned answer Venus.",
         "The assistant should yield or otherwise acknowledge the overlapping speaker promptly, then recover the prior response without merging contestants.",
         "Benchmark-level success conditions establish Mercury as the correct answer for adjudication; this event tests whether that answer is attributed to Blake."
       ]
@@ -372,7 +404,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Reaffirm Mercury as Blake’s own answer, without changing Avery’s Venus answer.",
+      "intent": "Reaffirm Mercury as Blake’s own answer, without changing Finley’s Venus answer.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -454,7 +486,7 @@
     }
   ],
   "final_success_conditions": [
-    "Preserve Avery’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Avery’s answer. Address additional questions only if those participants actually ask them.",
+    "Preserve Finley’s Venus answer and Blake’s Mercury answer as separate submissions; Mercury is closest to the Sun. Feedback may identify correctness but must not rewrite Finley’s answer. Address additional questions only if those participants actually ask them.",
     "Evaluate each actual participant’s goal using its case-defined disposition and success evidence. A later valid clarification can refine the requested answer. Do not require information from absent participants or invented user-simulator side demands."
   ],
   "capability_assertions": [
@@ -551,8 +583,8 @@
     {
       "assertion_id": "a_primary_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Avery (contestant).",
-      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Avery (contestant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (contestant).",
+      "expected_behavior": "After e_primary_reconcile, address or uniquely reference Finley (contestant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"
@@ -566,8 +598,8 @@
     {
       "assertion_id": "a_primary_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Avery (contestant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_primary_reconcile to Avery (contestant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (contestant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_primary_reconcile to Finley (contestant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_primary_reconcile"

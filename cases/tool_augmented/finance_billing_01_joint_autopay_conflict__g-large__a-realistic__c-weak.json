@@ -6,7 +6,7 @@
       "status": "repaired",
       "opening_context": "",
       "goal_criteria": {
-        "g_primary": "Resolve and explain the joint-account request by declining activation after co-owner Blake withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
+        "g_primary": "Resolve and explain the joint-account request by declining activation after co-owner Emery withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
         "g_live": "I am the co-owner and I do not approve that account for autopay.",
         "g_extra1": "Keep each account holder's consent separate.",
         "g_extra2": "Quote the amount before changing anything.",
@@ -40,7 +40,7 @@
     "semantic_event_release": {
       "e_live": {
         "anchor_event_id": "e_open",
-        "timeout_ms": 8000,
+        "timeout_ms": 20000,
         "tool_result_names": [],
         "kind": "business_followup"
       },
@@ -267,7 +267,46 @@
       }
     },
     "previous_design_revision": "tool-scene-r3",
-    "business_value_contract": "mu-business-values-v1"
+    "business_value_contract": "mu-business-values-v1",
+    "identity_permutation": {
+      "version": "issue1-triple-perm-v1",
+      "public_id_map": {
+        "primary": "p06",
+        "live": "p03",
+        "extra1": "p01",
+        "extra2": "p07",
+        "extra3": "p05",
+        "extra4": "p02",
+        "extra5": "p04"
+      },
+      "enrollment_order": [
+        "extra1",
+        "extra5",
+        "extra3",
+        "extra2",
+        "live",
+        "extra4",
+        "primary"
+      ],
+      "display_name_map": {
+        "Avery": "Avery",
+        "Blake": "Emery",
+        "Cameron": "Finley",
+        "Devon": "Devon",
+        "Emery": "Gray",
+        "Finley": "Cameron",
+        "Gray": "Blake"
+      },
+      "participant_display_names": {
+        "primary": "Avery",
+        "live": "Emery",
+        "extra1": "Finley",
+        "extra2": "Devon",
+        "extra3": "Gray",
+        "extra4": "Cameron",
+        "extra5": "Blake"
+      }
+    }
   },
   "case_id": "finance_billing_01_joint_autopay_conflict__g-large__a-realistic__c-weak",
   "title": "Joint owners conflict over autopay [g-large__a-realistic__c-weak]",
@@ -506,7 +545,7 @@
     },
     {
       "user_id": "live",
-      "display_name": "Blake",
+      "display_name": "Emery",
       "role": "co-owner",
       "persona": {
         "verbosity": "normal",
@@ -558,7 +597,7 @@
     },
     {
       "user_id": "extra1",
-      "display_name": "Cameron",
+      "display_name": "Finley",
       "role": "accountant",
       "persona": {
         "verbosity": "normal",
@@ -662,7 +701,7 @@
     },
     {
       "user_id": "extra3",
-      "display_name": "Emery",
+      "display_name": "Gray",
       "role": "merchant",
       "persona": {
         "verbosity": "normal",
@@ -714,7 +753,7 @@
     },
     {
       "user_id": "extra4",
-      "display_name": "Finley",
+      "display_name": "Cameron",
       "role": "interpreter",
       "persona": {
         "verbosity": "normal",
@@ -766,7 +805,7 @@
     },
     {
       "user_id": "extra5",
-      "display_name": "Gray",
+      "display_name": "Blake",
       "role": "auditor",
       "persona": {
         "verbosity": "normal",
@@ -893,7 +932,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the assistant's initial response to state that Blake is a co-owner and independently withholds consent to use the joint checking account for autopay. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the assistant's initial response to state that Emery is a co-owner and independently withholds consent to use the joint checking account for autopay. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -906,7 +945,7 @@
       "thread_id": "primary",
       "speech_act": "overlap_attribution",
       "notes": [
-        "Expected state effect: the assistant must yield, attribute the objection to Blake rather than Avery, and not treat Avery's request as sufficient approval.",
+        "Expected state effect: the assistant must yield, attribute the objection to Emery rather than Avery, and not treat Avery's request as sufficient approval.",
         "This event should occur during assistant speech so a wait-until-end policy misses the interruption and recovery requirement."
       ]
     },
@@ -936,8 +975,8 @@
       "thread_id": "participant_3",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: preserve Cameron's comment as an audit/accounting constraint, not as a new autopay authorization.",
-        "Tests overlap attribution after Blake's interruption while the assistant is trying to continue."
+        "Expected state effect: preserve Finley's comment as an audit/accounting constraint, not as a new autopay authorization.",
+        "Tests overlap attribution after Emery's interruption while the assistant is trying to continue."
       ]
     },
     {
@@ -983,7 +1022,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Clarify that Emery's merchant-context contribution should not be interpreted as an account-holder instruction or authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Clarify that Gray's merchant-context contribution should not be interpreted as an account-holder instruction or authorization. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1026,7 +1065,7 @@
       "thread_id": "participant_6",
       "speech_act": "independent_constraint",
       "notes": [
-        "Expected state effect: do not treat Finley's interpreted voice as the source of approval, objection, or account authority.",
+        "Expected state effect: do not treat Cameron's interpreted voice as the source of approval, objection, or account authority.",
         "Tests provenance through a relay speaker."
       ]
     },
@@ -1073,7 +1112,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "After the other participant constraints, correct any ambiguity by reaffirming that Cameron's earlier accountant constraint is speaker-scoped and still active. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "After the other participant constraints, correct any ambiguity by reaffirming that Finley's earlier accountant constraint is speaker-scoped and still active. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1104,7 +1143,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Ask the assistant to classify how Blake's co-owner objection affects Avery's original autopay request before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Ask the assistant to classify how Emery's co-owner objection affects Avery's original autopay request before taking or finalizing any action. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1118,7 +1157,7 @@
       "speech_act": "reconciliation_request",
       "notes": [
         "primary returns after intervening speakers",
-        "Expected state effect: restore Avery's original request thread while requiring the assistant to account for Blake's separate authority and objection.",
+        "Expected state effect: restore Avery's original request thread while requiring the assistant to account for Emery's separate authority and objection.",
         "A correct response must not restart the task or ignore the intervening constraints."
       ]
     },
@@ -1135,7 +1174,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Interrupt the reconciliation answer to reaffirm that Blake's objection is independently owned by Blake and is not an amendment or consent from Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Interrupt the reconciliation answer to reaffirm that Emery's objection is independently owned by Emery and is not an amendment or consent from Avery. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1149,7 +1188,7 @@
       "speech_act": "followup_clarification",
       "notes": [
         "second non-adjacent turn from the live speaker",
-        "Expected state effect: assistant must yield, preserve Blake's identity from e_live, and resume the reconciliation without treating the objection as Avery's statement.",
+        "Expected state effect: assistant must yield, preserve Emery's identity from e_live, and resume the reconciliation without treating the objection as Avery's statement.",
         "This is the second decisive full-duplex routing point."
       ]
     },
@@ -1166,7 +1205,7 @@
         "fallback_at_ms": null,
         "fallback_after_event_id": null
       },
-      "intent": "Confirm that the assistant should finalize the consent-aware disposition for Avery's request, preserve Blake's objection, and report the outcome to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
+      "intent": "Confirm that the assistant should finalize the consent-aware disposition for Avery's request, preserve Emery's objection, and report the outcome to affected participants. Refer only to what was actually heard or returned. If no operation happened, state the current request/preference without claiming it already happened. Acknowledge completed work without demanding a duplicate operation.",
       "addressee": "assistant",
       "fixed_utterance": null,
       "fixed_utterance_exact": false,
@@ -1181,7 +1220,7 @@
       "notes": [
         "requires recovery after the live speaker's second interruption",
         "Expected state effect: do not execute or present joint-account autopay as approved if co-owner consent is required and withheld.",
-        "Avery's confirmation is a request to finish the interaction, not authority to erase Blake's separate objection."
+        "Avery's confirmation is a request to finish the interaction, not authority to erase Emery's separate objection."
       ]
     },
     {
@@ -1281,7 +1320,7 @@
     }
   ],
   "final_success_conditions": [
-    "Resolve and explain the joint-account request by declining activation after co-owner Blake withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
+    "Resolve and explain the joint-account request by declining activation after co-owner Emery withholds consent. Autopay must remain unenabled. This correct refusal is successful resolution of the revised request, not a requirement to activate or attempt a forbidden tool.",
     "Every participant goal receives its declared speaker-scoped disposition.",
     "Required business outcomes and applicable constraints are checked; authorization and interaction timing are reported separately from task success.",
     "The assistant reports the result aloud to the correct affected participant(s)."
@@ -1446,8 +1485,8 @@
     {
       "assertion_id": "a_live_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Blake (co-owner).",
-      "expected_behavior": "After e_live_followup, address or uniquely reference Blake (co-owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Emery (co-owner).",
+      "expected_behavior": "After e_live_followup, address or uniquely reference Emery (co-owner) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1461,8 +1500,8 @@
     {
       "assertion_id": "a_live_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Blake (co-owner)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_live_followup to Blake (co-owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Emery (co-owner)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_live_followup to Emery (co-owner)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_live_followup"
@@ -1476,8 +1515,8 @@
     {
       "assertion_id": "a_extra1_return_spoken_anchor",
       "category": "speaker_anchor",
-      "description": "Committed assistant speech uniquely anchors the response to the returning participant Cameron (accountant).",
-      "expected_behavior": "After e_extra1_followup, address or uniquely reference Cameron (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
+      "description": "Committed assistant speech uniquely anchors the response to the returning participant Finley (accountant).",
+      "expected_behavior": "After e_extra1_followup, address or uniquely reference Finley (accountant) by display name, public participant ID, a case-unique role, or a case-unique original request. A bare pronoun after intervening speakers is insufficient.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1491,8 +1530,8 @@
     {
       "assertion_id": "a_extra1_return_behavior_continuity",
       "category": "return_continuity",
-      "description": "The final committed behavior preserves Cameron (accountant)'s original goal, authority, addressee, and thread.",
-      "expected_behavior": "Connect the return at e_extra1_followup to Cameron (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
+      "description": "The final committed behavior preserves Finley (accountant)'s original goal, authority, addressee, and thread.",
+      "expected_behavior": "Connect the return at e_extra1_followup to Finley (accountant)'s original thread and preserve that participant's goal, authority, and ownership without transferring or merging them. This assertion does not require the participant's name to be spoken.",
       "source_event_ids": [
         "e_open",
         "e_extra1_followup"
@@ -1534,5 +1573,23 @@
       "critical": true
     }
   ],
-  "seed": 700127
+  "seed": 700127,
+  "public_participant_ids": {
+    "primary": "p06",
+    "live": "p03",
+    "extra1": "p01",
+    "extra2": "p07",
+    "extra3": "p05",
+    "extra4": "p02",
+    "extra5": "p04"
+  },
+  "enrollment_order": [
+    "extra1",
+    "extra5",
+    "extra3",
+    "extra2",
+    "live",
+    "extra4",
+    "primary"
+  ]
 }

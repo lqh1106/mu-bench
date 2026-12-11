@@ -777,7 +777,7 @@ class BusinessDomainEnvironment(BaseVirtualEnvironment):
         if operation.scenario_id == 'events_entertainment_01_ticket_ownership':
             tickets = resource['business_state'].get('tickets', [])
             resource['business_state']['ticket_assignments'] = {
-                t['ticket_id']: (t['owner'] if t['owner']=='Blake' and arguments['attendee_user_id']=='live' and arguments['retained'] else t['requested_assignee'])
+                t['ticket_id']: (t['owner'] if t['owner'] != t['requested_assignee'] and arguments['attendee_user_id'] == 'live' and arguments['retained'] else t['requested_assignee'])
                 for t in tickets
             }
         resource["status"] = "updated"
