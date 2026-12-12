@@ -495,13 +495,13 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
 
   // Hand-tuned non-overlapping label placements (in SVG coordinates) for all 12 flagship dual-evaluated models
   const LABEL_LAYOUT = {
-    'GPT-Realtime-2': { lx: 458, ly: 50, anchor: 'middle', leader: true },
-    'Gemini 3.8 Live': { lx: 452, ly: 104, anchor: 'end', leader: false },
-    'Grok Voice 3.0': { lx: 646, ly: 80, anchor: 'end', leader: true },
-    'MOSS-Live-1.1': { lx: 584, ly: 158, anchor: 'middle', leader: true },
-    'SOV-Omni-1-Mini': { lx: 350, ly: 182, anchor: 'start', leader: false },
-    'Seeduplex 3.0': { lx: 458, ly: 213, anchor: 'start', leader: false },
-    'Qwen-Audio-3.1-Live': { lx: 449, ly: 250, anchor: 'start', leader: false },
+    'Grok Voice 3.0': { lx: 588, ly: 45, anchor: 'end', leader: true },
+    'Gemini 3.8 Live': { lx: 512, ly: 85, anchor: 'end', leader: false },
+    'GPT-Realtime-2': { lx: 556, ly: 118, anchor: 'end', leader: true },
+    'MOSS-Live-1.1': { lx: 580, ly: 162, anchor: 'middle', leader: true },
+    'SOV-Omni-1-Mini': { lx: 314, ly: 186, anchor: 'end', leader: false },
+    'Seeduplex 3.0': { lx: 597, ly: 211, anchor: 'end', leader: false },
+    'Qwen-Audio-3.1-Live': { lx: 448, ly: 260, anchor: 'start', leader: false },
     'Qwen3-Omni-30B-A3B': { lx: 221, ly: 353, anchor: 'start', leader: false },
     'Fun-Audio-Chat-8B': { lx: 298, ly: 416, anchor: 'start', leader: false },
     'LFM3-Omni-2B': { lx: 255, ly: 451, anchor: 'start', leader: true },
@@ -856,8 +856,8 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
       <div class="sc-guide-note">
         <strong>${IS_ZH ? '读图说明' : 'Reading the Frontier'}</strong>
         <p>${IS_ZH
-          ? '虚线 <code>y = x</code> 上方表示工具增强高于无工具（如 SOV-Omni-1-Mini +16.5、Gemini 3.8 Live +11.6、GPT-Realtime-2 +7.2 pp）；下方表示工具调用引入性能回落；横轴空心圆为 17 个仅测无工具赛道的开源模型。'
-          : 'Systems above <code>y = x</code> gain JTS with tools (SOV-Omni-1-Mini +16.5, Gemini 3.8 Live +11.6, GPT-Realtime-2 +7.2 pp); systems below drop under tool-use demands. Hollow circles on <code>y = 0%</code> mark 17 tool-free-only open-weight models.'
+          ? '虚线 <code>y = x</code> 上方表示工具增强高于无工具（如 SOV-Omni-1-Mini +16.5、Gemini 3.8 Live +6.6、Qwen3-Omni-30B-A3B +5.7、Grok Voice 3.0 +0.5 pp）；下方表示工具调用引入性能回落；横轴空心圆为 17 个仅测无工具赛道的开源模型。'
+          : 'Systems above <code>y = x</code> gain JTS with tools (SOV-Omni-1-Mini +16.5, Gemini 3.8 Live +6.6, Qwen3-Omni-30B-A3B +5.7, Grok Voice 3.0 +0.5 pp); systems below drop under tool-use demands. Hollow circles on <code>y = 0%</code> mark 17 tool-free-only open-weight models.'
         }</p>
       </div>
     `;
@@ -937,8 +937,8 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
     }
   }
 
-  // Default highlight: GPT-Realtime-2 (top TA JTS)
-  setActive('GPT-Realtime-2');
+  // Default highlight: Grok Voice 3.0 (top TA JTS)
+  setActive('Grok Voice 3.0');
 })();
 
 // Cumulative Capability Ablation Interactive Stepper
