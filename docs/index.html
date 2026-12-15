@@ -10,8 +10,8 @@
 <meta property="og:title" content="μ-Bench: Many voices. One shared outcome.">
 <meta property="og:description" content="Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents — Paper (arXiv:2611.34920), Dataset, Code & Leaderboard.">
 <meta property="og:image" content="https://lqh1106.github.io/mu-bench/assets/intro-teaser.png">
-<link rel="stylesheet" href="assets/site.css?v=28">
-<link rel="stylesheet" href="assets/experience.css?v=28">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/experience.css?v=29">
 <script id="leaderboard-data" type="application/json">
 {
   "source": "mu-Bench Leaderboard (2026-12-12, 30 systems: 30 Tool-Free, 13 Tool-Augmented)",
@@ -51,8 +51,8 @@
   ]
 }
   </script>
-<script src="assets/site.js?v=28" defer></script>
-<script src="assets/experience.js?v=28" defer></script>
+<script src="assets/site.js?v=29" defer></script>
+<script src="assets/experience.js?v=29" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -529,89 +529,55 @@
       </div>
 
       <div class="diag-grid">
-        <!-- Card 1: Cumulative Capability Ablation -->
+        <!-- Card 1: Progressive Difficulty Ablation (SOV-Omni-1-Mini, 4,000 paired runs) -->
         <article class="diag-card spotlight-card" data-reveal style="--stagger:0ms">
           <div class="diag-card-top">
             <div>
-              <span class="card-tag">Cumulative Capability Ablation · MiniCPM-o 4.5</span>
-              <h3>Removing overlap helps — yet 68.6% still fail.</h3>
+              <span class="card-tag">Progressive Difficulty Ablation · SOV-Omni-1-Mini</span>
+              <h3>Text to Full-duplex drops 30–36 pp; 27%–33% still fail in Text.</h3>
             </div>
-            <span class="gain-pill">+11.99 pp JTS</span>
+            <span class="gain-pill" id="ablation-delta-pill">−35.5 pp Pure JTS</span>
           </div>
-          <p class="diag-desc">Three turn-by-turn interventions cumulatively remove concurrency and perception bottlenecks on the 392 Tool-Free cases while preserving spoken inputs and joint completion criteria:</p>
+          <p class="diag-desc"><strong>4,000 paired runs</strong> across all 800 ID-Disorder cases (408 TA + 392 TF). Removing deterministic scaffolds step by step isolates track-specific failure modes from <code>Text</code> to <code>+ Full-duplex</code>:</p>
 
-          <div class="ablation-stepper" role="tablist" aria-label="Ablation intervention stage">
-            <button type="button" class="ablation-btn active" role="tab" aria-selected="true" data-stage="0">0 · Full-Duplex</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="1">1 · + Serialized</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="2">2 · + Identity</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="3">3 · + Semantics</button>
+          <div class="ablation-toolbar">
+            <div class="segmented ablation-track-seg" role="group" aria-label="Ablation evaluation track">
+              <button type="button" data-ablation-track="ta" aria-pressed="true">Tool-Augmented <small>408</small></button>
+              <button type="button" data-ablation-track="tf" aria-pressed="false">Tool-Free <small>392</small></button>
+            </div>
+            <a class="pdf-chip" href="assets/ablation-sov-omni.pdf" target="_blank" rel="noopener">Vector PDF ↗</a>
+          </div>
+
+          <div class="ablation-stepper" role="tablist" aria-label="Ablation difficulty stage">
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="0">Text</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="1">+ Speech</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="2">+ Authority</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="3">+ Identity</button>
+            <button type="button" class="ablation-btn active" role="tab" aria-selected="true" data-stage="4">+ Full-duplex</button>
           </div>
 
           <div class="ablation-visual">
-            <svg viewBox="0 0 520 218" class="ablation-svg" role="img" aria-label="Dual-axis chart of MiniCPM-o 4.5 cumulative ablation stages from 19.39% to 31.38% JTS">
-              <line x1="44" y1="24" x2="486" y2="24" stroke="#eaeef6"/>
-              <line x1="44" y1="76" x2="486" y2="76" stroke="#eaeef6"/>
-              <line x1="44" y1="128" x2="486" y2="128" stroke="#eaeef6"/>
-              <line x1="44" y1="180" x2="486" y2="180" stroke="#cbd5e6"/>
-              <text x="36" y="28" text-anchor="end" class="svg-axis">40%</text>
-              <text x="36" y="80" text-anchor="end" class="svg-axis">26%</text>
-              <text x="36" y="132" text-anchor="end" class="svg-axis">13%</text>
-              <text x="36" y="184" text-anchor="end" class="svg-axis">0%</text>
-              <text x="494" y="28" class="svg-axis">100</text>
-              <text x="494" y="104" class="svg-axis">50</text>
-              <text x="494" y="184" class="svg-axis">0</text>
-
-              <!-- JTS Bars (scale 0..40% -> y 180..24) -->
-              <g class="ablation-bars">
-                <g data-bar="0" class="active">
-                  <rect x="74" y="104.4" width="52" height="75.6" rx="6"/>
-                  <text x="100" y="96" text-anchor="middle" class="bar-num">19.39%</text>
-                </g>
-                <g data-bar="1">
-                  <rect x="180" y="75.5" width="52" height="104.5" rx="6"/>
-                  <text x="206" y="67" text-anchor="middle" class="bar-num">26.79%</text>
-                </g>
-                <g data-bar="2">
-                  <rect x="286" y="64.6" width="52" height="115.4" rx="6"/>
-                  <text x="312" y="56" text-anchor="middle" class="bar-num">29.59%</text>
-                </g>
-                <g data-bar="3">
-                  <rect x="392" y="57.6" width="52" height="122.4" rx="6"/>
-                  <text x="418" y="49" text-anchor="middle" class="bar-num">31.38%</text>
-                </g>
-              </g>
-
-              <!-- Unified Triadic ATC Lines -->
-              <!-- Coordination (Rose): 87.17, 89.92, 89.65, 90.24 -->
-              <polyline class="ablation-line" fill="none" stroke="#b84a5c" stroke-width="2.3" points="100,44.0 206,39.7 312,40.1 418,39.2"/>
-              <!-- Attribution (Cobalt): 36.89, 53.61, 63.35, 61.83 -->
-              <polyline class="ablation-line" fill="none" stroke="#2557f0" stroke-width="2.3" points="100,122.5 206,96.4 312,81.2 418,83.5"/>
-              <!-- Threading (Champagne Gold): 35.95, 51.03, 53.53, 52.11 -->
-              <polyline class="ablation-line" fill="none" stroke="#b57b1c" stroke-width="2.3" points="100,123.9 206,100.4 312,96.5 418,98.7"/>
-
-              <g class="ablation-dots">
-                <circle cx="100" cy="44.0" r="3.6" fill="#b84a5c"/><circle cx="206" cy="39.7" r="3.6" fill="#b84a5c"/><circle cx="312" cy="40.1" r="3.6" fill="#b84a5c"/><circle cx="418" cy="39.2" r="3.6" fill="#b84a5c"/>
-                <circle cx="100" cy="122.5" r="3.6" fill="#2557f0"/><circle cx="206" cy="96.4" r="3.6" fill="#2557f0"/><circle cx="312" cy="81.2" r="3.6" fill="#2557f0"/><circle cx="418" cy="83.5" r="3.6" fill="#2557f0"/>
-                <circle cx="100" cy="123.9" r="3.6" fill="#b57b1c"/><circle cx="206" cy="100.4" r="3.6" fill="#b57b1c"/><circle cx="312" cy="96.5" r="3.6" fill="#b57b1c"/><circle cx="418" cy="98.7" r="3.6" fill="#b57b1c"/>
-              </g>
-
-              <text x="100" y="202" text-anchor="middle" class="svg-stage">Full-duplex</text>
-              <text x="206" y="202" text-anchor="middle" class="svg-stage">+ Serialized</text>
-              <text x="312" y="202" text-anchor="middle" class="svg-stage">+ Identity</text>
-              <text x="418" y="202" text-anchor="middle" class="svg-stage">+ Semantics</text>
-            </svg>
-            <div class="ablation-legend">
-              <span><i class="swatch-jts"></i>JTS (left axis)</span>
-              <span><i class="swatch-a"></i>Attribution</span>
-              <span><i class="swatch-t"></i>Threading</span>
-              <span><i class="swatch-c"></i>Coordination (right axis)</span>
+            <svg id="ablation-svg" viewBox="0 0 540 248" class="ablation-svg" role="img" aria-label="Progressive difficulty ablation chart for SOV-Omni-1-Mini"></svg>
+            <div class="ablation-legend-rows">
+              <div class="ablation-legend">
+                <span><i class="swatch-pure"></i><em id="ablation-legend-primary" style="font-style:normal">Pure JTS (left axis)</em></span>
+                <span id="ablation-legend-raw"><i class="swatch-raw"></i>JTS (unpenalized TA cap)</span>
+              </div>
+              <div class="ablation-legend">
+                <span><i class="swatch-a"></i>Attribution</span>
+                <span><i class="swatch-t"></i>Threading</span>
+                <span><i class="swatch-c"></i>Coordination (right axis)</span>
+              </div>
             </div>
           </div>
 
-          <div class="ablation-callout" id="ablation-callout">
-            <strong>Stage 0 · Full-Duplex Baseline (19.39% JTS)</strong>
-            <p>Overlapping speech and barge-ins severely depress Attribution (36.89%) and Threading (35.95%), even though passive Coordination reaches 87.17%.</p>
+          <div class="ablation-callout" id="ablation-callout" aria-live="polite">
+            <div class="ablation-callout-head">
+              <strong>+ Full-duplex · Live Baseline (Pure JTS 37.25% · JTS 52.70%)</strong>
+            </div>
+            <p>Click any stage tab or bar to inspect step-by-step Pure JTS, JTS, caller-ID error rates, and ATC diagnostics.</p>
           </div>
+          <p class="ablation-footnote">Zero domain regressions across all 20 domains (17/17 TA and 17/19 TF gain; 2 tie). Broken dual axes: <code>0 // 35–80%</code> (JTS) and <code>0 // 50–95%</code> (ATC).</p>
         </article>
 
         <!-- Card 2: Caller Provenance & Factorial Stressors -->
@@ -668,12 +634,12 @@
               <div>
                 <span class="stressor-badge neg">Universal Bottleneck</span>
                 <strong>Population (2–3 → 4–7 users)</strong>
-                <p>Degrades every capable model: −19.6% to −29.5% relative Overall JTS on proprietary agents and −48.0% on MiniCPM-o 4.5.</p>
+                <p>Degrades every capable model (−19.6% to −29.5% relative JTS on proprietary agents); on SOV-Omni-1-Mini, large groups recover the most from full-duplex to Text (+36.3 pp TA Pure JTS; +34.2 pp TF JTS).</p>
               </div>
               <div>
                 <span class="stressor-badge split">Divergent Effect</span>
                 <strong>Follow-up Demands &amp; Acoustics</strong>
-                <p>Repeated clarification helps top agents recover outcomes (+3.1% to +14.6% JTS) while taxing weaker context windows (−27.3% on MiniCPM-o 4.5).</p>
+                <p>Repeated clarification helps top agents recover outcomes (+3.1% to +14.6% JTS); on SOV-Omni-1-Mini TF, weak-context cases benefit more from state scaffolds (+32.7 pp vs. +28.1 pp on strong context).</p>
               </div>
             </div>
           </div>

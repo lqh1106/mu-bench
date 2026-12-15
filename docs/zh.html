@@ -10,8 +10,8 @@
 <meta property="og:title" content="μ-Bench · 多人同场，一局共成">
 <meta property="og:description" content="共享交互语音智能体多用户任务完成评测基准 — 论文 (arXiv:2611.34920)、数据集、代码与榜单。">
 <meta property="og:image" content="https://lqh1106.github.io/mu-bench/assets/intro-teaser.png">
-<link rel="stylesheet" href="assets/site.css?v=28">
-<link rel="stylesheet" href="assets/experience.css?v=28">
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/experience.css?v=29">
 <script id="leaderboard-data" type="application/json">
 {
   "source": "mu-Bench Leaderboard (2026-12-12, 30 systems: 30 Tool-Free, 13 Tool-Augmented)",
@@ -51,8 +51,8 @@
   ]
 }
   </script>
-<script src="assets/site.js?v=28" defer></script>
-<script src="assets/experience.js?v=28" defer></script>
+<script src="assets/site.js?v=29" defer></script>
+<script src="assets/experience.js?v=29" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
@@ -529,84 +529,55 @@
       </div>
 
       <div class="diag-grid">
-        <!-- Card 1: Cumulative Capability Ablation -->
+        <!-- Card 1: Progressive Difficulty Ablation (SOV-Omni-1-Mini, 4,000 paired runs) -->
         <article class="diag-card spotlight-card" data-reveal style="--stagger:0ms">
           <div class="diag-card-top">
             <div>
-              <span class="card-tag">递进式能力消融 · MiniCPM-o 4.5</span>
-              <h3>去掉语音重叠后，仍有 68.6% 失败</h3>
+              <span class="card-tag">递进式难度消融 · SOV-Omni-1-Mini</span>
+              <h3>从文本到全双工骤降 30–36 pp，文本上界仍有 27%–33% 失败</h3>
             </div>
-            <span class="gain-pill">+11.99 pp JTS</span>
+            <span class="gain-pill" id="ablation-delta-pill">−35.5 pp Pure JTS</span>
           </div>
-          <p class="diag-desc">在 392 条无工具用例上保持语音输入和判定标准不变，分三步去掉并发和感知层面的干扰：</p>
+          <p class="diag-desc">覆盖全量 800 条 ID-Disorder 用例（408 TA + 392 TF，共 <strong>4,000 条配对运行</strong>）。从最简 <code>Text</code> 逐级撤去确定性脚手架至 <code>+ Full-duplex</code>，拆解双赛道各自的主导失分源：</p>
 
-          <div class="ablation-stepper" role="tablist" aria-label="消融实验阶段">
-            <button type="button" class="ablation-btn active" role="tab" aria-selected="true" data-stage="0">0 · 全双工基线</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="1">1 · + 轮次串行</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="2">2 · + 身份标签</button>
-            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="3">3 · + 结构语义</button>
+          <div class="ablation-toolbar">
+            <div class="segmented ablation-track-seg" role="group" aria-label="消融评测赛道">
+              <button type="button" data-ablation-track="ta" aria-pressed="true">Tool-Augmented <small>408</small></button>
+              <button type="button" data-ablation-track="tf" aria-pressed="false">Tool-Free <small>392</small></button>
+            </div>
+            <a class="pdf-chip" href="assets/ablation-sov-omni.pdf" target="_blank" rel="noopener">矢量 PDF ↗</a>
+          </div>
+
+          <div class="ablation-stepper" role="tablist" aria-label="消融难度阶段">
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="0">Text</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="1">+ Speech</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="2">+ Authority</button>
+            <button type="button" class="ablation-btn" role="tab" aria-selected="false" data-stage="3">+ Identity</button>
+            <button type="button" class="ablation-btn active" role="tab" aria-selected="true" data-stage="4">+ Full-duplex</button>
           </div>
 
           <div class="ablation-visual">
-            <svg viewBox="0 0 520 218" class="ablation-svg" role="img" aria-label="MiniCPM-o 4.5 递进消融双轴图：JTS 从 19.39% 升至 31.38%">
-              <line x1="44" y1="24" x2="486" y2="24" stroke="#eaeef6"/>
-              <line x1="44" y1="76" x2="486" y2="76" stroke="#eaeef6"/>
-              <line x1="44" y1="128" x2="486" y2="128" stroke="#eaeef6"/>
-              <line x1="44" y1="180" x2="486" y2="180" stroke="#cbd5e6"/>
-              <text x="36" y="28" text-anchor="end" class="svg-axis">40%</text>
-              <text x="36" y="80" text-anchor="end" class="svg-axis">26%</text>
-              <text x="36" y="132" text-anchor="end" class="svg-axis">13%</text>
-              <text x="36" y="184" text-anchor="end" class="svg-axis">0%</text>
-              <text x="494" y="28" class="svg-axis">100</text>
-              <text x="494" y="104" class="svg-axis">50</text>
-              <text x="494" y="184" class="svg-axis">0</text>
-
-              <g class="ablation-bars">
-                <g data-bar="0" class="active">
-                  <rect x="74" y="104.4" width="52" height="75.6" rx="6"/>
-                  <text x="100" y="96" text-anchor="middle" class="bar-num">19.39%</text>
-                </g>
-                <g data-bar="1">
-                  <rect x="180" y="75.5" width="52" height="104.5" rx="6"/>
-                  <text x="206" y="67" text-anchor="middle" class="bar-num">26.79%</text>
-                </g>
-                <g data-bar="2">
-                  <rect x="286" y="64.6" width="52" height="115.4" rx="6"/>
-                  <text x="312" y="56" text-anchor="middle" class="bar-num">29.59%</text>
-                </g>
-                <g data-bar="3">
-                  <rect x="392" y="57.6" width="52" height="122.4" rx="6"/>
-                  <text x="418" y="49" text-anchor="middle" class="bar-num">31.38%</text>
-                </g>
-              </g>
-
-              <polyline class="ablation-line" fill="none" stroke="#b84a5c" stroke-width="2.3" points="100,44.0 206,39.7 312,40.1 418,39.2"/>
-              <polyline class="ablation-line" fill="none" stroke="#2557f0" stroke-width="2.3" points="100,122.5 206,96.4 312,81.2 418,83.5"/>
-              <polyline class="ablation-line" fill="none" stroke="#b57b1c" stroke-width="2.3" points="100,123.9 206,100.4 312,96.5 418,98.7"/>
-
-              <g class="ablation-dots">
-                <circle cx="100" cy="44.0" r="3.6" fill="#b84a5c"/><circle cx="206" cy="39.7" r="3.6" fill="#b84a5c"/><circle cx="312" cy="40.1" r="3.6" fill="#b84a5c"/><circle cx="418" cy="39.2" r="3.6" fill="#b84a5c"/>
-                <circle cx="100" cy="122.5" r="3.6" fill="#2557f0"/><circle cx="206" cy="96.4" r="3.6" fill="#2557f0"/><circle cx="312" cy="81.2" r="3.6" fill="#2557f0"/><circle cx="418" cy="83.5" r="3.6" fill="#2557f0"/>
-                <circle cx="100" cy="123.9" r="3.6" fill="#b57b1c"/><circle cx="206" cy="100.4" r="3.6" fill="#b57b1c"/><circle cx="312" cy="96.5" r="3.6" fill="#b57b1c"/><circle cx="418" cy="98.7" r="3.6" fill="#b57b1c"/>
-              </g>
-
-              <text x="100" y="202" text-anchor="middle" class="svg-stage">全双工基线</text>
-              <text x="206" y="202" text-anchor="middle" class="svg-stage">+ 轮次串行</text>
-              <text x="312" y="202" text-anchor="middle" class="svg-stage">+ 身份标签</text>
-              <text x="418" y="202" text-anchor="middle" class="svg-stage">+ 结构语义</text>
-            </svg>
-            <div class="ablation-legend">
-              <span><i class="swatch-jts"></i>JTS（左轴）</span>
-              <span><i class="swatch-a"></i>归属 (A)</span>
-              <span><i class="swatch-t"></i>线索 (T)</span>
-              <span><i class="swatch-c"></i>协调 (C，右轴)</span>
+            <svg id="ablation-svg" viewBox="0 0 540 248" class="ablation-svg" role="img" aria-label="SOV-Omni-1-Mini 五级递进式难度消融图"></svg>
+            <div class="ablation-legend-rows">
+              <div class="ablation-legend">
+                <span><i class="swatch-pure"></i><em id="ablation-legend-primary" style="font-style:normal">Pure JTS（左轴）</em></span>
+                <span id="ablation-legend-raw"><i class="swatch-raw"></i>JTS（工具赛道未扣错配上帽）</span>
+              </div>
+              <div class="ablation-legend">
+                <span><i class="swatch-a"></i>归属 (Attribution)</span>
+                <span><i class="swatch-t"></i>线索 (Threading)</span>
+                <span><i class="swatch-c"></i>协调 (Coordination，右轴)</span>
+              </div>
             </div>
           </div>
 
-          <div class="ablation-callout" id="ablation-callout">
-            <strong>阶段 0 · 全双工基线（19.39% JTS）</strong>
-            <p>语音重叠和中途打断把归属（36.89%）和线索（35.95%）压得很低，不过被动不插嘴依然能让协调分达到 87.17%。</p>
+          <div class="ablation-callout" id="ablation-callout" aria-live="polite">
+            <div class="ablation-callout-head">
+              <strong>+ Full-duplex · 真实基准（Pure JTS 37.25% · JTS 52.70%）</strong>
+            </div>
+            <p>点击任意阶段按钮或柱体，查看逐步 Pure JTS、JTS、错配用例占比与 ATC 诊断解读。</p>
           </div>
+          <p class="ablation-footnote">20 个领域全线零倒退（TA 17/17 提升；TF 17/19 提升、2 持平）。双断轴标尺：左轴 <code>0 // 35–80%</code>（JTS）、右轴 <code>0 // 50–95%</code>（ATC）。</p>
         </article>
 
         <!-- Card 2: Caller Provenance & Factorial Stressors -->
@@ -663,12 +634,12 @@
               <div>
                 <span class="stressor-badge neg">普遍下降</span>
                 <strong>人数增加（2–3 人 → 4–7 人）</strong>
-                <p>所有模型都会掉分：闭源系统整体 JTS 相对下降 19.6%–29.5%，MiniCPM-o 4.5 相对下降 48.0%。</p>
+                <p>所有模型都会掉分（闭源系统整体 JTS 相对下降 19.6%–29.5%）；在 SOV-Omni-1-Mini 上，4–7 人大群体从全双工恢复到 Text 收益最大（TA Pure JTS +36.3 pp、TF JTS +34.2 pp）。</p>
               </div>
               <div>
                 <span class="stressor-badge split">分化明显</span>
                 <strong>反复追问与真实声学条件</strong>
-                <p>用户多次追问能帮强模型补回结果（JTS +3.1% 至 +14.6%），但对上下文弱的模型反而扣分（MiniCPM-o 4.5 −27.3%）。</p>
+                <p>多次追问能帮强闭源模型补回结果（+3.1% 至 +14.6% JTS）；在 SOV-Omni-1-Mini 无工具消融中，弱语境用例从状态脚手架获益更高（+32.7 pp 对比强语境 +28.1 pp）。</p>
               </div>
             </div>
           </div>

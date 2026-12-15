@@ -16,7 +16,7 @@
 
 **Closed-loop, full-duplex evaluation for voice agents serving multiple users over a shared audio channel.**
 
-[Paper (arXiv)](https://arxiv.org/abs/2611.34920) · [Dataset (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [Project Page](https://lqh1106.github.io/mu-bench/) · [Leaderboard](#leaderboard-snapshot) · [Overview](#benchmark-overview) · [Framework](#how-it-works) · [Evaluation](#evaluation) · [Quick Start](#quick-start) · [Models](#supported-models-and-tracks) · [中文](README.zh-CN.md)
+[Paper (arXiv)](https://arxiv.org/abs/2611.34920) · [Dataset (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [Project Page](https://lqh1106.github.io/mu-bench/) · [Leaderboard](#leaderboard-snapshot) · [Ablation](#progressive-difficulty-ablation) · [Overview](#benchmark-overview) · [Framework](#how-it-works) · [Evaluation](#evaluation) · [Quick Start](#quick-start) · [Models](#supported-models-and-tracks) · [中文](README.zh-CN.md)
 
 </div>
 
@@ -72,6 +72,26 @@ The [interactive Project Page](https://lqh1106.github.io/mu-bench/#leaderboard) 
 | **Freeze-Omni** | Open-weight | 0.0 | 3.2 | — | — | — |
 
 *All 30 systems are reported with full A / T / C per-axis breakdowns in [docs/assets/leaderboard.json](docs/assets/leaderboard.json) and on the [Project Page](https://lqh1106.github.io/mu-bench/#leaderboard). `—` denotes Tool-Free-only open-weight systems without native tool-use evaluation.*
+
+## Progressive Difficulty Ablation
+
+To isolate where real-time voice agents lose multi-user task accuracy, we run a 5-stage paired ablation on **`SOV-Omni-1-Mini`** (the strongest dual-track open-weight model) across all **800 ID-Disorder cases** (`408` Tool-Augmented + `392` Tool-Free = **`4,000` paired runs**). Starting from a text-grounded upper bound (`Text`, with deterministic verbatim transcripts and a thread-grouped dialogue ledger — zero LLM calls, zero leakage), each stage removes one scaffold to add a real-world challenge: direct spoken comprehension (**`+ Speech`**), self-tracked per-user permissions and room presence (**`+ Authority`**), voice-only speaker attribution (**`+ Identity`**), and overlapping real-time speech (**`+ Full-duplex`**).
+
+[![Progressive difficulty ablation of SOV-Omni-1-Mini on Tool-Augmented (n = 408) and Tool-Free (n = 392) tracks from Text to Full-duplex, showing Pure JTS, JTS, and Attribution / Threading / Coordination lines.](assets/figures/ablation-sov-omni.png)](assets/figures/ablation-sov-omni.pdf)
+
+*Progressive difficulty ablation on `SOV-Omni-1-Mini` with broken dual y-axes (`0 // 35–80%` for JTS; `0 // 50–95%` for ATC). Darker blue bars show `Pure JTS` (`JTS` on TF); lighter blue caps on TA show unpenalized `JTS`; solid lines show `Attribution` (green), `Threading` (amber), and `Coordination` (red). Click for the vector PDF.*
+
+| Stage | TA Pure JTS (%) | TA JTS (%) | TA Caller-ID Err. (%) | TA ATC (A / T / C) | TF JTS (%) | TF Step Δ (pp) | TF ATC (A / T / C) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Text`** *(upper bound)* | 72.79 | 76.23 | 4.7 | 83.20 *(75.2 / 87.7 / 86.8)* | 66.58 | — | 82.50 *(65.5 / 85.0 / 97.1)* |
+| **`+ Speech`** | 63.97 | 67.65 | 5.4 | 75.91 *(66.2 / 79.2 / 82.3)* | 54.85 | **−11.73** | 75.47 *(60.0 / 72.5 / 93.8)* |
+| **`+ Authority`** | 59.07 | 65.20 | 10.3 | 76.10 *(66.3 / 81.9 / 80.1)* | 53.06 | −1.79 | 75.92 *(60.9 / 72.6 / 94.3)* |
+| **`+ Identity`** | 40.69 | 53.19 | 33.6 | 67.00 *(57.2 / 70.9 / 72.9)* | 46.17 | **−6.89** | 71.92 *(54.5 / 67.8 / 93.5)* |
+| **`+ Full-duplex`** *(baseline)* | **37.25** | **52.70** | **36.8** | **66.31** *(55.5 / 71.1 / 72.3)* | **36.22** | **−9.95** | **68.47** *(52.8 / 61.6 / 91.0)* |
+
+- **30–36 pp total degradation, yet 27%–33% still fail in `Text`.** Moving from `Text` to `+ Full-duplex` lowers TA Pure JTS by **−35.54 pp** (`p < 10⁻²⁶`) and TF JTS by **−30.36 pp** (`p = 4.6×10⁻²⁵`), with zero domain regressions across all 20 domains (`17/17` TA domains and `17/19` TF domains gain; `2` tie). Even under ideal `Text` scaffolds, `27.2%` of TA tasks and `33.4%` of TF tasks remain unsolved — isolating multi-party planning under privacy and authority constraints as a core reasoning bottleneck.
+- **Divergent dominant failure modes across tracks.** On **Tool-Augmented**, removing speaker identity (`+ Identity`) causes the steepest cliff (**−18.38 pp** Pure JTS, `p < 10⁻⁹`), driving caller-ID error sessions from `10.3%` to `33.6%` (`45 → 277` misattributions) and doubling the `JTS` vs. `Pure JTS` gap. On **Tool-Free**, direct spoken understanding (`+ Speech`, **−11.73 pp**, `p = 1.1×10⁻⁵`) and overlapping turns (`+ Full-duplex`, **−9.95 pp**, `p = 2.2×10⁻⁵`) dominate.
+- **Multimodal context imbalance & large-group scaling.** A controlled TF `Text` run that omitted pre-task background transcripts dropped **−13.27 pp** (`66.58% → 53.32%`, `p = 9.4×10⁻⁸`) because dense dialogue text diluted attention on audio-only opening context. Large groups (`4–7` users) gain the most from scaffolding (**+36.3 pp** TA Pure JTS; **+34.2 pp** TF JTS). See the [interactive ablation explorer](https://lqh1106.github.io/mu-bench/#diagnostics) on the Project Page.
 
 ## Benchmark Overview
 
@@ -282,13 +302,14 @@ All **30 evaluated systems** (6 proprietary realtime agents and 24 open-weight s
 |---|:---:|:---:|:---:|
 | **Proprietary realtime:** OpenAI (`GPT-Realtime-2`), Gemini (`Gemini 3.8 Live`), Grok (`Grok Voice 3.0`), `Seeduplex 3.0`, `Qwen-Audio-3.1-Live` | ✓ | ✓ | — |
 | **Proprietary realtime (with ablations):** `MOSS-Live-1.1` | ✓ | ✓ | ✓ |
-| **Open-weight (TF + TA):** `SOV-Omni-1-Mini`, `Qwen3-Omni-30B-A3B`, `Fun-Audio-Chat-8B`, `LFM3-Omni-2B`, `Step-Audio-2-mini`, `Sage-Interaction` (`sage`), `Sage-Interaction (DeepSeek-V4.1-Flash)` (`sage_tools`) | ✓ | ✓ | — |
+| **Open-weight (TF + TA + ablations):** `SOV-Omni-1-Mini` | ✓ | ✓ | ✓ |
+| **Open-weight (TF + TA):** `Qwen3-Omni-30B-A3B`, `Fun-Audio-Chat-8B`, `LFM3-Omni-2B`, `Step-Audio-2-mini`, `Sage-Interaction` (`sage`), `Sage-Interaction (DeepSeek-V4.1-Flash)` (`sage_tools`) | ✓ | ✓ | — |
 | **Open-weight (TF + ablations):** `MiniCPM-o 4.5` | ✓ | — | ✓ |
 | **Open-weight (TF):** `MiMo-Audio-7B`, `Sophon-Realtime-4B`, `Ming-Lite-Omni-1.5`, `Kimi-Audio-7B`, `Raon-Speech`, `PersonaPlex`, `Lychee-FD`, `VITA-Audio-Boost`, `Moshi`, `Haru-4B`, `BayLing-Duplex`, `Voila`, `FLM-Audio`, `F-Actor`, `Caramel-1`, `Freeze-Omni` | ✓ | — | — |
 
 [Model deployment](docs/MODELS.md) provides checkpoint references, `configs/models/<model>.json` templates (including `sage.json` and `sage_tools.json`), isolated environments and provider configuration. Availability and capacity depend on the configured endpoint.
 
-**Capability ablations.** Three cumulative conditions preserve the task goals and source material: **serial turns → serial + identity → serial + identity + structured semantics**. The 1,176 transformed cases are shared across models; MiniCPM and MOSS implement the required auxiliary-input transports. [Settings and verified delivery →](docs/USAGE.md#capability-ablations)
+**Capability ablations.** Cumulative difficulty ladders preserve task goals and source material while isolating acoustic overlap, speaker attribution, governance/presence state, and verbatim dialogue transcripts (`Text → + Speech → + Authority → + Identity → + Full-duplex` across all 800 cases on `SOV-Omni-1-Mini`, plus 1,176 shared serial/identity/semantic ablation cases supported by `MiniCPM-o 4.5` and `MOSS-Live-1.1`). [Settings and verified delivery →](docs/USAGE.md#capability-ablations)
 
 **Text diagnostics.** An optional streaming text track uses speaker-name-labeled utterances, logical-time prefix interruption and the same virtual tools. It needs no speech services or GPU. The default tested chat model is `qwen3.8-flash`. [Text setup and interpretation →](docs/TEXT_TRACK.md)
 

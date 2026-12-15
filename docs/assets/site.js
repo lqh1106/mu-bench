@@ -941,63 +941,433 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
   setActive('Grok Voice 3.0');
 })();
 
-// Cumulative Capability Ablation Interactive Stepper
+// Progressive Difficulty Ablation Explorer (SOV-Omni-1-Mini, Dual-Track 408 TA + 392 TF)
 (() => {
-  const stages = IS_ZH
-    ? [
+  const svg = document.getElementById('ablation-svg');
+  const callout = document.getElementById('ablation-callout');
+  const deltaPill = document.getElementById('ablation-delta-pill');
+  const primaryLegendText = document.getElementById('ablation-legend-primary');
+  const rawLegendItem = document.getElementById('ablation-legend-raw');
+  const trackBtns = Array.from(document.querySelectorAll('[data-ablation-track]'));
+  const stageBtns = Array.from(document.querySelectorAll('.ablation-btn[data-stage]'));
+  if (!svg || !callout || !stageBtns.length) return;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const makeEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== null) el.textContent = text;
+    return el;
+  };
+
+  const DATA = {
+    ta: {
+      pill: IS_ZH ? '−35.5 pp Pure JTS' : '−35.5 pp Pure JTS',
+      hasCap: true,
+      stages: [
         {
-          title: '阶段 0 · 全双工基线（19.39% JTS）',
-          body: '语音重叠和中途打断把归属（36.89%）和线索（35.95%）压得很低，不过被动不插嘴依然能让协调分达到 87.17%。'
+          label: 'Text',
+          pure: 297 / 408 * 100,
+          jts: 311 / 408 * 100,
+          pureStr: '72.79%',
+          jtsStr: '76.23%',
+          stepDelta: null,
+          misattrPct: '4.7%',
+          misattrCount: 19,
+          a: 75.15,
+          t: 87.68,
+          c: 86.76,
+          atc: 83.20,
+          title: IS_ZH ? 'Text · 文本上界（Pure JTS 72.79% · JTS 76.23%）' : 'Text · Upper Bound (Pure JTS 72.79% · JTS 76.23%)',
+          body: IS_ZH
+            ? '每轮语音后提供确定性逐字原话与跨线程账本（零 LLM、零泄漏），错配用例降至 4.7%（19 次）。即便如此，仍有 27.2% 的多人工具任务无法完成，体现基座模型的多方联合规划上限。'
+            : 'Deterministic verbatim transcripts and a thread-grouped dialogue ledger (zero LLM calls, zero leakage) cut caller-ID error sessions to 4.7% (19 errors). Yet 27.2% of multi-user tool tasks still fail — isolating core planning limits.'
         },
         {
-          title: '阶段 1 · + 轮次串行化（26.79% JTS · +7.40 pp）',
-          body: '把重叠语音改成逐轮输入，就拿到了超过 60% 的总提升，归属（+16.72 pp）和线索（+15.08 pp）同步上涨。'
+          label: '+ Speech',
+          pure: 261 / 408 * 100,
+          jts: 276 / 408 * 100,
+          pureStr: '63.97%',
+          jtsStr: '67.65%',
+          stepDelta: '−8.82 pp',
+          misattrPct: '5.4%',
+          misattrCount: 27,
+          a: 66.22,
+          t: 79.19,
+          c: 82.33,
+          atc: 75.91,
+          title: IS_ZH ? '+ Speech · 叠加直接口语理解（Pure JTS 63.97% · −8.82 pp）' : '+ Speech · Direct Spoken Comprehension (Pure JTS 63.97% · −8.82 pp)',
+          body: IS_ZH
+            ? '撤去对话逐字转写与账本后，Pure JTS 显著下跌 8.82 pp（p = 0.00061），归属（75.2 → 66.2）与线索（87.7 → 79.2）同步回落，但身份与权限提示仍将错配用例控制在 5.4%。'
+            : 'Removing verbatim transcripts and the dialogue ledger lowers Pure JTS by 8.82 pp (p = 0.00061) as Attribution (75.2 → 66.2) and Threading (87.7 → 79.2) drop, while speaker/authority scaffolds keep caller-ID errors at 5.4%.'
         },
         {
-          title: '阶段 2 · + 身份元信息（29.59% JTS · +2.80 pp）',
-          body: '直接告诉模型每句话的说话人、受话人和需求归属后，归属升到 63.35%、线索升到 53.53%，但大部分会话仍然失败。'
+          label: '+ Authority',
+          pure: 241 / 408 * 100,
+          jts: 266 / 408 * 100,
+          pureStr: '59.07%',
+          jtsStr: '65.20%',
+          stepDelta: '−4.90 pp',
+          misattrPct: '10.3%',
+          misattrCount: 45,
+          a: 66.32,
+          t: 81.87,
+          c: 80.11,
+          atc: 76.10,
+          title: IS_ZH ? '+ Authority · 叠加权限与隐私管理（Pure JTS 59.07% · −4.90 pp）' : '+ Authority · Per-User Authority Tracking (Pure JTS 59.07% · −4.90 pp)',
+          body: IS_ZH
+            ? '撤去声明态角色与初始权限清单后，模型需自行维护各参与者的授权边界：Pure JTS 再降 4.90 pp（p = 0.067），含 caller_id 错配的用例占比几乎翻倍（5.4% → 10.3%，27 → 45 次）。'
+            : 'Removing declared roles and initial permission grants forces self-tracked access control: Pure JTS drops 4.90 pp (p = 0.067) and caller-ID error sessions nearly double (5.4% → 10.3%, 27 → 45 errors).'
         },
         {
-          title: '阶段 3 · + 结构化语义（31.38% JTS · +1.79 pp）',
-          body: '哪怕去掉并发重叠，再补齐身份路由和结构化目标/约束，仍有 68.62% 的用例完不成——说明瓶颈主要在多方规划和状态维护本身。'
+          label: '+ Identity',
+          pure: 166 / 408 * 100,
+          jts: 217 / 408 * 100,
+          pureStr: '40.69%',
+          jtsStr: '53.19%',
+          stepDelta: '−18.38 pp',
+          misattrPct: '33.6%',
+          misattrCount: 277,
+          a: 57.16,
+          t: 70.92,
+          c: 72.93,
+          atc: 67.00,
+          title: IS_ZH ? '+ Identity · 工具赛道最大断崖（Pure JTS 40.69% · −18.38 pp）' : '+ Identity · Steepest Tool-Use Cliff (Pure JTS 40.69% · −18.38 pp)',
+          body: IS_ZH
+            ? '撤去说话人身份元信息、改由声纹归因时，工具增强赛道发生全场最陡峭暴跌：Pure JTS 断崖跌去 18.38 pp（p < 10⁻⁹），错配用例骤升至 33.6%（277 次），JTS 与 Pure JTS 剪刀差骤扩至 12.5 pp。'
+            : 'Requiring voice-only speaker attribution triggers the steepest cliff on Tool-Augmented: Pure JTS plunges 18.38 pp (p < 10⁻⁹), caller-ID error sessions jump to 33.6% (277 errors), and the JTS vs. Pure JTS gap widens to 12.5 pp.'
+        },
+        {
+          label: '+ Full-duplex',
+          pure: 152 / 408 * 100,
+          jts: 215 / 408 * 100,
+          pureStr: '37.25%',
+          jtsStr: '52.70%',
+          stepDelta: '−3.43 pp',
+          misattrPct: '36.8%',
+          misattrCount: 236,
+          a: 55.52,
+          t: 71.14,
+          c: 72.26,
+          atc: 66.31,
+          title: IS_ZH ? '+ Full-duplex · 真实基准（Pure JTS 37.25% · JTS 52.70%）' : '+ Full-duplex · Live Baseline (Pure JTS 37.25% · JTS 52.70%)',
+          body: IS_ZH
+            ? '恢复真实多用户实时语音重叠后，因工具调用天然切分节奏，相对串行仅温和再降 3.43 pp（p = 0.211）；但较 Text 上界累计骤降 35.54 pp（p < 10⁻²⁶），36.8% 会话出现 caller_id 错配。'
+            : 'Restoring overlapping full-duplex speech adds a modest −3.43 pp drop (p = 0.211) as tool calls naturally pace turns, totaling −35.54 pp from Text (p < 10⁻²⁶) with 36.8% of sessions showing caller-ID errors.'
         }
       ]
-    : [
+    },
+    tf: {
+      pill: IS_ZH ? '−30.4 pp JTS' : '−30.4 pp JTS',
+      hasCap: false,
+      stages: [
         {
-          title: 'Stage 0 · Full-Duplex Baseline (19.39% JTS)',
-          body: 'Overlapping speech and barge-ins severely depress Attribution (36.89%) and Threading (35.95%), even though passive Coordination reaches 87.17%.'
+          label: 'Text',
+          pure: 261 / 392 * 100,
+          jts: 261 / 392 * 100,
+          pureStr: '66.58%',
+          jtsStr: '66.58%',
+          stepDelta: null,
+          a: 65.45,
+          t: 85.00,
+          c: 97.05,
+          atc: 82.50,
+          title: IS_ZH ? 'Text · 文本上界（JTS 66.58% · ATC 82.50%）' : 'Text · Upper Bound (JTS 66.58% · ATC 82.50%)',
+          body: IS_ZH
+            ? '补齐开场背景录音文本与逐字对话账本后达 66.58%（无背景文本对照仅 53.32%，差 +13.27 pp，p = 9.4×10⁻⁸）。即便在理想文本条件下，仍有 33.4% 的多人纯对话任务解不出来。'
+            : 'Pairing verbatim dialogue ledgers with pre-task background transcripts reaches 66.58% (omitting background text drops −13.27 pp to 53.32%, p = 9.4×10⁻⁸). Still, 33.4% of multi-user dialogue tasks remain unsolved in Text.'
         },
         {
-          title: 'Stage 1 · + Serialized Turns (26.79% JTS · +7.40 pp)',
-          body: 'Converting overlapping speech into sequential turns delivers over 60% of the total ablation gain, lifting Attribution (+16.72 pp) and Threading (+15.08 pp) in tandem.'
+          label: '+ Speech',
+          pure: 215 / 392 * 100,
+          jts: 215 / 392 * 100,
+          pureStr: '54.85%',
+          jtsStr: '54.85%',
+          stepDelta: '−11.73 pp',
+          a: 60.03,
+          t: 72.54,
+          c: 93.84,
+          atc: 75.47,
+          title: IS_ZH ? '+ Speech · 纯对话最大单步跌幅（JTS 54.85% · −11.73 pp）' : '+ Speech · Largest Dialogue-Only Drop (JTS 54.85% · −11.73 pp)',
+          body: IS_ZH
+            ? '撤去逐字转写与线程账本后，无工具赛道遭遇全场最大单步跌幅 −11.73 pp（−77 / +31，p = 1.1×10⁻⁵），线索保持（T）从 85.00% 急降至 72.54%。'
+            : 'Removing clean transcripts and the thread ledger produces the steepest single-step drop on Tool-Free (−11.73 pp, −77 / +31, p = 1.1×10⁻⁵), pulling Threading down from 85.00% to 72.54%.'
         },
         {
-          title: 'Stage 2 · + Identity Metadata (29.59% JTS · +2.80 pp)',
-          body: 'Supplying turn-level speaker, addressee, and request-owner tags raises downstream Attribution to 63.35% and Threading to 53.53%, yet most multi-user sessions still fail.'
+          label: '+ Authority',
+          pure: 208 / 392 * 100,
+          jts: 208 / 392 * 100,
+          pureStr: '53.06%',
+          jtsStr: '53.06%',
+          stepDelta: '−1.79 pp',
+          a: 60.86,
+          t: 72.59,
+          c: 94.32,
+          atc: 75.92,
+          title: IS_ZH ? '+ Authority · 撤去在场状态提示（JTS 53.06% · −1.79 pp）' : '+ Authority · Room Presence & Role Tracking (JTS 53.06% · −1.79 pp)',
+          body: IS_ZH
+            ? '无工具赛道不涉及工具 ACL 校验，撤去房间在场成员与角色提示仅带来 −1.79 pp 轻微波动（p = 0.489），三项 ATC 指标基本稳定。'
+            : 'Without executable tool ACLs, removing room-presence and role tags causes only a minor −1.79 pp shift (p = 0.489), keeping A / T / C nearly steady.'
         },
         {
-          title: 'Stage 3 · + Structured Semantics (31.38% JTS · +1.79 pp)',
-          body: 'Even with serialized turns, explicit speaker routing, and structured goal/constraint frames, 68.62% of sessions remain unsolved — isolating multi-party planning as an open challenge.'
+          label: '+ Identity',
+          pure: 181 / 392 * 100,
+          jts: 181 / 392 * 100,
+          pureStr: '46.17%',
+          jtsStr: '46.17%',
+          stepDelta: '−6.89 pp',
+          a: 54.50,
+          t: 67.77,
+          c: 93.50,
+          atc: 71.92,
+          title: IS_ZH ? '+ Identity · 声纹说话人归因（JTS 46.17% · −6.89 pp）' : '+ Identity · Voice-Only Speaker Attribution (JTS 46.17% · −6.89 pp)',
+          body: IS_ZH
+            ? '改由纯声纹识别说话人后，无工具 JTS 显著下跌 6.89 pp（−55 / +28，p = 0.0040），归属（A）从 60.86% 降至 54.50%，线索（T）从 72.59% 降至 67.77%。'
+            : 'Relying on voice alone for speaker attribution lowers Tool-Free JTS by 6.89 pp (−55 / +28, p = 0.0040), reducing Attribution (60.86% → 54.50%) and Threading (72.59% → 67.77%).'
+        },
+        {
+          label: '+ Full-duplex',
+          pure: 142 / 392 * 100,
+          jts: 142 / 392 * 100,
+          pureStr: '36.22%',
+          jtsStr: '36.22%',
+          stepDelta: '−9.95 pp',
+          a: 52.79,
+          t: 61.58,
+          c: 91.04,
+          atc: 68.47,
+          title: IS_ZH ? '+ Full-duplex · 重叠全双工基准（JTS 36.22% · −9.95 pp）' : '+ Full-duplex · Overlapping Live Baseline (JTS 36.22% · −9.95 pp)',
+          body: IS_ZH
+            ? '恢复真实多用户语音重叠与打断后，纯口语对话再次暴跌 9.95 pp（−61 / +22，p = 2.2×10⁻⁵），较 Text 上界累计跌去 30.36 pp（p = 4.6×10⁻²⁵），大群体（4–7 人）受损尤为明显。'
+            : 'Restoring real-time barge-ins and overlapping voices triggers a second major drop (−9.95 pp, −61 / +22, p = 2.2×10⁻⁵), totaling −30.36 pp from Text (p = 4.6×10⁻²⁵) with large groups hit hardest.'
         }
-      ];
+      ]
+    }
+  };
 
-  const callout = document.getElementById('ablation-callout');
-  const btns = document.querySelectorAll('.ablation-btn');
-  const barGroups = document.querySelectorAll('.ablation-bars g[data-bar]');
-  if (!callout || !btns.length) return;
+  let curTrack = 'ta';
+  let curStage = 4; // Default highlight: + Full-duplex (bold real-world baseline)
 
-  function setStage(idx) {
-    btns.forEach((b, i) => {
-      b.classList.toggle('active', i === idx);
-      b.setAttribute('aria-selected', String(i === idx));
-    });
-    barGroups.forEach((g, i) => g.classList.toggle('active', i === idx));
-    callout.querySelector('strong').textContent = stages[idx].title;
-    callout.querySelector('p').textContent = stages[idx].body;
+  const X_L = 48;
+  const X_R = 492;
+  const CX = [92, 181, 270, 359, 448];
+  const BAR_W = 46;
+  const Y_TOP_0 = 16;
+  const Y_TOP_1 = 164; // range 32..84 (left) / 47..99 (right), span 52 -> height 148
+  const Y_BOT_0 = 176; // 12px broken-axis gap
+  const Y_BOT_1 = 212; // 0% baseline (36px lower band for crisp bar values)
+
+  const yLeft = (v) => Y_TOP_1 - ((v - 32) / 52) * (Y_TOP_1 - Y_TOP_0);
+  const yRight = (v) => Y_TOP_1 - ((v - 47) / 52) * (Y_TOP_1 - Y_TOP_0);
+
+  function renderCallout() {
+    const t = DATA[curTrack];
+    const s = t.stages[curStage];
+    const pills = [];
+    if (t.hasCap) {
+      pills.push(`<span class="ablation-pill">Pure JTS ${s.pureStr}</span>`);
+      pills.push(`<span class="ablation-pill">JTS ${s.jtsStr}</span>`);
+      pills.push(`<span class="ablation-pill">${IS_ZH ? '错配用例' : 'Caller-ID Err.'} ${s.misattrPct}</span>`);
+    } else {
+      pills.push(`<span class="ablation-pill">JTS ${s.pureStr}</span>`);
+      pills.push(`<span class="ablation-pill">ATC ${s.atc.toFixed(1)}%</span>`);
+    }
+    if (s.stepDelta) {
+      pills.push(`<span class="ablation-pill is-drop">${IS_ZH ? '步进' : 'Step'} ${s.stepDelta}</span>`);
+    }
+    callout.innerHTML = `<div class="ablation-callout-head">
+      <strong>${s.title}</strong>
+      <div class="ablation-pills">${pills.join('')}</div>
+    </div>
+    <p>${s.body}</p>`;
   }
 
-  btns.forEach((b) => b.addEventListener('click', () => setStage(Number(b.dataset.stage))));
-  barGroups.forEach((g) => g.addEventListener('click', () => setStage(Number(g.dataset.bar))));
+  function renderChart() {
+    const t = DATA[curTrack];
+    const stages = t.stages;
+    svg.innerHTML = '';
+
+    if (deltaPill) deltaPill.textContent = t.pill;
+    if (primaryLegendText) {
+      primaryLegendText.textContent = t.hasCap
+        ? (IS_ZH ? 'Pure JTS（左轴）' : 'Pure JTS (left axis)')
+        : (IS_ZH ? 'JTS（左轴）' : 'JTS (left axis)');
+    }
+    if (rawLegendItem) rawLegendItem.hidden = !t.hasCap;
+
+    // 1. Aligned horizontal gridlines (35<->50, 50<->65, 65<->80, 80<->95)
+    const ticks = [
+      [35, 50],
+      [50, 65],
+      [65, 80],
+      [80, 95]
+    ];
+    for (const [vl, vr] of ticks) {
+      const y = yLeft(vl);
+      svg.append(makeEl('line', { x1: X_L, y1: y.toFixed(1), x2: X_R, y2: y.toFixed(1), stroke: '#e8edf5', 'stroke-width': 1 }));
+      svg.append(makeEl('text', { x: X_L - 8, y: (y + 3.5).toFixed(1), 'text-anchor': 'end', class: 'svg-axis' }, `${vl}%`));
+      svg.append(makeEl('text', { x: X_R + 8, y: (y + 3.5).toFixed(1), 'text-anchor': 'start', class: 'svg-axis' }, `${vr}%`));
+    }
+
+    // 0% baseline & labels
+    svg.append(makeEl('line', { x1: X_L, y1: Y_BOT_1, x2: X_R, y2: Y_BOT_1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.append(makeEl('text', { x: X_L - 8, y: Y_BOT_1 + 3.5, 'text-anchor': 'end', class: 'svg-axis' }, '0%'));
+    svg.append(makeEl('text', { x: X_R + 8, y: Y_BOT_1 + 3.5, 'text-anchor': 'start', class: 'svg-axis' }, '0%'));
+
+    // Broken vertical spines + crisp parallel diagonal '//' break marks
+    const spineColor = '#94a3b8';
+    svg.append(makeEl('line', { x1: X_L, y1: Y_TOP_0, x2: X_L, y2: Y_TOP_1, stroke: spineColor, 'stroke-width': 1.2 }));
+    svg.append(makeEl('line', { x1: X_L, y1: Y_BOT_0, x2: X_L, y2: Y_BOT_1, stroke: spineColor, 'stroke-width': 1.2 }));
+    svg.append(makeEl('line', { x1: X_R, y1: Y_TOP_0, x2: X_R, y2: Y_TOP_1, stroke: spineColor, 'stroke-width': 1.2 }));
+    svg.append(makeEl('line', { x1: X_R, y1: Y_BOT_0, x2: X_R, y2: Y_BOT_1, stroke: spineColor, 'stroke-width': 1.2 }));
+    for (const sx of [X_L, X_R]) {
+      svg.append(makeEl('line', { x1: sx - 5, y1: Y_TOP_1 + 4, x2: sx + 5, y2: Y_TOP_1 - 4, stroke: '#475569', 'stroke-width': 1.3 }));
+      svg.append(makeEl('line', { x1: sx - 5, y1: Y_BOT_0 + 4, x2: sx + 5, y2: Y_BOT_0 - 4, stroke: '#475569', 'stroke-width': 1.3 }));
+    }
+
+    // Rotated outer axis titles
+    svg.append(makeEl('text', {
+      x: 12, y: 112, 'text-anchor': 'middle',
+      transform: 'rotate(-90 12 112)', class: 'svg-axis-title'
+    }, 'JTS (%)'));
+    svg.append(makeEl('text', {
+      x: 528, y: 112, 'text-anchor': 'middle',
+      transform: 'rotate(90 528 112)', class: 'svg-axis-title'
+    }, 'ATC (%)'));
+
+    // 2. Interactive bar columns (upper segment + lower base segment with centered numeric label)
+    const colsG = makeEl('g', { class: 'abl-cols' });
+    stages.forEach((s, i) => {
+      const cx = CX[i];
+      const bx = cx - BAR_W / 2;
+      const g = makeEl('g', {
+        class: `abl-col${i === curStage ? ' is-active' : ''}`,
+        tabindex: '0',
+        role: 'button',
+        'data-col': i,
+        'aria-label': `${s.label}: ${t.hasCap ? `Pure JTS ${s.pure.toFixed(1)}%, JTS ${s.jts.toFixed(1)}%` : `JTS ${s.pure.toFixed(1)}%`}`
+      });
+
+      // Column hover/active backdrop
+      g.append(makeEl('rect', {
+        x: cx - 38, y: Y_TOP_0, width: 76, height: Y_BOT_1 - Y_TOP_0, rx: 8, class: 'abl-col-bg'
+      }));
+
+      const yPure = yLeft(s.pure);
+      const yRaw = yLeft(s.jts);
+      if (t.hasCap && s.jts > s.pure) {
+        g.append(makeEl('rect', {
+          x: bx, y: yRaw.toFixed(1), width: BAR_W, height: Math.max(1, yPure - yRaw).toFixed(1),
+          rx: 3, class: 'abl-bar-cap'
+        }));
+      }
+      // Upper bar segment (clamped cleanly to broken-axis floor Y_TOP_1)
+      g.append(makeEl('rect', {
+        x: bx, y: yPure.toFixed(1), width: BAR_W, height: Math.max(2, Y_TOP_1 - yPure).toFixed(1),
+        rx: t.hasCap && s.jts > s.pure ? 0 : 3, class: 'abl-bar-pure'
+      }));
+      // Lower base segment below break
+      g.append(makeEl('rect', {
+        x: bx, y: Y_BOT_0, width: BAR_W, height: Y_BOT_1 - Y_BOT_0, class: 'abl-bar-pure'
+      }));
+      // Bar value centered inside lower blue base band; bold Full-duplex (and active column)
+      g.append(makeEl('text', {
+        x: cx, y: (Y_BOT_0 + Y_BOT_1) / 2 + 4.2, 'text-anchor': 'middle',
+        class: `abl-base-num${i === 4 ? ' is-bold' : ''}`
+      }, s.pure.toFixed(1)));
+
+      // X-axis stage label
+      g.append(makeEl('text', {
+        x: cx, y: 232, 'text-anchor': 'middle',
+        class: `svg-stage${i === curStage ? ' is-active' : ''}`
+      }, s.label));
+
+      const activate = () => setStage(i);
+      g.addEventListener('click', activate);
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate();
+        }
+      });
+      colsG.append(g);
+    });
+    svg.append(colsG);
+
+    // 3. Three opaque Google-colored ATC lines + white-outlined markers (non-blocking pointer events)
+    const linesG = makeEl('g', { style: 'pointer-events:none' });
+    const series = [
+      { key: 'a', color: '#34a853', shape: 'circle' },
+      { key: 't', color: '#f4b400', shape: 'square' },
+      { key: 'c', color: '#ea4335', shape: 'triangle' }
+    ];
+    for (const ser of series) {
+      const pts = stages.map((s, i) => `${CX[i]},${yRight(s[ser.key]).toFixed(1)}`).join(' ');
+      linesG.append(makeEl('polyline', {
+        fill: 'none', stroke: ser.color, 'stroke-width': 2.4,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round', points: pts
+      }));
+      stages.forEach((s, i) => {
+        const cx = CX[i];
+        const cy = yRight(s[ser.key]);
+        const active = i === curStage;
+        if (ser.shape === 'circle') {
+          linesG.append(makeEl('circle', {
+            cx, cy: cy.toFixed(1), r: active ? 5.2 : 4.2,
+            fill: ser.color, stroke: '#ffffff', 'stroke-width': 1.5
+          }));
+        } else if (ser.shape === 'square') {
+          const sz = active ? 9.2 : 7.6;
+          linesG.append(makeEl('rect', {
+            x: (cx - sz / 2).toFixed(1), y: (cy - sz / 2).toFixed(1), width: sz, height: sz, rx: 1.2,
+            fill: ser.color, stroke: '#ffffff', 'stroke-width': 1.5
+          }));
+        } else {
+          const r = active ? 5.8 : 4.8;
+          const tri = `${cx},${(cy - r).toFixed(1)} ${(cx - r * 0.95).toFixed(1)},${(cy + r * 0.78).toFixed(1)} ${(cx + r * 0.95).toFixed(1)},${(cy + r * 0.78).toFixed(1)}`;
+          linesG.append(makeEl('polygon', {
+            points: tri, fill: ser.color, stroke: '#ffffff', 'stroke-width': 1.4, 'stroke-linejoin': 'round'
+          }));
+        }
+      });
+    }
+    svg.append(linesG);
+
+    svg.setAttribute(
+      'aria-label',
+      curTrack === 'ta'
+        ? (IS_ZH ? 'SOV-Omni-1-Mini 工具增强赛道五级递进式消融图：Pure JTS 从 72.8% 降至 37.3%' : 'SOV-Omni-1-Mini Tool-Augmented progressive difficulty ablation: Pure JTS drops from 72.8% to 37.3%')
+        : (IS_ZH ? 'SOV-Omni-1-Mini 无工具赛道五级递进式消融图：JTS 从 66.6% 降至 36.2%' : 'SOV-Omni-1-Mini Tool-Free progressive difficulty ablation: JTS drops from 66.6% to 36.2%')
+    );
+  }
+
+  function syncButtons() {
+    trackBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ablationTrack === curTrack)));
+    stageBtns.forEach((b, i) => {
+      b.classList.toggle('active', i === curStage);
+      b.setAttribute('aria-selected', String(i === curStage));
+    });
+  }
+
+  function setStage(idx) {
+    curStage = idx;
+    syncButtons();
+    renderChart();
+    renderCallout();
+  }
+
+  function setTrack(track) {
+    if (!DATA[track]) return;
+    curTrack = track;
+    syncButtons();
+    renderChart();
+    renderCallout();
+  }
+
+  trackBtns.forEach((b) => b.addEventListener('click', () => setTrack(b.dataset.ablationTrack)));
+  stageBtns.forEach((b) => b.addEventListener('click', () => setStage(Number(b.dataset.stage))));
+
+  setTrack('ta');
 })();
 
 // Interactive 20-Domain Explorer (51 TA + 49 TF = 100 base scenarios)

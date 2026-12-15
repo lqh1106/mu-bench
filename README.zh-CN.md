@@ -16,7 +16,7 @@
 
 **在共享音频频道中，以闭环、全双工交互评测语音助手服务多位用户的能力。**
 
-[论文 (arXiv)](https://arxiv.org/abs/2611.34920) · [数据集 (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [项目主页](https://lqh1106.github.io/mu-bench/zh.html) · [榜单速览](#榜单速览) · [概览](#benchmark-概览) · [框架](#运行与评估框架) · [评分机制](#如何评价) · [快速开始](#快速开始) · [模型适配](#支持的模型与实验设置) · [English](README.md)
+[论文 (arXiv)](https://arxiv.org/abs/2611.34920) · [数据集 (Hugging Face)](https://huggingface.co/datasets/linqihao/mu-bench) · [项目主页](https://lqh1106.github.io/mu-bench/zh.html) · [榜单速览](#榜单速览) · [消融实验](#递进式难度消融) · [概览](#benchmark-概览) · [框架](#运行与评估框架) · [评分机制](#如何评价) · [快速开始](#快速开始) · [模型适配](#支持的模型与实验设置) · [English](README.md)
 
 </div>
 
@@ -72,6 +72,26 @@
 | **Freeze-Omni** | 开源 | 0.0 | 3.2 | — | — | — |
 
 *全部 30 个评测系统的完整 A / T / C 分项数据详见 [docs/assets/leaderboard.json](docs/assets/leaderboard.json) 与 [项目主页](https://lqh1106.github.io/mu-bench/zh.html#leaderboard)。`—` 表示仅测无工具赛道的开源语音模型（未测工具增强赛道）。*
+
+## 递进式难度消融
+
+为精确拆解多用户实时语音交互中的失分瓶颈，我们在同时支持双赛道的开源最强模型 **`SOV-Omni-1-Mini`** 上完成了全量 **800 条 ID-Disorder 用例**（`408` 条工具增强 + `392` 条无工具，五阶段共 **`4,000` 条严格配对运行**）的递进式消融实验。从提供确定性逐字转写与跨线程对话账本的最简文本上界（**`Text`**，零 LLM 调用、零信息泄漏）出发，逐级撤去脚手架以叠加真实交互难度：直接口语理解（**`+ Speech`**）、自主权限与在场边界管理（**`+ Authority`**）、仅凭声纹的说话人归因（**`+ Identity`**），直至多用户实时重叠打断的全双工基准（**`+ Full-duplex`**）。
+
+[![SOV-Omni-1-Mini 在工具增强（n = 408）与无工具（n = 392）双赛道上从 Text 到 Full-duplex 的五级递进式难度消融图，展示 Pure JTS、JTS 及归属/线索/协调三项折线。](assets/figures/ablation-sov-omni.png)](assets/figures/ablation-sov-omni.pdf)
+
+*`SOV-Omni-1-Mini` 双赛道反序递进式难度消融（双断轴：左轴 JTS `0 // 35–80%`，右轴 ATC `0 // 50–95%`）。深蓝柱表示 `Pure JTS`（无工具赛道为 `JTS`），工具增强赛道浅蓝上帽表示未剔除错配前的 `JTS`，三条实线分别对应 `Attribution`（绿）、`Threading`（黄）与 `Coordination`（红）。点击查看矢量 PDF。*
+
+| 难度阶段 | TA Pure JTS (%) | TA JTS (%) | TA 错配用例 (%) | TA ATC (A / T / C) | TF JTS (%) | TF 步进变化 (pp) | TF ATC (A / T / C) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Text`** *（文本上界）* | 72.79 | 76.23 | 4.7 | 83.20 *(75.2 / 87.7 / 86.8)* | 66.58 | — | 82.50 *(65.5 / 85.0 / 97.1)* |
+| **`+ Speech`** | 63.97 | 67.65 | 5.4 | 75.91 *(66.2 / 79.2 / 82.3)* | 54.85 | **−11.73** | 75.47 *(60.0 / 72.5 / 93.8)* |
+| **`+ Authority`** | 59.07 | 65.20 | 10.3 | 76.10 *(66.3 / 81.9 / 80.1)* | 53.06 | −1.79 | 75.92 *(60.9 / 72.6 / 94.3)* |
+| **`+ Identity`** | 40.69 | 53.19 | 33.6 | 67.00 *(57.2 / 70.9 / 72.9)* | 46.17 | **−6.89** | 71.92 *(54.5 / 67.8 / 93.5)* |
+| **`+ Full-duplex`** *（真实基准）* | **37.25** | **52.70** | **36.8** | **66.31** *(55.5 / 71.1 / 72.3)* | **36.22** | **−9.95** | **68.47** *(52.8 / 61.6 / 91.0)* |
+
+- **双赛道总衰减 30–36 pp，且文本上界仍留有 27%–33% 硬瓶颈。** 从 `Text` 一路加难至 `+ Full-duplex`，TA Pure JTS 骤降 **−35.54 pp**（`p < 10⁻²⁶`），TF JTS 骤降 **−30.36 pp**（`p = 4.6×10⁻²⁵`），20 个领域全线**零倒退**（TA `17/17` 领域提升，TF `17/19` 提升、`2/19` 持平）。但即便退回最理想的 `Text` 条件，TA 仍有 `27.2%`、TF 仍有 `33.4%` 的多人用例解不出来——表明权限与隐私约束下的多方联合规划本身仍是基座模型的硬瓶颈。
+- **两条赛道的主导失分点清晰分化。** **工具增强赛道（TA）**在叠加身份识别（`+ Identity`）时断崖暴跌 **−18.38 pp**（`p < 10⁻⁹`），含 `caller_id` 错配的用例占比从 `10.3%` 飙升至 `33.6%`（总错配 `45 → 277` 次），`JTS` 与 `Pure JTS` 剪刀差成倍拉宽；**无工具赛道（TF）**则最怕直接口语理解（`+ Speech`，**−11.73 pp**，`p = 1.1×10⁻⁵`）与全双工重叠打断（`+ Full-duplex`，**−9.95 pp**，`p = 2.2×10⁻⁵`）。
+- **多模态上下文失衡与大群体收益。** 无工具 `Text` 受控对照中，若仅提供用户对话转写而遗漏开场背景录音文本，成绩会骤降 **−13.27 pp**（`66.58% → 53.32%`，`p = 9.4×10⁻⁸`），印证高密度文本会稀释模型对早期纯音频信息的注意力；4–7 人大群体从脚手架获益最大（TA Pure JTS **+36.3 pp**、TF JTS **+34.2 pp**）。完整交互式图表见项目主页[诊断分析板块](https://lqh1106.github.io/mu-bench/zh.html#diagnostics)。
 
 ## Benchmark 概览
 
@@ -282,13 +302,14 @@ output_root/<model>/<subset>/<condition>/
 |---|:---:|:---:|:---:|
 | **闭源实时系统：** OpenAI（`GPT-Realtime-2`）、Gemini（`Gemini 3.8 Live`）、Grok（`Grok Voice 3.0`）、`Seeduplex 3.0`、`Qwen-Audio-3.1-Live` | ✓ | ✓ | — |
 | **闭源实时系统（含消融）：** `MOSS-Live-1.1` | ✓ | ✓ | ✓ |
-| **开源语音模型（无工具 + 有工具）：** `SOV-Omni-1-Mini`、`Qwen3-Omni-30B-A3B`、`Fun-Audio-Chat-8B`、`LFM3-Omni-2B`、`Step-Audio-2-mini`、`Sage-Interaction`（`sage`）、`Sage-Interaction (DeepSeek-V4.1-Flash)`（`sage_tools`） | ✓ | ✓ | — |
+| **开源语音模型（无工具 + 有工具 + 消融）：** `SOV-Omni-1-Mini` | ✓ | ✓ | ✓ |
+| **开源语音模型（无工具 + 有工具）：** `Qwen3-Omni-30B-A3B`、`Fun-Audio-Chat-8B`、`LFM3-Omni-2B`、`Step-Audio-2-mini`、`Sage-Interaction`（`sage`）、`Sage-Interaction (DeepSeek-V4.1-Flash)`（`sage_tools`） | ✓ | ✓ | — |
 | **开源语音模型（含消融）：** `MiniCPM-o 4.5` | ✓ | — | ✓ |
 | **开源语音模型（无工具）：** `MiMo-Audio-7B`、`Sophon-Realtime-4B`、`Ming-Lite-Omni-1.5`、`Kimi-Audio-7B`、`Raon-Speech`、`PersonaPlex`、`Lychee-FD`、`VITA-Audio-Boost`、`Moshi`、`Haru-4B`、`BayLing-Duplex`、`Voila`、`FLM-Audio`、`F-Actor`、`Caramel-1`、`Freeze-Omni` | ✓ | — | — |
 
 [模型部署文档](docs/MODELS.md)提供检查点、`configs/models/<model>.json` 模板（含 `sage.json` 与 `sage_tools.json`）、隔离环境和提供方配置。实际可用性与并发容量取决于部署端点。
 
-**能力消融。** 三组设置保留原任务目标与资料，逐层消除交互要求：**串行 → 串行＋身份 → 串行＋身份＋结构化语义**。共 1,176 个变体，设计与模型无关；MiniCPM 和 MOSS 已实现相应辅助输入投递。[消融设置与送达核验 →](docs/USAGE.md#capability-ablations)
+**能力消融。** 递进式难度消融在保持原任务目标与资料不变的前提下，逐层剥离全双工语音重叠、声纹说话人归因、权限/在场状态与逐字对话账本（在 `SOV-Omni-1-Mini` 上完成全量 800 条双赛道 `Text → + Speech → + Authority → + Identity → + Full-duplex` 五级评测，另包含 1,176 条跨模型共享的串行／身份／结构语义消融用例，已适配 `MiniCPM-o 4.5` 与 `MOSS-Live-1.1`）。[消融设置与送达核验 →](docs/USAGE.md#capability-ablations)
 
 **文本诊断。** 可选的流式文本轨道按注册姓名标注发言，使用逻辑时间前缀截断和同一虚拟工具环境，无需语音服务或 GPU。默认待测文本模型为 `qwen3.8-flash`。[配置与结果解读 →](docs/TEXT_TRACK.md)
 
