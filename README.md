@@ -49,10 +49,10 @@ The [interactive Project Page](https://lqh1106.github.io/mu-bench/#leaderboard) 
 | **Qwen-Audio-3.1-Live** | Proprietary | 49.5 | 64.6 | 40.2 | 29.9 | 68.8 |
 | **Qwen3-Omni-30B-A3B** | Open-weight | 18.6 | 45.2 | 24.3 | 7.4 | 39.4 |
 | **Fun-Audio-Chat-8B** | Open-weight | 29.1 | 58.8 | 13.7 | 7.1 | 37.0 |
-| **Sage-Interaction (DeepSeek-V4.1-Flash)** | Open-weight | 30.1 | 48.7 | 11.0 | 8.1 | 38.3 |
+| **Sage-Interaction (DeepSeek-V4.1-Flash)** | Open-weight | **38.5** | 63.6 | 11.0 | 8.1 | 38.3 |
 | **LFM3-Omni-2B** | Open-weight | 23.2 | 53.4 | 5.1 | 3.9 | 33.9 |
 | **Step-Audio-2-mini** | Open-weight | 15.3 | 44.6 | 4.9 | 2.9 | 46.0 |
-| **Sage-Interaction** | Open-weight | **37.0** | 61.0 | 1.7 | 1.7 | 21.2 |
+| **Sage-Interaction** | Open-weight | 37.0 | 61.0 | 1.7 | 1.7 | 21.2 |
 | **MiniCPM-o 4.5** | Open-weight | 28.3 | 53.0 | — | — | — |
 | **MiMo-Audio-7B** | Open-weight | 24.0 | 50.4 | — | — | — |
 | **Sophon-Realtime-4B** | Open-weight | 18.9 | 47.4 | — | — | — |

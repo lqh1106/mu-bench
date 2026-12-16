@@ -491,9 +491,10 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
       "'": '&#39;'
     }[c]));
 
-  const shortScatterName = (name) => name;
+  const shortScatterName = (name) =>
+    name === 'Sage-Interaction (DeepSeek-V4.1-Flash)' ? 'Sage-Interaction (DS-4.1)' : name;
 
-  // Hand-tuned non-overlapping label placements (in SVG coordinates) for all 12 flagship dual-evaluated models
+  // Hand-tuned non-overlapping label placements (in SVG coordinates) for all 13 dual-evaluated models
   const LABEL_LAYOUT = {
     'Grok Voice 3.0': { lx: 588, ly: 45, anchor: 'end', leader: true },
     'Gemini 3.8 Live': { lx: 512, ly: 85, anchor: 'end', leader: false },
@@ -503,7 +504,8 @@ document.querySelectorAll('.lang-switch, .lang-switch-link').forEach((link) => {
     'Seeduplex 3.0': { lx: 597, ly: 211, anchor: 'end', leader: false },
     'Qwen-Audio-3.1-Live': { lx: 448, ly: 260, anchor: 'start', leader: false },
     'Qwen3-Omni-30B-A3B': { lx: 221, ly: 353, anchor: 'start', leader: false },
-    'Fun-Audio-Chat-8B': { lx: 298, ly: 416, anchor: 'start', leader: false },
+    'Fun-Audio-Chat-8B': { lx: 280, ly: 386, anchor: 'middle', leader: true },
+    'Sage-Interaction (DeepSeek-V4.1-Flash)': { lx: 368, ly: 431, anchor: 'start', leader: false },
     'LFM3-Omni-2B': { lx: 255, ly: 451, anchor: 'start', leader: true },
     'Step-Audio-2-mini': { lx: 74, ly: 431, anchor: 'start', leader: true },
     'Sage-Interaction': { lx: 356, ly: 482, anchor: 'start', leader: false }
